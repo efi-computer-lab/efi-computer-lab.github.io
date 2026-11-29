@@ -772,7 +772,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>
   <!-- TEACHER-LAUNCH:END -->
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202611291735',page=location.pathname.split('/').pop()||'index.html';
+var mine='202611291821',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -6328,6 +6328,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
       },
       join(name, fighter) {
         return room.transaction(current => {
+          if (current === null) return null;   // no local copy yet: ask the server and retry
           const state = current?.state;
           if (!state || (state.phase !== 'lobby' && !state.roster?.includes(id))) return;
           const members = current.members || {};
@@ -6338,6 +6339,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
       },
       leave() {
         return room.transaction(current => {
+          if (current === null) return null;
           if (current?.state?.phase !== 'lobby' || current.state.host === id || !current.members?.[id]) return;
           const members = { ...current.members };
           delete members[id];
@@ -6734,7 +6736,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
   }
 
   function rememberOption() {
-    const savedRoom = storage('sessionStorage', SESSION);
+    const savedRoom = storage('localStorage', SESSION);
     $('resume').hidden = !(savedRoom || savedPractice());
     $('resume').textContent = savedRoom ? 'Rejoin ' + savedRoom.code : 'Continue practice';
   }
@@ -6859,10 +6861,11 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
         const result = await remote.join(name, fighter);
         if (!result.committed) throw new Error('The tournament is full or has already started.');
         const joined = result.snapshot.val();
+        if (!joined?.state) throw new Error('Class room not found. Check the code with your teacher.');
         state = joined.state;
         members = joined.members;
       }
-      storage('sessionStorage', SESSION, { code, player, name, fighter: members[player]?.fighter || fighter, privateKey: savedPrivateKey });
+      storage('localStorage', SESSION, { code, player, name, fighter: members[player]?.fighter || fighter, privateKey: savedPrivateKey });
       notice();
       showGame();
       remote.watch();
@@ -6890,7 +6893,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
     if (practice) savePractice();
     else {
       if (isHost()) void gradebook.sync();
-      storage('sessionStorage', SESSION, null);
+      storage('localStorage', SESSION, null);
     }
     tutorial = tutorialFinished = false;
     const connection = remote;
@@ -7974,7 +7977,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
   $('tutorial-retry').addEventListener('click', () => startTutorial('aim'));
   $('tutorial-done').addEventListener('click', leave);
   $('resume').addEventListener('click', () => {
-    const savedRoom = storage('sessionStorage', SESSION);
+    const savedRoom = storage('localStorage', SESSION);
     if (savedRoom) enterOnline({ restored: savedRoom });
     else startPractice(savedPractice());
   });
