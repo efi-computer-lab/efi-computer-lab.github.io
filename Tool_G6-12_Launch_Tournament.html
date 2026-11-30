@@ -848,7 +848,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>
   <!-- TEACHER-LAUNCH:END -->
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202611301003',page=location.pathname.split('/').pop()||'index.html';
+var mine='202611301029',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -4298,12 +4298,33 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
       // who could still arrive for this round: active players behind it (playing or waiting for an earlier round)
       const coming = active.filter(id => !pool.includes(id) && progressOf(state, id) <= round - 2);
       const longest = Math.min(...pool.map(id => Math.max(state.waitSince?.[id] || 0, state.startedAt || 0)));
-      const full = Math.floor(pool.length / seats) * seats;
-      const lonelyReady = pool.length > full && (!coming.length || now >= longest + ROLLING_WAIT_MS);
-      const players = lonelyReady ? pool : pool.slice(0, full);
-      if (!players.length) continue;
+      // never the same opponent twice in a row (teacher, 2026-11-30); rematches only when the class is too small
+      const lastFoes = { ...next.lastFoes };
+      for (const match of next.matches) if (match.stage === 'done') for (const [mine, theirs] of [[match.left, match.right], [match.right, match.left]])
+        for (const id of mine) if (!isBot(id) && progressOf(next, id) === roundOf(next, match)) lastFoes[id] = theirs.filter(other => !isBot(other));
+      const rematch = ([left, right]) => left.some(a => !isBot(a) && right.some(b => (lastFoes[a] || []).includes(b)));
+      const fewPlayers = active.length <= seats;
+      const recent = pool.filter(id => lastFoes[id]?.length).map(id => ({ left: [id], right: lastFoes[id] }));
+      const waited = id => now >= Math.max(state.waitSince?.[id] || 0, state.startedAt || 0) + ROLLING_WAIT_MS;
       const seed = nextSeed();
-      const teams = draw(players, round, seed, next.history, next.matches.filter(match => roundOf(next, match) === round - 1), state.roundPlan);
+      const full = Math.floor(pool.length / seats) * seats;
+      const teams = full ? draw(pool.slice(0, full), round, seed, next.history, recent, state.roundPlan).filter(team => fewPlayers || !rematch(team)) : [];
+      // players still without a matchup wait for classmates who can still come (max 15 s), then bots fill the seats
+      const placed = new Set(teams.flat(2));
+      const waiting = pool.filter(id => !placed.has(id));
+      const ready = waiting.filter(id => !coming.length || waited(id));
+      if (ready.length) {
+        const together = draw(ready, round, seed ^ 0x5bd1e995, next.history, recent, state.roundPlan);
+        if (fewPlayers || !together.some(rematch)) teams.push(...together);
+        else for (const id of ready) teams.push(...draw([id], round, (seed ^ id.length) >>> 0, next.history, [], state.roundPlan));
+      }
+      const players = [...new Set(teams.flat(2))].filter(id => !isBot(id));
+      if (!players.length) continue;
+      const foes = { ...lastFoes };
+      for (const [left, right] of teams) {
+        for (const id of left) if (!isBot(id)) foes[id] = right.filter(other => !isBot(other));
+        for (const id of right) if (!isBot(id)) foes[id] = left.filter(other => !isBot(other));
+      }
       const fighters = { ...next.fighters }, nextFighters = { ...next.nextFighters };
       for (const id of players) if (Object.hasOwn(nextFighters, id)) { fighters[id] = nextFighters[id]; delete nextFighters[id]; }
       const created = teams.map(([left, right], index) => {
@@ -4313,7 +4334,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
       // finished matchups whose players have all moved on are removed (keeps the shared room small)
       const moving = new Set(players);
       const kept = next.matches.filter(match => match.stage !== 'done' || match.order.some(id => !isBot(id) && !moving.has(id) && progressOf(next, id) === roundOf(next, match)));
-      next = { ...next, matches: [...kept, ...created], fighters, nextFighters, history: recordDraw(next.history, teams),
+      next = { ...next, matches: [...kept, ...created], fighters, nextFighters, lastFoes: foes, history: recordDraw(next.history, teams),
         round: Math.max(next.round || 0, round), seed };
     }
     // everyone who is still here has played every round → the class aiming check
