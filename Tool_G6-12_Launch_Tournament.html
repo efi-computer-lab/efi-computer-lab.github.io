@@ -848,7 +848,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>
   <!-- TEACHER-LAUNCH:END -->
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202611300743',page=location.pathname.split('/').pop()||'index.html';
+var mine='202611300927',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -1038,7 +1038,8 @@ check(true);document.addEventListener('visibilitychange',function(){if(document.
         <aside>
           <h2 id="board-title">Players</h2>
           <ol id="players"></ol>
-          <p id="details"></p>
+          <button id="im-back" class="primary" hidden>I'm back</button>
+      <p id="details"></p>
           <p id="drive-status" role="status" hidden></p>
           <button type="button" id="download-grades" class="quiet" hidden>Download grades</button>
         </aside>
@@ -4053,7 +4054,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
       } else {
         const last = state.matches?.flatMap(match => match.order).filter(id => !isBot(id)) || [];
         const samePlayers = last.length === roster.length && roster.every(id => last.includes(id));
-        if (state.phase === 'lobby' || modeBreak(state) || !samePlayers) {
+        if (state.phase === 'lobby') {
           const since = state.phase === 'results' ? Math.max(...state.matches.map(match => match.deadline)) : now;
           if (now < since + MATCHMAKING_MS) return { ...state, matchmakingUntil: since + MATCHMAKING_MS };
         }
@@ -4133,7 +4134,16 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
     return { player: turnPlayer(match), outcome, at: now };
   }
 
+  const AWAY_AFTER = 2;
+  const isAway = (state, id) => (state.idle?.[id] || 0) >= AWAY_AFTER;
+  function trackIdle(state, players, outcome) {
+    const idle = { ...state.idle };
+    for (const id of players) if (!isBot(id)) idle[id] = outcome === 'timeout' ? (idle[id] || 0) + 1 : 0;
+    return { ...state, idle };
+  }
+
   function recordQuestions(state, players, outcome) {
+    state = trackIdle(state, players, outcome);
     if (!state.startedAt || !players.length) return state;
     const results = { ...state.questionResults };
     for (const id of players) {
@@ -4176,6 +4186,10 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
   }
 
   function action(state, request, now, rules) {
+    if (request?.stage === 'back') {
+      if (!state.roster?.includes(request.player) || !isAway(state, request.player) || !(now - request.at < 15000)) return state;
+      return { ...state, idle: { ...state.idle, [request.player]: 0 } };
+    }
     if (request?.stage === 'assessment') {
       if (!canAssess(state, request, now)) return state;
       const previous = state.aimChecks?.[request.player] || [];
@@ -4210,6 +4224,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
     if (match.stage !== 'aim' || !Number.isInteger(request.angle) || request.angle < 0 || request.angle > 850 ||
         request.weapon !== rules.weaponForPlayer(request.player, state.seed)) return state;
 
+    state = trackIdle(state, [request.player], 'active');
     const target = opponentFor(match, request.player);
     const mirrored = match.right.includes(request.player);
     const field = { match, shooter: request.player, target, mirrored, round: state.round, seed: state.seed };
@@ -4264,10 +4279,12 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
       const match = current.matches[index];
       if (match.stage === 'done') continue;
       const player = turnPlayer(match);
+      const gone = id => !isBot(id) && available && (!available.includes(id) || isAway(current, id));
+      const skip = match.stage === 'answer' && answeringPlayers(match).length > 0 && answeringPlayers(match).every(gone);
       // Older saved rooms may already be in a post-KO stage.
       if (match.stage === 'finish' || match.stage === 'finisher') {
         current = nextTurn(current, index, match, now);
-      } else if (now >= match.deadline) {
+      } else if (now >= match.deadline || skip) {
         if (match.stage === 'answer' && isTeam(match)) {
           const answers = { ...match.answers };
           const expired = answeringPlayers(match);
@@ -4304,7 +4321,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
   }
 
   const api = { DEFAULT_ROUND_PLAN, AIM_MS, ANSWER_MS, IMPACT_MS, CRITICAL_IMPACT_MS, KNOCKOUT_IMPACT_MS, LAUNCH_DELAY_MS, MAX_HEALTH, randomFor, mode, teamSize, roundCount, validRoundPlan,
-    isBot, botSucceeds, isTeam, slotOf, sideOf, knockoutsOf, knockoutGoal, answeringPlayers, aimingPlayers, draw, start, missingSeats, matchmake, resumeMatch, turnPlayer,
+    isBot, isAway, botSucceeds, isTeam, slotOf, sideOf, knockoutsOf, knockoutGoal, answeringPlayers, aimingPlayers, draw, start, missingSeats, matchmake, resumeMatch, turnPlayer,
     currentTurn, canAssess, AIM_CHECK_SHOTS, modeBreak, canPickFighter, action, tick, nextRoundAt, healthOf, setbackOf, injuriesOf, lostLimbsOf, isPinned, opponentFor };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.LaunchTournament = api;
@@ -7266,7 +7283,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
 
     const connection = remote;
     const eligible = Object.entries(actions).filter(([id, request]) =>
-      Object.hasOwn(members, id) && request?.player === id && (T.currentTurn(state, request, now) || T.canPickFighter(state, request, now) || T.canAssess(state, request, now))
+      Object.hasOwn(members, id) && request?.player === id && (request.stage === 'back' || T.currentTurn(state, request, now) || T.canPickFighter(state, request, now) || T.canAssess(state, request, now))
     );
     openingAnswers = true;
     try {
@@ -7290,9 +7307,11 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
   function availablePlayers() {
     return Object.keys(members).filter(id => {
       const presence = room?.presence?.[id];
-      return !presence?.tracked || !!presence.connections;
+      return (!presence?.tracked || !!presence.connections) && !(state && T.isAway(state, id));
     }).sort();
   }
+  // lists show only players who are online and active (bots and you always show)
+  const listed = id => practice || T.isBot(id) || id === player || availablePlayers().includes(id);
 
   function updateRoundControls() {
     const plan = readRoundPlan();
@@ -7387,7 +7406,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
   }
 
   function renderBoard() {
-    const ids = state.roster || Object.keys(members);
+    const ids = (state.roster || Object.keys(members)).filter(listed);
     const ranked = ids.slice().sort((a, b) => (state.points?.[b] || 0) - (state.points?.[a] || 0));
     $('board-title').textContent = state.phase === 'lobby' ? 'Players · ' + ids.length : 'Tournament standings';
     $('players').replaceChildren(...ranked.map(id => {
@@ -7407,7 +7426,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
       T.mode(state.round, state.roundPlan) + ' leaderboard';
     $('leaderboard-summary').textContent = 'Total points after ' + state.round + ' rounds · 1 point per hit';
     const score = id => state.points?.[id] || 0;
-    const ranked = state.roster.filter(id => !T.isBot(id))
+    const ranked = state.roster.filter(id => !T.isBot(id) && listed(id))
       .sort((a, b) => score(b) - score(a) || getName(a).localeCompare(getName(b)));
     let place = 0;
     $('leaderboard-rows').replaceChildren(...ranked.map((id, index) => {
@@ -7697,7 +7716,9 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
     else if (assigned >= 0 && match.stage !== 'flight' && T.healthOf(match, player) === 0) details = 'Knocked out. Watch the rest of your match.';
     else if (assigned >= 0 && T.isPinned(T.lostLimbsOf(match, player))) details = 'Pinned in place. You can still aim and shoot.';
     else if (host && state.matches?.length > 1) details = state.matches.filter(m => m.stage === 'done').length + ' of ' + state.matches.length + ' matches complete';
+    if (!practice && state.roster?.includes(player) && T.isAway(state, player)) details = 'You were marked away after missed questions. Click I\'m back to get matched again.';
     $('details').textContent = details;
+    $('im-back').hidden = practice || !(state.roster?.includes(player) && T.isAway(state, player));
     renderBoard();
     renderTutorial(match);
     if (!match) return;
@@ -8345,6 +8366,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
     if (assessmentCourse >= 0) drawAssessment(assessmentCourse);
   });
   $('download-grades').addEventListener('click', downloadGrades);
+  $('im-back').addEventListener('click', () => { if (remote?.connected) remote.submit({ stage: 'back', player, at: currentTime() }).catch(error => notice(error.message)); });
   buildRoster('fighter-roster', selection, fighter => {
     selection = fighter;
     storage('localStorage', FAVORITE, fighter.id);
