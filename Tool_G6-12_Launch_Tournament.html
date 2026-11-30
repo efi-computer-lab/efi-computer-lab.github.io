@@ -848,7 +848,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>
   <!-- TEACHER-LAUNCH:END -->
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202611300927',page=location.pathname.split('/').pop()||'index.html';
+var mine='202611300932',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -4047,19 +4047,9 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
   function matchmake(state, roster, now, nextSeed) {
     if (!roster.length) return state;
     const next = (state.round || 0) + 1;
-    const needsBots = missingSeats(roster.length, next, state.roundPlan);
-    if (needsBots) {
-      if (state.matchmakingUntil) {
-        if (now < state.matchmakingUntil) return state;
-      } else {
-        const last = state.matches?.flatMap(match => match.order).filter(id => !isBot(id)) || [];
-        const samePlayers = last.length === roster.length && roster.every(id => last.includes(id));
-        if (state.phase === 'lobby') {
-          const since = state.phase === 'results' ? Math.max(...state.matches.map(match => match.deadline)) : now;
-          if (now < since + MATCHMAKING_MS) return { ...state, matchmakingUntil: since + MATCHMAKING_MS };
-        }
-      }
-    }
+    // Teacher's rule (2026-11-30): never wait for classmates. Missing seats are filled by bots at once.
+    // (A countdown that an older version already started still finishes.)
+    if (state.matchmakingUntil && now < state.matchmakingUntil && missingSeats(roster.length, next, state.roundPlan)) return state;
     if (state.phase === 'results' && now < nextRoundAt(state)) return state;
     return start({ ...state, startedAt: state.startedAt ?? now }, roster, nextSeed(), now);
   }
