@@ -848,7 +848,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>
   <!-- TEACHER-LAUNCH:END -->
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202611301029',page=location.pathname.split('/').pop()||'index.html';
+var mine='202611301046',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -4288,7 +4288,8 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
   function rollingPair(state, now, nextSeed, available) {
     if (state.phase !== 'active' || !available) return state;
     const total = roundCount(state.roundPlan), busy = busyIds(state);
-    const active = available.filter(id => !isBot(id) && state.roster?.includes(id));
+    // everyone in the room who is online and active — including students who joined late (they start at round 1)
+    const active = available.filter(id => !isBot(id));
     const free = active.filter(id => !busy.has(id) && progressOf(state, id) < total && now >= (state.waitSince?.[id] || 0) + RESULTS_MS);
     let next = state;
     for (const round of [...new Set(free.map(id => progressOf(state, id) + 1))].sort((a, b) => a - b)) {
@@ -4335,6 +4336,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
       const moving = new Set(players);
       const kept = next.matches.filter(match => match.stage !== 'done' || match.order.some(id => !isBot(id) && !moving.has(id) && progressOf(next, id) === roundOf(next, match)));
       next = { ...next, matches: [...kept, ...created], fighters, nextFighters, lastFoes: foes, history: recordDraw(next.history, teams),
+        roster: [...new Set([...(next.roster || []), ...players])],
         round: Math.max(next.round || 0, round), seed };
     }
     // everyone who is still here has played every round → the class aiming check
@@ -6732,7 +6734,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
           const members = current.members || {};
           if (members[id]) return current;
           const roundRemaining = state.round < root.LaunchTournament.roundCount(state.roundPlan);
-          if (state.phase !== 'lobby' && !(roundRemaining && ['active', 'results'].includes(state.phase))) return;
+          if (state.phase !== 'lobby' && !((roundRemaining || state.rolling) && ['active', 'results'].includes(state.phase))) return;
           if (Object.keys(members).length >= 40) return;
           return { ...current, members: { ...members, [id]: { name, fighter } } };
         });
