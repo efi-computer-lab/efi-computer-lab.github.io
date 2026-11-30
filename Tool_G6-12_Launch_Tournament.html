@@ -848,7 +848,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>
   <!-- TEACHER-LAUNCH:END -->
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202611301051',page=location.pathname.split('/').pop()||'index.html';
+var mine='202611301102',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -4075,6 +4075,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
     if (state.rolling) {
       const done = next.stage === 'done' && state.matches[index]?.stage !== 'done';
       const progress = { ...state.progress }, waitSince = { ...state.waitSince };
+      if (done) update = { ...update, lastDoneAt: next.deadline };
       if (done) for (const id of next.order) if (!isBot(id)) { progress[id] = Math.max(progress[id] || 0, roundOf(state, next)); waitSince[id] = next.deadline; }
       return { ...state, ...update, matches, progress, waitSince };
     }
@@ -4313,7 +4314,10 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
       // players still without a matchup wait for classmates who can still come (max 15 s), then bots fill the seats
       const placed = new Set(teams.flat(2));
       const waiting = pool.filter(id => !placed.has(id));
-      const ready = waiting.filter(id => !coming.length || waited(id));
+      // teacher (2026-11-30): no bots while classmates are still playing — wait for the next game to finish, pair with
+      // those players, and only then fill an odd seat with a bot
+      const finishedSince = id => (next.lastDoneAt || 0) > (state.waitSince?.[id] || 0);
+      const ready = waiting.filter(id => !coming.length || finishedSince(id));
       if (ready.length) {
         const together = draw(ready, round, seed ^ 0x5bd1e995, next.history, recent, state.roundPlan);
         if (fewPlayers || !together.some(rematch)) teams.push(...together);
@@ -7492,6 +7496,8 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
   const BOT_NAMES = ['Minh', 'Sasha', 'Max', 'Lan', 'Dima', 'Lily', 'Huy', 'Masha', 'Sam', 'Mai', 'Nikita', 'Ella',
     'Tuan', 'Katya', 'Jake', 'Linh', 'Ivan', 'Ruby', 'Bao', 'Olya', 'Leo', 'Trang', 'Misha', 'Zoe'];
 
+  let watchKey = '';
+
   function getName(id) {
     if (id === player && practice) return members[id]?.name || 'You';
     if (T.isBot(id)) return BOT_NAMES[(Number(id.slice(4)) - 1 + BOT_NAMES.length) % BOT_NAMES.length];
@@ -7772,6 +7778,16 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
     let assigned = -1;
     state.matches?.forEach((item, index) => { if (item.order.includes(player) && (assigned < 0 || T.roundOf(state, item) > T.roundOf(state, state.matches[assigned]))) assigned = index; });
     fieldIndex = assigned >= 0 ? assigned : host && state.matches?.length ? 0 : -1;
+    // waiting between matchups (rolling rooms): watch the live match closest to finishing
+    const own = assigned >= 0 ? state.matches[assigned] : null;
+    let watching = null;
+    if (state.rolling && phase === 'active' && own?.stage === 'done' && !tutorial) {
+      const live = state.matches.map((item, index) => ({ item, index })).filter(({ item }) => item.stage !== 'done' && !item.order.includes(player));
+      const kept = live.find(({ item }) => item.order.join() === watchKey);
+      const left = ({ item }) => item.order.reduce((sum, id) => sum + T.healthOf(item, id), 0);
+      watching = kept || live.sort((a, b) => left(a) - left(b) || b.item.turn - a.item.turn)[0] || null;
+      if (watching) { fieldIndex = watching.index; watchKey = watching.item.order.join(); }
+    } else watchKey = '';
     const match = myMatch();
     const round = T.roundOf(state, match), seed = T.seedOf(state, match);
     const seats = match?.left.length ?? 1;
@@ -7793,8 +7809,8 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
     $('advance').hidden = $('round-setup').hidden = !configuring;
     if (configuring) updateRoundControls();
     $('network').hidden = practice;
-    const choosing = !tutorial && assigned >= 0 && (T.modeBreak(state) || (state.rolling && !!match && match.stage === 'done' &&
-      T.canPickFighter(state, { stage: 'fighter', player, round: T.progressOf(state, player) }, currentTime()) || !!(state.rolling && state.nextFighters?.[player] && match?.stage === 'done')));
+    const choosing = !tutorial && assigned >= 0 && (T.modeBreak(state) || (state.rolling && !!own && own.stage === 'done' &&
+      T.canPickFighter(state, { stage: 'fighter', player, round: T.progressOf(state, player) }, currentTime()) || !!(state.rolling && state.nextFighters?.[player] && own?.stage === 'done')));
     renderModeBreak(choosing);
     const rankings = !tutorial && (T.modeBreak(state) || phase === 'assessment' || phase === 'ended');
     renderLeaderboard(rankings, phase === 'assessment' || phase === 'ended');
@@ -7803,7 +7819,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
     renderWaiting(match);
     $('field').hidden = !match || !!state.matchmakingUntil || T.modeBreak(state) || phase === 'ended' || phase === 'assessment' || assessing;
     $('arena-name').hidden = $('field').hidden;
-    const opponents = assigned >= 0 ? match[match.left.includes(player) ? 'right' : 'left'] : [];
+    const opponents = assigned >= 0 && !watching ? match[match.left.includes(player) ? 'right' : 'left'] : [];
     $('match-opponents').hidden = !opponents.length;
     $('match-opponents').textContent = 'Opponents · ' + opponents.map(getName).join(' · ');
     $('arena-name').textContent = match ? (scene?.round === round && scene.seed === seed ? scene.level.name : arenaFor(round, seed).name) + (match.stage === 'done' ? '' : ' · Turn ' + (match.turn + 1)) : '';
@@ -7818,6 +7834,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
     else if (phase === 'ended') details = 'Every hit earned one tournament point.';
     else if (phase === 'results' && T.modeBreak(state)) details = '';
     else if (phase === 'results') details = 'Round complete. New matchups start automatically.';
+    else if (watching) details = '👀 Watching ' + teamName(watching.item.left, 'Lime') + ' vs ' + teamName(watching.item.right, 'Blue') + ' · your next matchup starts when players are free';
     else if (match?.stage === 'done') details = '';
     else if (assigned >= 0 && match.stage !== 'flight' && T.healthOf(match, player) === 0) details = 'Knocked out. Watch the rest of your match.';
     else if (assigned >= 0 && T.isPinned(T.lostLimbsOf(match, player))) details = 'Pinned in place. You can still aim and shoot.';
