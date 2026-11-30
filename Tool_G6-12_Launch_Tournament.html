@@ -848,7 +848,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>
   <!-- TEACHER-LAUNCH:END -->
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202611300936',page=location.pathname.split('/').pop()||'index.html';
+var mine='202611301003',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -3851,6 +3851,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
   const RESULTS_MS = 3000;
   const MODE_BREAK_MS = 25000;
   const MATCHMAKING_MS = 90000;
+  const ROLLING_WAIT_MS = 15000;   // rolling rooms: a lone free player waits this long for a classmate, then gets a bot
   const AIM_CHECK_MS = 90000;
   const AIM_CHECK_SHOTS = 3;
   const BOT_MS = 1200;
@@ -3924,6 +3925,12 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
   function isBot(id) {
     return id.startsWith('bot-');
   }
+
+  // Rolling rooms (teacher, 2026-11-30): every matchup has its own round and seed; a player's next matchup starts as
+  // soon as enough players are free for that round. Older rooms keep one shared round for everyone.
+  const roundOf = (state, match) => match?.round ?? state.round;
+  const seedOf = (state, match) => match?.seed ?? state.seed;
+  const progressOf = (state, id) => state.progress?.[id] || 0;
 
   function botSucceeds(seed, round, turn, id, aiming = false) {
     const stream = aiming ? 0x3c6ef372 : 0xa54ff53a;
@@ -4034,7 +4041,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
     const teams = draw(roster, round, seed, previous.history, previous.matches, roundPlan);
     const matches = teams.map(([left, right], index) => {
       const order = interleave(left, right, (round + index) % 2 === 0);
-      return { left, right, order, active: order[0], turn: 0, stage: 'answer', deadline: now + ANSWER_MS, since: now, leftPoints: 0, rightPoints: 0 };
+      return { left, right, order, active: order[0], turn: 0, stage: 'answer', deadline: now + ANSWER_MS, since: now, leftPoints: 0, rightPoints: 0, round, seed };
     });
     const { nextFighters, matchmakingUntil, ...previousRound } = previous;
     return {
@@ -4065,6 +4072,12 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
   function step(state, index, next, update = {}) {
     const matches = state.matches.slice();
     matches[index] = next;
+    if (state.rolling) {
+      const done = next.stage === 'done' && state.matches[index]?.stage !== 'done';
+      const progress = { ...state.progress }, waitSince = { ...state.waitSince };
+      if (done) for (const id of next.order) if (!isBot(id)) { progress[id] = Math.max(progress[id] || 0, roundOf(state, next)); waitSince[id] = next.deadline; }
+      return { ...state, ...update, matches, progress, waitSince };
+    }
     const finished = matches.every(match => match.stage === 'done');
     const finalRound = finished && state.round === roundCount(state.roundPlan);
     const assessment = finalRound && state.startedAt && state.protocol >= 23;
@@ -4112,11 +4125,11 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
   }
 
   function currentTurn(state, request, now) {
-    if (!request || state.phase !== 'active' || request.round !== state.round) return;
+    if (!request || state.phase !== 'active') return;
     const index = request.match;
     if (!Number.isInteger(index) || index < 0) return;
     const match = state.matches[index];
-    if (!match || match.turn !== request.turn || match.stage !== request.stage || now >= match.deadline ||
+    if (!match || request.round !== roundOf(state, match) || match.turn !== request.turn || match.stage !== request.stage || now >= match.deadline ||
         healthOf(match, request.player) === 0) return;
     const players = match.stage === 'answer' ? answeringPlayers(match) :
       match.stage === 'aim' ? aimingPlayers(match) : [];
@@ -4171,6 +4184,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
   }
 
   function canPickFighter(state, request, now) {
+    if (state.rolling) return rollingPick(state, request);
     return request?.stage === 'fighter' && request.round === state.round && modeBreak(state) &&
       now < nextRoundAt(state) && state.roster.includes(request.player) && !isBot(request.player) &&
       !Object.hasOwn(state.nextFighters || {}, request.player);
@@ -4220,12 +4234,12 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
     }
 
     if (match.stage !== 'aim' || !Number.isInteger(request.angle) || request.angle < 0 || request.angle > 850 ||
-        request.weapon !== rules.weaponForPlayer(request.player, state.seed)) return state;
+        request.weapon !== rules.weaponForPlayer(request.player, seedOf(state, match))) return state;
 
     state = trackIdle(state, [request.player], 'active');
     const target = opponentFor(match, request.player);
     const mirrored = match.right.includes(request.player);
-    const field = { match, shooter: request.player, target, mirrored, round: state.round, seed: state.seed };
+    const field = { match, shooter: request.player, target, mirrored, round: roundOf(state, match), seed: seedOf(state, match) };
     const { part, location, limb, mark, flightMs, victim = target } = rules.resolveShot(request.angle, request.weapon, field);
     const from = setbackOf(match, victim);
     const hit = !!part;
@@ -4258,6 +4272,58 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
     }, { points });
   }
 
+  function busyIds(state) {
+    return new Set(state.matches?.filter(match => match.stage !== 'done').flatMap(match => match.order) || []);
+  }
+
+  /** Rolling rooms: the player is between matchups and the next round is a new mode → they may pick a fighter. */
+  function rollingPick(state, request) {
+    if (request?.stage !== 'fighter' || state.phase !== 'active' || isBot(request.player || 'bot-') || !state.roster?.includes(request.player)) return false;
+    const done = progressOf(state, request.player), next = done + 1;
+    return request.round === done && done > 0 && next <= roundCount(state.roundPlan) && !busyIds(state).has(request.player) &&
+      teamSize(next, state.roundPlan) !== teamSize(done, state.roundPlan) && !Object.hasOwn(state.nextFighters || {}, request.player);
+  }
+
+  /** Rolling rooms: start every matchup that is ready; bots fill seats when nobody else can come soon. */
+  function rollingPair(state, now, nextSeed, available) {
+    if (state.phase !== 'active' || !available) return state;
+    const total = roundCount(state.roundPlan), busy = busyIds(state);
+    const active = available.filter(id => !isBot(id) && state.roster?.includes(id));
+    const free = active.filter(id => !busy.has(id) && progressOf(state, id) < total && now >= (state.waitSince?.[id] || 0) + RESULTS_MS);
+    let next = state;
+    for (const round of [...new Set(free.map(id => progressOf(state, id) + 1))].sort((a, b) => a - b)) {
+      const seats = teamSize(round, state.roundPlan) * 2;
+      const pool = free.filter(id => progressOf(state, id) + 1 === round)
+        .sort((a, b) => (state.waitSince?.[a] || 0) - (state.waitSince?.[b] || 0));
+      // who could still arrive for this round: active players behind it (playing or waiting for an earlier round)
+      const coming = active.filter(id => !pool.includes(id) && progressOf(state, id) <= round - 2);
+      const longest = Math.min(...pool.map(id => Math.max(state.waitSince?.[id] || 0, state.startedAt || 0)));
+      const full = Math.floor(pool.length / seats) * seats;
+      const lonelyReady = pool.length > full && (!coming.length || now >= longest + ROLLING_WAIT_MS);
+      const players = lonelyReady ? pool : pool.slice(0, full);
+      if (!players.length) continue;
+      const seed = nextSeed();
+      const teams = draw(players, round, seed, next.history, next.matches.filter(match => roundOf(next, match) === round - 1), state.roundPlan);
+      const fighters = { ...next.fighters }, nextFighters = { ...next.nextFighters };
+      for (const id of players) if (Object.hasOwn(nextFighters, id)) { fighters[id] = nextFighters[id]; delete nextFighters[id]; }
+      const created = teams.map(([left, right], index) => {
+        const order = interleave(left, right, (round + index) % 2 === 0);
+        return { left, right, order, active: order[0], turn: 0, stage: 'answer', deadline: now + ANSWER_MS, since: now, leftPoints: 0, rightPoints: 0, round, seed: (seed + index * 7919) >>> 0 };
+      });
+      // finished matchups whose players have all moved on are removed (keeps the shared room small)
+      const moving = new Set(players);
+      const kept = next.matches.filter(match => match.stage !== 'done' || match.order.some(id => !isBot(id) && !moving.has(id) && progressOf(next, id) === roundOf(next, match)));
+      next = { ...next, matches: [...kept, ...created], fighters, nextFighters, history: recordDraw(next.history, teams),
+        round: Math.max(next.round || 0, round), seed };
+    }
+    // everyone who is still here has played every round → the class aiming check
+    const unfinished = next.matches.some(match => match.stage !== 'done' && match.order.some(id => !isBot(id)));
+    if (!unfinished && active.length && active.every(id => progressOf(next, id) >= total)) {
+      return next.startedAt && next.protocol >= 23 ? { ...next, phase: 'assessment', assessmentDeadline: now + AIM_CHECK_MS } : { ...next, phase: 'ended' };
+    }
+    return next;
+  }
+
   function nextRoundAt(state) {
     return state.phase === 'results' ? Math.max(...state.matches.map(match => match.deadline)) + (modeBreak(state) ? MODE_BREAK_MS : RESULTS_MS) : null;
   }
@@ -4272,6 +4338,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
     }
     if (state.phase === 'assessment' && now >= state.assessmentDeadline) return { ...state, phase: 'ended' };
     if (state.phase !== 'active') return state;
+    if (state.rolling && !available) return state;
     let current = state;
     for (let index = 0; index < state.matches.length; index++) {
       const match = current.matches[index];
@@ -4299,27 +4366,27 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
           current = nextTurn(current, index, match, now);
         }
       } else if (now >= match.since + BOT_MS) {
-        const request = { round: state.round, match: index, turn: match.turn, stage: match.stage, player };
+        const request = { round: roundOf(state, match), match: index, turn: match.turn, stage: match.stage, player };
         if (match.stage === 'aim') {
           for (const id of aimingPlayers(match).filter(isBot)) {
-            current = action(current, { ...request, player: id, ...rules.botShot(state.seed, id, match, state.round) }, now, rules);
+            current = action(current, { ...request, player: id, ...rules.botShot(seedOf(state, match), id, match, roundOf(state, match)) }, now, rules);
           }
         } else if (match.stage === 'answer') {
-          const questionSeed = state.seed;
-          const questionNumber = (state.round - 1) + match.turn;
+          const questionSeed = seedOf(state, match);
+          const questionNumber = (roundOf(state, match) - 1) + match.turn;
           for (const id of answeringPlayers(match).filter(isBot)) {
             const correct = rules.correct(state.grade, questionNumber, questionSeed);
-            const answer = botSucceeds(questionSeed, state.round, match.turn, id) ? correct : (correct + 1) % 3;
+            const answer = botSucceeds(questionSeed, roundOf(state, match), match.turn, id) ? correct : (correct + 1) % 3;
             current = action(current, { ...request, player: id, answer, questionSeed, questionNumber }, now, rules);
           }
         }
       }
     }
-    return current;
+    return state.rolling ? rollingPair(current, now, rules.nextSeed, available) : current;
   }
 
   const api = { DEFAULT_ROUND_PLAN, AIM_MS, ANSWER_MS, IMPACT_MS, CRITICAL_IMPACT_MS, KNOCKOUT_IMPACT_MS, LAUNCH_DELAY_MS, MAX_HEALTH, randomFor, mode, teamSize, roundCount, validRoundPlan,
-    isBot, isAway, botSucceeds, isTeam, slotOf, sideOf, knockoutsOf, knockoutGoal, answeringPlayers, aimingPlayers, draw, start, missingSeats, matchmake, resumeMatch, turnPlayer,
+    isBot, isAway, roundOf, seedOf, progressOf, rollingPair, ROLLING_WAIT_MS, botSucceeds, isTeam, slotOf, sideOf, knockoutsOf, knockoutGoal, answeringPlayers, aimingPlayers, draw, start, missingSeats, matchmake, resumeMatch, turnPlayer,
     currentTurn, canAssess, AIM_CHECK_SHOTS, modeBreak, canPickFighter, action, tick, nextRoundAt, healthOf, setbackOf, injuriesOf, lostLimbsOf, isPinned, opponentFor };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.LaunchTournament = api;
@@ -6883,8 +6950,9 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
   const answerPopup = $('answer-popup');
   const answerMessages = { correct: 'Correct answer!', wrong: 'Incorrect answer', timeout: 'Time’s up' };
   const opponentSide = $('opponent-side');
-  const PROTOCOL = 23;
-  const SESSION = 'efi-launch-room-v' + PROTOCOL;
+  const PROTOCOL = 24;   // 24: rolling matchups (each player's next matchup starts when ready)
+  const SESSION = 'efi-launch-room-v23';
+  const ROOM_PROTOCOLS = [23, 24];   // rooms this version can play (23 = one shared round)
   const roundFields = [1, 2, 3].map(size => $('rounds-' + size));
   const PRACTICE = 'efi-launch-practice-v3';
   const FAVORITE = 'efi-launch-fighter';
@@ -7156,7 +7224,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
         const keys = await LaunchAnswers.createKeys();
         savedPrivateKey = keys.privateKey;
         answerPrivateKey = await LaunchAnswers.importPrivate(savedPrivateKey);
-        const result = await remote.create({ ...newState(Number($('grade').value)), answerPublicKey: keys.publicKey });
+        const result = await remote.create({ ...newState(Number($('grade').value)), rolling: true, answerPublicKey: keys.publicKey });
         if (!result.committed) throw new Error('That room code is in use. Try Host class again.');
         state = result.snapshot.val();
       } else if (restored && remote.initial?.state?.host === player) {
@@ -7165,7 +7233,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
         answerPrivateKey = await LaunchAnswers.importPrivate(savedPrivateKey);
       } else {
         if (!remote.initial?.state) throw new Error('Class room not found. Check the code with your teacher.');
-        if (remote.initial.state.protocol !== PROTOCOL) throw new Error('Ask your teacher for a room code from the updated game.');
+        if (!ROOM_PROTOCOLS.includes(remote.initial.state.protocol)) throw new Error('Ask your teacher for a room code from the updated game.');
         answerPublicKey = await LaunchAnswers.importPublic(remote.initial.state.answerPublicKey);
         const result = await remote.join(name, fighter);
         if (!result.committed) throw new Error('The tournament is full or has already started.');
@@ -7333,7 +7401,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
   }
 
   function turnToken(match) {
-    return match ? [state.round, fieldIndex, match.turn, match.stage, T.turnPlayer(match)].join('/') : '';
+    return match ? [T.roundOf(state, match), fieldIndex, match.turn, match.stage, T.turnPlayer(match)].join('/') : '';
   }
 
   function deckStorageKey() {
@@ -7341,7 +7409,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
   }
 
   function turnKey(match) {
-    return [tournamentKey, state.round, fieldIndex, match.turn].join('/');
+    return [tournamentKey, T.roundOf(state, match), fieldIndex, match.turn].join('/');
   }
 
   function drawCard(match) {
@@ -7355,7 +7423,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
 
   function canAct(stage) {
     const match = myMatch();
-    const request = { player, round: state?.round, match: fieldIndex, turn: match?.turn, stage };
+    const request = { player, round: state && T.roundOf(state, match), match: fieldIndex, turn: match?.turn, stage };
     return !!((practice || remote?.connected) && state && T.currentTurn(state, request, currentTime()) && pending !== turnToken(match));
   }
 
@@ -7363,7 +7431,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
     if (!canAct(stage)) return;
     const match = myMatch();
     const token = turnToken(match);
-    const request = { player, round: state.round, match: fieldIndex, turn: match.turn, stage, ...payload };
+    const request = { player, round: T.roundOf(state, match), match: fieldIndex, turn: match.turn, stage, ...payload };
     if (stage === 'answer') {
       if (activeCard?.turnKey !== turnKey(match)) return;
       request.questionSeed = activeCard.seed;
@@ -7488,18 +7556,19 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
       modePickKey = '';
       return;
     }
-    const key = state.round + '/' + state.seed;
+    const pickRound = state.rolling ? T.progressOf(state, player) : state.round;
+    const key = pickRound + '/' + state.seed;
     if (modePickKey !== key) {
       modePickKey = key;
       modePick = Fighters.byId(state.nextFighters?.[player]) || fighterFor(player);
-      $('mode-break-heading').textContent = 'Choose your fighter for ' + T.mode(state.round + 1, state.roundPlan);
+      $('mode-break-heading').textContent = 'Choose your fighter for ' + T.mode(pickRound + 1, state.roundPlan);
       buildRoster('mode-roster', modePick, fighter => {
         modePick = fighter;
         $('confirm-fighter').textContent = 'Lock in ' + fighter.name;
       });
     }
     const locked = Fighters.byId(state.nextFighters?.[player]);
-    const request = { stage: 'fighter', player, round: state.round };
+    const request = { stage: 'fighter', player, round: pickRound };
     const waiting = submittingFighter || (!practice && !remote?.connected);
     $('mode-roster').disabled = !!locked || waiting;
     if (locked) $('mode-roster').querySelector('input[value="' + locked.id + '"]').checked = true;
@@ -7509,7 +7578,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
   }
 
   async function confirmFighter() {
-    const request = { stage: 'fighter', player, round: state.round, fighter: modePick.id };
+    const request = { stage: 'fighter', player, round: state.rolling ? T.progressOf(state, player) : state.round, fighter: modePick.id };
     if (submittingFighter || !T.canPickFighter(state, request, currentTime())) return;
     if (practice) {
       publish(T.action(state, request, currentTime(), rules));
@@ -7548,10 +7617,18 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
     const visible = match?.stage === 'done' && state.phase !== 'ended';
     $('match-waiting').hidden = !visible;
     if (!visible) return;
-    const total = state.matches.length;
-    const done = state.matches.filter(item => item.stage === 'done').length;
-    const title = state.phase === 'results' ? 'Setting up the next matchup' : 'Waiting for the next matchup';
-    const count = done === total ? 'All matches complete' : done + ' of ' + total + ' matches complete';
+    let total = state.matches.length;
+    let done = state.matches.filter(item => item.stage === 'done').length;
+    let title = state.phase === 'results' ? 'Setting up the next matchup' : 'Waiting for the next matchup';
+    let count = done === total ? 'All matches complete' : done + ' of ' + total + ' matches complete';
+    if (state.rolling) {
+      const next = T.progressOf(state, player) + 1, last = T.roundCount(state.roundPlan);
+      const busy = new Set(state.matches.filter(item => item.stage !== 'done').flatMap(item => item.order));
+      const ready = availablePlayers().filter(id => !busy.has(id) && T.progressOf(state, id) + 1 === next).length;
+      total = T.teamSize(Math.min(next, last), state.roundPlan) * 2; done = Math.min(ready, total);
+      title = next > last ? 'You finished every round' : 'Finding your round ' + next + ' matchup';
+      count = next > last ? 'Waiting for classmates to finish' : ready + ' of ' + total + ' players ready · a bot fills an empty seat soon';
+    }
     if ($('wait-heading').textContent !== title) $('wait-heading').textContent = title;
     if ($('wait-count').textContent !== count) $('wait-count').textContent = count;
     const progress = $('wait-progress');
@@ -7655,7 +7732,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
 
   function render() {
     if (!state) return;
-    const { phase, grade, round } = state;
+    const { phase, grade } = state;
     const host = isHost();
     if (host && !practice) {
       gradebook.queue(LaunchGradebook.reportFor(state, members, code));
@@ -7664,9 +7741,12 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
     updateDriveStatus();
     $('download-grades').hidden = !host || practice || !state.startedAt;
     const assessing = renderAssessment();
-    const assigned = state.matches?.findIndex(match => match.order.includes(player)) ?? -1;
+    // rolling rooms keep the previous matchup for a moment: show the newest one that includes this player
+    let assigned = -1;
+    state.matches?.forEach((item, index) => { if (item.order.includes(player) && (assigned < 0 || T.roundOf(state, item) > T.roundOf(state, state.matches[assigned]))) assigned = index; });
     fieldIndex = assigned >= 0 ? assigned : host && state.matches?.length ? 0 : -1;
     const match = myMatch();
+    const round = T.roundOf(state, match), seed = T.seedOf(state, match);
     const seats = match?.left.length ?? 1;
     const team = seats > 1;
     const trio = seats === 3;
@@ -7686,7 +7766,8 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
     $('advance').hidden = $('round-setup').hidden = !configuring;
     if (configuring) updateRoundControls();
     $('network').hidden = practice;
-    const choosing = !tutorial && assigned >= 0 && T.modeBreak(state);
+    const choosing = !tutorial && assigned >= 0 && (T.modeBreak(state) || (state.rolling && !!match && match.stage === 'done' &&
+      T.canPickFighter(state, { stage: 'fighter', player, round: T.progressOf(state, player) }, currentTime()) || !!(state.rolling && state.nextFighters?.[player] && match?.stage === 'done')));
     renderModeBreak(choosing);
     const rankings = !tutorial && (T.modeBreak(state) || phase === 'assessment' || phase === 'ended');
     renderLeaderboard(rankings, phase === 'assessment' || phase === 'ended');
@@ -7698,7 +7779,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
     const opponents = assigned >= 0 ? match[match.left.includes(player) ? 'right' : 'left'] : [];
     $('match-opponents').hidden = !opponents.length;
     $('match-opponents').textContent = 'Opponents · ' + opponents.map(getName).join(' · ');
-    $('arena-name').textContent = match ? (scene?.round === round && scene.seed === state.seed ? scene.level.name : arenaFor(round).name) + (match.stage === 'done' ? '' : ' · Turn ' + (match.turn + 1)) : '';
+    $('arena-name').textContent = match ? (scene?.round === round && scene.seed === seed ? scene.level.name : arenaFor(round, seed).name) + (match.stage === 'done' ? '' : ' · Turn ' + (match.turn + 1)) : '';
     let details = '';
     if (state.matchmakingUntil) details = '';
     else if (phase === 'lobby') details = host ? 'Share the room code. Start when at least one student has joined.' : 'Waiting for your teacher to start.';
@@ -7805,14 +7886,14 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
       $('feedback').hidden = true;
     }
 
-    if (!scene || scene.round !== round || scene.seed !== state.seed) {
+    if (!scene || scene.round !== round || scene.seed !== seed) {
       const background = document.createElement('canvas');
-      const level = arenaFor(round);
+      const level = arenaFor(round, seed);
       background.width = Arenas.widthOf(level);
       if (scene?.background.width !== background.width) viewportDirty = true;
       background.height = P.HEIGHT;
       Art.terrain(background.getContext('2d'), level, background.width, P.HEIGHT, P.GROUND);
-      scene = { round, seed: state.seed, level, background };
+      scene = { round, seed, level, background };
       trace = null;
     }
     const shot = match.stage === 'flight' ? match.shot : null;
@@ -7829,8 +7910,8 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
   function buildTrace(shot, match) {
     const weapon = P.weaponFor(shot.weapon);
     const mirrored = match.right.includes(shot.player);
-    const field = shooterField(match, shot.player, mirrored, scene.level);
-    const target = shotTargets(match, state.seed, field, shot.victim, shot.knockback);
+    const field = shooterField(match, shot.player, mirrored, scene.level, T.seedOf(state, match));
+    const target = shotTargets(match, T.seedOf(state, match), field, shot.victim, shot.knockback);
     // A resumed shot from an earlier version still uses its original pull.
     field.fixedSpeed = shot.angle != null;
     const pull = field.fixedSpeed ? P.anglePull(shot.angle) : shot.pull;
@@ -8027,7 +8108,7 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
     const key = [mirrored, back, slot, match.turn].join(':');
     if (scene.fieldKey !== key) {
       scene.fieldKey = key;
-      scene.field = shooterField(match, shooter, mirrored, scene.level);
+      scene.field = shooterField(match, shooter, mirrored, scene.level, T.seedOf(state, match));
     }
     return scene.field;
   }
@@ -8065,7 +8146,9 @@ var planck=function(t){var i={};function e(s){if(i[s])return i[s].exports;var o=
       const label = seconds + ' s';
       if (clock.textContent !== label) clock.textContent = label;
     }
-    if (!$('mode-break').hidden) {
+    // rolling rooms: no shared countdown — the pick stays open until the player's matchup starts
+    $('mode-clock').hidden = !!state?.rolling;
+    if (!$('mode-break').hidden && !state?.rolling) {
       const remaining = Math.max(0, Math.ceil((T.nextRoundAt(state) - currentTime()) / 1000));
       const clock = $('mode-clock');
       const label = remaining + ' s';
