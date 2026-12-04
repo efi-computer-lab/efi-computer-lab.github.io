@@ -260,6 +260,12 @@ body.menu .helpbtn{display:none}
 .endacc{display:inline-flex;align-items:baseline;gap:8px;margin-left:22px;font-family:var(--disp);font-size:40px;font-weight:700}
 .endacc small{font-size:16px;color:var(--soft);letter-spacing:.1em;text-transform:uppercase}
 
+/* class picker + welcome back */
+.secs{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.secs span{font-family:var(--disp);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--gold)}
+.secb{font:700 17px var(--disp);letter-spacing:.04em;padding:10px 22px;border-radius:12px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);color:#fff}
+.secb.on{background:var(--gold);color:#3a2200;border-color:var(--gold)}
+.wb{text-align:center}.wb img{height:120px}.wb h2{font-family:var(--disp);font-size:30px;margin:4px 0 8px}.wb p{font-size:17px;line-height:1.5;margin:0 0 16px}
 /* live class battlefield */
 .shot{position:absolute;z-index:7;pointer-events:none;transform:translate(-50%,50%)}
 .shot img{display:block;filter:drop-shadow(0 0 6px rgba(255,255,255,.7))}
@@ -299,7 +305,7 @@ body.menu .helpbtn{display:none}
 @media (max-width:1000px){.menu-wrap{grid-template-columns:1fr}.cards{grid-template-columns:repeat(4,1fr)}.endgrid{grid-template-columns:1fr}}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612042305',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612050010',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -493,7 +499,7 @@ function drawAcc(drop){
   if (drop) { anim(el, 'drop', 450); const m = document.createElement('div'); m.className = 'minus'; m.textContent = drop; el.appendChild(m); setTimeout(() => m.remove(), 1000); }
 }
 function load(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch(e){ return null; } }
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} try { cloudSave(); } catch(e){} }
 
 // every scored item gets an id; first answer decides the mark
 const TOTAL = D.stations.reduce((n, st) => n + st.games.reduce((m, g) => m + itemCount(g), 0), 0);
@@ -636,18 +642,57 @@ function defeatMonster(after){   // end of a slide: final blow, rival knocked do
 
 function slideImg(n){ return '<div class="slidebox"><img alt="Slide ' + n + '" src="' + SL[n - 1] + '"></div>'; }
 
+
+// ---- progress never lost: saved on this PC (every answer) AND online (Firebase), resume by name on any PC ----
+const SECS = ({ g6: ['Kepler'], g7: ['Galileo'], g8: ['Darwin'], g9: ['Curie', 'Newton'], g10: ['Tesla'], g11: ['Einstein'], g12: ['Hawking'] })[D.id] || ['Class'];
+const SAVEROOM = (Q.get('saveroom') || ('W10SAVE-' + D.id)).toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 16);
+let DBX = null, cT = 0;
+function db(){
+  if (DBX !== null) return DBX;
+  DBX = false;
+  if (Q.get('offline') || !window.firebase || !window.GK_ONLINE_CONFIG) return DBX;
+  try { DBX = firebase.initializeApp(window.GK_ONLINE_CONFIG, 'w10review').database(); } catch (e) { DBX = false; }
+  return DBX;
+}
+const newPid = () => 'p' + Math.random().toString(36).slice(2, 12).replace(/[^a-z0-9]/g, '0') + 'x';
+function saveKey(name, sec){ sec = sec || (SECS.length === 1 ? SECS[0] : ''); let k = ('s' + (sec || '') + name).toLowerCase().replace(/[^a-z0-9]/g, ''); while (k.length < 6) k += 'x'; return k.slice(0, 20); }
+function perSlide(){
+  return D.stations.map((st, i) => { let t = 0, ok = 0; Object.keys(S.items).forEach(k => { if (k.startsWith('s' + i + 'g')) { t++; ok += S.items[k]; } }); return [ok, t]; });
+}
+function record(){
+  const per = perSlide();
+  return { name: S.name.slice(0, 16), sec: S.sec || SECS[0], hero: heroId(), st: S.station, ph: S.phase, done: S.done ? 1 : 0,
+    items: S.items, ok: S.ok || 0, bad: S.bad || 0, pts: points(), acc: acc(), total: TOTAL, slides: N,
+    per: per.map(x => x[0] + '/' + x[1]).join(' '), weak: D.stations.filter((st, i) => per[i][1] && per[i][0] < per[i][1]).map(st => st.title).join('; '),
+    best: S.best || 0, runs: S.runs || 1, pid: S.pid || '', started: S.started || 0, finished: S.finished || 0, h: firebase.database.ServerValue.TIMESTAMP };
+}
+function cloudSave(now){
+  if (!S.name || S.phase === 'name' || !S.pid) return;
+  const d = db(); if (!d) return;
+  clearTimeout(cT);
+  const go = () => { try { d.ref('rooms/' + SAVEROOM + '/players/' + saveKey(S.name, S.sec)).set(record()).catch(() => {}); } catch (e) {} };
+  if (now) go(); else cT = setTimeout(go, 250);
+}
+function lookup(nm, sec, cb){
+  const d = db(); if (!d || navigator.onLine === false) return cb(null);
+  let fin = false; const end = v => { if (!fin) { fin = true; clearTimeout(t); cb(v); } }, t = setTimeout(() => end(null), 4000);
+  d.ref('rooms/' + SAVEROOM + '/players/' + saveKey(nm, sec)).once('value').then(x => end(x.val())).catch(() => end(null));
+}
+addEventListener('pagehide', () => { save(); cloudSave(true); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { save(); cloudSave(true); } });
+
 // ---- live class battlefield (Firebase room per grade + day; works without internet, then solo) ----
 const NETV = { on: false, peers: {}, els: {}, last: '', off: 0, me: null, room: '' };
 function netStart(){
   if (NETV.me || Q.get('offline') || !S.name || S.phase === 'name' || !window.firebase || !window.GK_ONLINE_CONFIG) return;
   try {
-    const app = firebase.initializeApp(window.GK_ONLINE_CONFIG, 'w10review'), db = app.database(), d = new Date();
+    const dbx = db(), d = new Date(); if (!dbx) return;
     NETV.room = (Q.get('room') || ('W10' + D.id + '-' + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'))).toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 16);
-    if (!/^p[a-z0-9]{8,16}$/.test(S.pid || '')) { S.pid = 'p' + Math.random().toString(36).slice(2, 12).replace(/[^a-z0-9]/g, '0'); save(); }
-    const base = db.ref('rooms/' + NETV.room + '/players');
+    if (!/^p[a-z0-9]{8,18}$/.test(S.pid || '')) { S.pid = newPid(); save(); }
+    const base = dbx.ref('rooms/' + NETV.room + '/players');
     NETV.me = base.child(S.pid); NETV.t0 = Date.now(); setTimeout(drawPeers, 8500);
-    db.ref('.info/serverTimeOffset').on('value', x => { NETV.off = x.val() || 0; });
-    db.ref('.info/connected').on('value', x => { NETV.on = !!x.val(); if (NETV.on) { NETV.me.onDisconnect().update({ on: 0 }); NETV.last = ''; netPush(); } drawPeers(); });
+    dbx.ref('.info/serverTimeOffset').on('value', x => { NETV.off = x.val() || 0; });
+    dbx.ref('.info/connected').on('value', x => { NETV.on = !!x.val(); if (NETV.on) { cloudSave(true); NETV.me.onDisconnect().update({ on: 0 }); NETV.last = ''; netPush(); } drawPeers(); });
     const up = x => { if (x.key === S.pid) return; const old = NETV.peers[x.key]; NETV.peers[x.key] = x.val(); peerEvent(x.key, old, x.val()); drawPeers(); };
     base.on('child_added', up); base.on('child_changed', up);
     base.on('child_removed', x => { delete NETV.peers[x.key]; drawPeers(); });
@@ -720,6 +765,7 @@ function nameScreen(){
     '<h1>' + words + '<em>Review Quest</em></h1>' +
     '<p class="lead">Read each slide, win each challenge, and lead your champion to the finish line.</p>' +
     '<div class="steps"><div><b>1</b>Read the slide</div><div><b>2</b>Win the challenge</div><div><b>3</b>Reach the finish</div></div>' +
+    (SECS.length > 1 ? '<div class="secs" id="secs"><span>Your class</span>' + SECS.map(x => '<button class="secb' + (S.sec === x ? ' on' : '') + '" data-s="' + x + '">' + x + '</button>').join('') + '</div>' : '') +
     '<div class="namebox"><input class="name" id="nm" maxlength="24" placeholder="Your English name" value="' + (S.name || '') + '"><button class="btn" id="go">' + ic('play') + 'Start</button></div><div class="err" id="er"></div>' +
     '</div><div class="roster"><h3>Choose your champion</h3><p>The fighters from Skyline Showdown are back.</p><div class="cards" id="hs">' +
     HEROES.map(id => { const f = spr(id); return '<button class="fcard' + (heroId() === id ? ' on' : '') + '" data-id="' + id + '"><img alt="" src="' + f.url + '"><b>' + f.name + '</b><small>' + f.role + '</small></button>'; }).join('') +
@@ -727,8 +773,16 @@ function nameScreen(){
   const go = () => {
     let v = $('#nm').value.trim().replace(/\s+/g, ' ');
     if (!/^[A-Za-z][A-Za-z .'-]*$/.test(v) || v.replace(/[^A-Za-z]/g, '').length < 2) { $('#er').textContent = 'Type your English name (letters only).'; anim($('#nm'), 'shake', 400); return; }
-    S.name = v.replace(/\b[a-z]/g, c => c.toUpperCase()); S.hero = heroId(); S.phase = 'guide'; save(); initTrack(); render();
+    const nm = v.replace(/\b[a-z]/g, c => c.toUpperCase()), sec = SECS.length === 1 ? SECS[0] : S.sec;
+    if (!sec) { $('#er').textContent = 'Tap your class first.'; anim($('#secs'), 'shake', 400); return; }
+    $('#go').disabled = true; $('#er').textContent = db() ? 'Looking for your saved progress…' : '';
+    lookup(nm, sec, rec => {
+      $('#go').disabled = false; $('#er').textContent = '';
+      if (rec && rec.pid && rec.pid !== S.pid && (rec.st > 0 || rec.done || (rec.items && Object.keys(rec.items).length))) return welcomeBack(nm, sec, rec);
+      S.name = nm; S.sec = sec; S.hero = heroId(); if (!S.pid) S.pid = newPid(); S.started = S.started || Date.now(); S.phase = 'guide'; save(); initTrack(); render();
+    });
   };
+  document.querySelectorAll('#secs .secb').forEach(b => b.onclick = () => { S.sec = b.dataset.s; document.querySelectorAll('#secs .secb').forEach(x => x.classList.toggle('on', x === b)); $('#er').textContent = ''; });
   document.querySelectorAll('#hs .fcard').forEach(b => b.onclick = () => {
     S.hero = b.dataset.id; document.querySelectorAll('#hs .fcard').forEach(x => x.classList.toggle('on', x === b)); save(); anim(b, 'pop', 350);
   });
@@ -737,6 +791,22 @@ function nameScreen(){
 
 function headHtml(kicker, title, right){
   return '<div class="head"><div class="tt"><div class="kicker">' + kicker + '</div><h2 id="gq">' + title + '</h2></div>' + (right || '') + '</div>';
+}
+
+function welcomeBack(nm, sec, rec){
+  const o = document.createElement('div'); o.className = 'helpover';
+  const f = spr(HEROES.includes(rec.hero) ? rec.hero : 'fern');
+  o.innerHTML = '<div class="panel wb" style="width:min(640px,100%)"><img alt="" src="' + f.url + '"><div class="kicker">Saved progress found</div><h2>Welcome back, ' + nm + '!</h2>' +
+    '<p>' + (rec.done ? 'You already finished this review: <b>' + rec.pts + ' / 100</b>, accuracy <b>' + rec.acc + '%</b>.' : 'You stopped at <b>slide ' + (rec.st + 1) + ' of ' + N + '</b>. Accuracy <b>' + rec.acc + '%</b>. Nothing is lost.') + '</p>' +
+    '<div class="gfoot"><button class="btn dark" id="wbn">I am a different ' + nm + '</button><button class="btn" id="wbc">' + ic('play') + 'Continue</button></div></div>';
+  document.body.appendChild(o);
+  o.querySelector('#wbc').onclick = () => {
+    o.remove();
+    S = Object.assign(fresh(), { name: rec.name, sec: sec, hero: rec.hero, station: rec.done ? N : rec.st, game: 0, phase: rec.ph === 'guide' ? 'guide' : 'read',
+      items: rec.items || {}, ok: rec.ok || 0, bad: rec.bad || 0, done: !!rec.done, best: rec.best || 0, runs: rec.runs || 1, pid: rec.pid, started: rec.started || Date.now(), finished: rec.finished || 0 });
+    save(); initTrack(); render();
+  };
+  o.querySelector('#wbn').onclick = () => { o.remove(); $('#er').textContent = 'That name is taken in your class. Add the first letter of your last name, e.g. "' + nm + ' B".'; $('#nm').focus(); };
 }
 
 function guideHtml(){
@@ -819,8 +889,8 @@ function gameScreen(){
   $('#pk').onclick = peek;
   const api = {
     id: (k) => 's' + S.station + 'g' + S.game + ':' + k,
-    ok(id, msg){ S.ok = (S.ok || 0) + 1; mark(id, true); drawAcc(); good(); cur++; hitMonster(); fb(msg || pick(['Great!','Correct!','Nice hit!','Well done!']), 'ok'); },
-    no(id, msg, el){ const a0 = acc(); S.bad = (S.bad || 0) + 1; mark(id, false); const d = acc() - a0; drawAcc(d < 0 ? d + '%' : ''); bad(); monsterLaughs(); fb(msg || 'Not quite — try again!', 'bad'); $('#pk').style.display = ''; if (el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); } },
+    ok(id, msg){ S.ok = (S.ok || 0) + 1; mark(id, true); save(); drawAcc(); good(); cur++; hitMonster(); fb(msg || pick(['Great!','Correct!','Nice hit!','Well done!']), 'ok'); },
+    no(id, msg, el){ const a0 = acc(); S.bad = (S.bad || 0) + 1; mark(id, false); save(); const d = acc() - a0; drawAcc(d < 0 ? d + '%' : ''); bad(); monsterLaughs(); fb(msg || 'Not quite — try again!', 'bad'); $('#pk').style.display = ''; if (el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); } },
     done(){ setTimeout(nextGame, 1100); },
     area: $('#ga'), q: (t) => { $('#gq').innerHTML = t; }
   };
@@ -1030,11 +1100,11 @@ function endScreen(){
     '<div class="record"><div class="rh">Record for your teacher</div>' + rec + '</div>' +
     '<button class="btn dark" id="again">' + ic('redo') + 'Play again</button></div></div>';
   confetti(50);
-  $('#again').onclick = () => { if (confirm('Start again from slide 1? Your score will reset.')) { const nm = S.name, h = S.hero; S = fresh(); S.name = nm; S.hero = h; save(); initTrack(); render(); } };
+  $('#again').onclick = () => { if (confirm('Start again from slide 1? Your score will reset.')) { const o = S, b = Math.max(o.best || 0, o.done ? points() : 0); S = fresh(); S.name = o.name; S.hero = o.hero; S.sec = o.sec; S.pid = o.pid; S.best = b; S.runs = (o.runs || 1) + 1; S.phase = 'read'; save(); initTrack(); render(); } };
 }
 
 // test hooks
-window.REVIEW_APP = { fx: { hitMonster, monsterLaughs, shoot }, net: NETV, state: () => S, total: TOTAL, points, acc, render, reset(){ S = fresh(); save(); initTrack(); render(); } };
+window.REVIEW_APP = { save: () => save(), fx: { hitMonster, monsterLaughs, shoot }, net: NETV, state: () => S, total: TOTAL, points, acc, render, reset(){ S = fresh(); save(); initTrack(); render(); } };
 render();
 })();
 </script>
