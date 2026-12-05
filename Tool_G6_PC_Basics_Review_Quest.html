@@ -313,7 +313,7 @@ body.menu .helpbtn{display:none}
 @media (max-width:1000px){.menu-wrap{grid-template-columns:1fr}.cards{grid-template-columns:repeat(4,1fr)}.endgrid{grid-template-columns:1fr}}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612051500',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612051700',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -458,7 +458,10 @@ window.ART = {"cover": "data:image/webp;base64,UklGRo7pAgBXRUJQVlA4IILpAgCwjwydA
 const D = window.REVIEW, SL = window.SLIDES, ART = window.ART;
 const Q = new URLSearchParams(location.search);
 const READ = +Q.get('read') || 120; // max reading time; then the game starts by itself
-const KEY = 'efi.w10.review.' + D.id + '.v1';
+// Teacher master control: ?master=<code> (not shown to students). Jump to any slide / challenge / end screen;
+// never saves to the cloud, never joins the live class track, keeps its own save on this PC.
+const MASTER = (s => { let x = 5381; for (const c of String(s || '').trim().toLowerCase()) x = ((x * 33) ^ c.charCodeAt(0)) >>> 0; return x.toString(36); })(Q.get('master')) === '5cmr8z';
+const KEY = 'efi.w10.review.' + D.id + '.v1' + (MASTER ? '.master' : '');
 const $ = (s, el) => (el || document).querySelector(s);
 const panel = $('#panel');
 document.title = D.title; $('#ttl').textContent = D.title;
@@ -681,6 +684,7 @@ function record(){
     best: S.best || 0, runs: S.runs || 1, pid: S.pid || '', started: S.started || 0, finished: S.finished || 0, h: firebase.database.ServerValue.TIMESTAMP };
 }
 function cloudSave(now){
+  if (MASTER) return;
   if (!S.name || S.phase === 'name' || !S.pid) return;
   const d = db(); if (!d) return;
   clearTimeout(cT);
@@ -698,7 +702,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { sav
 // ---- live class battlefield (Firebase room per grade + day; works without internet, then solo) ----
 const NETV = { on: false, peers: {}, els: {}, last: '', off: 0, me: null, room: '' };
 function netStart(){
-  if (NETV.me || Q.get('offline') || !S.name || S.phase === 'name' || !window.firebase || !window.GK_ONLINE_CONFIG) return;
+  if (MASTER || NETV.me || Q.get('offline') || !S.name || S.phase === 'name' || !window.firebase || !window.GK_ONLINE_CONFIG) return;
   try {
     const dbx = db(), d = new Date(); if (!dbx) return;
     NETV.room = (Q.get('room') || ('W10' + D.id + '-' + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'))).toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 16);
@@ -1104,6 +1108,7 @@ let BT = null;
 function battleRoom(){ const d = new Date(), md = String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); return ('W10-' + D.id + String(S.sec || SECS[0] || '').replace(/[^A-Za-z]/g, '').slice(0, 3) + '-' + md).toUpperCase(); }
 function battleUrl(){
   const q = new URLSearchParams({ room: battleRoom(), w10: '1', grade: D.id.slice(1), name: S.name || '', sec: S.sec || '', hero: String(S.hero || 0), pts: String(points()), acc: String(acc()) });
+  if (MASTER) q.set('master', Q.get('master'));
   return (Q.get('battle') || BATTLE_FILE) + '?' + q.toString();
 }
 function stopBattle(){ if (BT) clearInterval(BT); BT = null; const n = document.querySelector('.bnote'); if (n) n.remove(); }
@@ -1150,7 +1155,45 @@ function endScreen(){
 }
 
 // test hooks
-window.REVIEW_APP = { battleUrl, battleRoom, save: () => save(), fx: { hitMonster, monsterLaughs, shoot }, net: NETV, state: () => S, total: TOTAL, points, acc, render, reset(){ S = fresh(); save(); initTrack(); render(); } };
+// ---- teacher master control (only with ?master=<code>) ----
+function masterJump(st, game, phase){
+  stopBattle();
+  if (!S.name) { S.name = 'Test Teacher'; S.sec = SECS[0]; S.hero = heroId(); S.pid = S.pid || newPid(); S.started = Date.now(); }
+  S.done = false; S.station = st; S.game = game || 0; S.phase = phase; cur = 0; save(); initTrack(); render();
+  const m = $('#mpanel'); if (m) m.hidden = true;
+}
+function masterEnd(){ stopBattle(); if (!S.name) masterJump(0, 0, 'read'); S.done = true; S.station = N; S.finished = Date.now(); save(); initTrack(); render(); $('#mpanel').hidden = true; }
+function masterUI(){
+  const st = document.createElement('style');
+  st.textContent = '#mbtn{position:fixed;left:12px;bottom:12px;z-index:90;background:#16203b;color:#ffd166;border:2px solid #ffd166;border-radius:14px;padding:9px 14px;font:700 15px var(--disp),system-ui;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}' +
+    '#mpanel{position:fixed;left:12px;bottom:62px;z-index:90;width:min(560px,94vw);max-height:78vh;overflow:auto;background:#101a33;color:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 20px 50px rgba(0,0,0,.5);font:14px system-ui}' +
+    '#mpanel h3{margin:0 0 4px;font:700 18px var(--disp),system-ui;color:#ffd166}#mpanel .mrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 0;border-top:1px solid rgba(255,255,255,.1)}' +
+    '#mpanel .mrow b{flex:1 1 100%;font-weight:600}#mpanel button{background:#2b3a72;color:#fff;border:0;border-radius:9px;padding:6px 11px;font:600 13px system-ui;cursor:pointer}#mpanel button:hover{background:#3c4f96}#mpanel button.hot{background:#ffd166;color:#1b1a2e}';
+  document.head.appendChild(st);
+  const b = document.createElement('button'); b.id = 'mbtn'; b.textContent = '⚙ Master control';
+  const p = document.createElement('div'); p.id = 'mpanel'; p.hidden = true;
+  const kind = { label: 'Label', doctor: 'Doctor', order: 'Order', tf: 'True/False', tap: 'Tap', sort: 'Sort', cmd: 'Command' };
+  p.innerHTML = '<h3>⚙ Master control · ' + D.title + '</h3><div style="opacity:.75;margin-bottom:6px">Teacher test mode: jump anywhere. Nothing is saved to the class results.</div>' +
+    '<div class="mrow"><b>Start</b><button data-j="name">Name screen</button><button data-j="guide">How it works</button></div>' +
+    D.stations.map((s, i) => '<div class="mrow"><b>Slide ' + (i + 1) + ' · ' + s.title + '</b><button data-s="' + i + '" data-p="read">Read slide</button>' +
+      s.games.map((g, k) => '<button data-s="' + i + '" data-g="' + k + '" data-p="game">' + (k + 1) + ' ' + (kind[g.type] || g.type) + '</button>').join('') + '</div>').join('') +
+    '<div class="mrow"><b>Finish</b><button data-j="end" class="hot">Result screen</button><button data-j="note" class="hot">Battle time! notice</button><button data-j="battle" class="hot">Open the battle (test)</button><button data-j="reset">Start over</button></div>';
+  b.onclick = () => { p.hidden = !p.hidden; };
+  p.onclick = e => {
+    const x = e.target.closest('button'); if (!x) return;
+    const j = x.dataset.j;
+    if (x.dataset.s != null) return masterJump(+x.dataset.s, +(x.dataset.g || 0), x.dataset.p);
+    if (j === 'name' || j === 'guide') { stopBattle(); S.done = false; S.phase = j; save(); render(); p.hidden = true; }
+    else if (j === 'end') masterEnd();
+    else if (j === 'note') { masterEnd(); stopBattle(); battleNote(); }
+    else if (j === 'battle') { masterEnd(); goBattle(); }
+    else if (j === 'reset') { stopBattle(); S = fresh(); save(); initTrack(); render(); p.hidden = true; }
+  };
+  document.body.appendChild(b); document.body.appendChild(p);
+}
+if (MASTER) masterUI();
+
+window.REVIEW_APP = { master: MASTER, masterJump, masterEnd, battleUrl, battleRoom, save: () => save(), fx: { hitMonster, monsterLaughs, shoot }, net: NETV, state: () => S, total: TOTAL, points, acc, render, reset(){ S = fresh(); save(); initTrack(); render(); } };
 render();
 })();
 </script>

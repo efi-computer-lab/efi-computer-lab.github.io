@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- the game draws its own colours: opt out of the browser's automatic dark mode -->
 <meta name="color-scheme" content="only light">
-<meta name="sr-build" content="20261205050648">
-<!-- Built 2026-12-05T05:06:48.682Z by tools/build.js from the spellstorm-royale project. Do not edit: edit the source and rebuild. -->
+<meta name="sr-build" content="20261205063723">
+<!-- Built 2026-12-05T06:37:23.144Z by tools/build.js from the spellstorm-royale project. Do not edit: edit the source and rebuild. -->
 <title>Spellstorm Royale</title>
 <style>/* src/client/styles.css */
 /* Spellstorm Royale · src/client/styles.css — base look shared with Arcane Realms (menus, panels, buttons, modals, question panel, toasts). Game layout: royale.css */
@@ -622,7 +622,7 @@ body.lowfx .hypeflash{display:none}body.lowfx canvas.shake{animation:none}
 
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612051500',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612051700',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -4394,7 +4394,29 @@ window.GK_ONLINE_CONFIG = {
   /** Classes of the Week 10 Review Quests (same list as the Review Quest's class buttons). */
   const CLASSES = [[6, 'Kepler'], [7, 'Galileo'], [8, 'Darwin'], [9, 'Curie'], [9, 'Newton'], [10, 'Tesla'], [11, 'Einstein'], [12, 'Hawking']];
 
-  AR.AutoHost = { attach: (S, o) => new AutoHost(S, o), roomFor, sectionFor, classInfo, sizeFor, CLASSES, DEF };
+  // ---------- teacher master control (src/client/master.js): jump to any part of a round ----------
+  /** Move the round clock to T seconds (−20 Sky Haven … 420 end). Cages before T are skipped, the next one comes on time. */
+  function jumpTo(S, T) {
+    if (!(S.s.phase === 'haven' || S.s.phase === 'battle')) return { ok: false, why: 'No round is running.' };
+    if (S.s.clock.pausedAt) S.resume();
+    if (S.s.cage) { if (!S.s.cage.liftAt) S.liftCage(); S.endCage(); }
+    const c = S.s.clock, now = S.now();
+    S.s.cageN = AR.Balance.cage.at.filter(a => a < T).length;
+    c.startedAt = now - T * 1000 - c.pausedTotal;
+    S._lastTick = now; S.touchG();
+    return { ok: true };
+  }
+  /** Straight to the end of the match: final ranking + reflection. */
+  function toFinal(D) {
+    const S = D.S;
+    if (S.s.phase === 'final') return { ok: true };
+    S.s.autoMode = 'official';
+    if (!(S.s.phase === 'haven' || S.s.phase === 'battle')) { const r = D.nextRound(); if (!r || !r.ok) return r || { ok: false }; }
+    S.s.rounds = Math.max(S.s.rounds || 1, S.s.round); S.s.round = S.s.rounds; S.endRound('teacher');   // shown as the last round (3 of 3)
+    return { ok: S.s.phase === 'final' };
+  }
+
+  AR.AutoHost = { attach: (S, o) => new AutoHost(S, o), roomFor, sectionFor, classInfo, sizeFor, jumpTo, toFinal, CLASSES, DEF };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -6787,6 +6809,84 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
 })(window);
 
 </script>
+<script>/* src/client/master.js */
+/* Spellstorm Royale · src/client/master.js — TEACHER MASTER CONTROL (Week 10). Opened only with ?master=<code>
+   (&grade=6…12 picks that grade's Review Quest questions). A private practice game on this PC (no class room, nothing
+   online) run by the same auto host as the class battle, with a ⚙ panel to jump to any part instantly:
+   warm-up / official rounds, Sky Haven, each Question Cage, the griffin drop, the last 2 minutes, results, final ranking. */
+(function (root) {
+  'use strict';
+  const AR = root.AR;
+  const code = s => { let x = 5381; for (const c of String(s || '').trim().toLowerCase()) x = ((x * 33) ^ c.charCodeAt(0)) >>> 0; return x.toString(36); };
+  const CSS = '#mbtn{position:fixed;left:12px;bottom:12px;z-index:9000;background:#16203b;color:#ffd166;border:2px solid #ffd166;border-radius:14px;padding:9px 14px;font:700 15px system-ui;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}' +
+    '#mpanel{position:fixed;left:12px;bottom:62px;z-index:9000;width:min(520px,94vw);max-height:80vh;overflow:auto;background:#101a33ee;color:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 20px 50px rgba(0,0,0,.5);font:14px system-ui}' +
+    '#mpanel h3{margin:0 0 4px;font:700 18px system-ui;color:#ffd166}#mpanel .mrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 0;border-top:1px solid rgba(255,255,255,.12)}' +
+    '#mpanel .mrow b{flex:1 1 100%;font-weight:600}#mpanel button,#mpanel select{background:#2b3a72;color:#fff;border:0;border-radius:9px;padding:6px 11px;font:600 13px system-ui;cursor:pointer}' +
+    '#mpanel button:hover{background:#3c4f96}#mpanel button.hot{background:#ffd166;color:#1b1a2e}#mstat{opacity:.85;margin:4px 0 2px;font-variant-numeric:tabular-nums}';
+
+  const Master = AR.Master = {
+    ok: c => code(c) === '5cmr8z',
+    start(app, q) {
+      this.app = app; this.q = q;
+      const grade = Math.min(12, Math.max(6, Number(q.get('grade')) || 9));
+      app.endSession(); AR.Net.resetPractice();
+      return AR.Host.open({ transport: 'local', bankId: 'w10g' + grade, practice: false }).then(host => {
+        const D = AR.AutoHost.attach(host.S, { grade, sec: 'Master', firstWaitSec: 1 });
+        host.S.s.autoClass = 'Grade ' + grade + ' (master test)';
+        return AR.Client.join({ room: host.room, name: 'Teacher Test', look: app.look, transport: 'local' }).then(link => {
+          app.startStudent(link, false);   // the real student screen (classroom mode, like the class battle)
+          Object.assign(this, { host, D, S: host.S, grade });
+          this.ui();
+          return this;
+        });
+      }).catch(e => { AR.ui.toast(e.message, 'warn'); });
+    },
+    act(fn) { try { const r = fn(); if (r && r.ok === false && r.why) AR.ui.toast(r.why, 'warn'); } catch (e) { console.error('[master]', e); } this.host.flush(); this.status(); },
+    running() { const ph = this.S.s.phase; return ph === 'haven' || ph === 'battle'; },
+    ensureRound() { if (!this.running()) { if (this.S.s.phase === 'final') { this.S.newMatch(); this.S.s.autoMode = 'warm'; } this.D.nextRound(); } },
+    jump(T) { this.act(() => { this.ensureRound(); return AR.AutoHost.jumpTo(this.S, T); }); },
+    ui() {
+      if (document.getElementById('mbtn')) { this.status(); return; }
+      const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+      const b = document.createElement('button'); b.id = 'mbtn'; b.textContent = '⚙ Master control';
+      const p = this.panel = document.createElement('div'); p.id = 'mpanel';
+      const btn = (label, fn, hot) => { const x = document.createElement('button'); x.textContent = label; if (hot) x.className = 'hot'; x.onclick = e => { e.stopPropagation(); fn(); }; return x; };
+      const row = (title, ...items) => { const r = document.createElement('div'); r.className = 'mrow'; const t = document.createElement('b'); t.textContent = title; r.appendChild(t); items.forEach(i => r.appendChild(i)); return r; };
+      const sel = document.createElement('select');
+      for (let g = 6; g <= 12; g++) { const o = document.createElement('option'); o.value = g; o.textContent = 'Grade ' + g + ' questions'; if (g === this.grade) o.selected = true; sel.appendChild(o); }
+      sel.onchange = () => { const u = new URLSearchParams(location.search); u.set('grade', sel.value); history.replaceState(null, '', '?' + u); this.start(this.app, u); };
+      const h = document.createElement('h3'); h.textContent = '⚙ Master control · Spellstorm class battle';
+      const note = document.createElement('div'); note.style.opacity = '.75'; note.textContent = 'Teacher test mode on this PC only (no class room, nothing saved online). Jump to any part.';
+      this.stat = document.createElement('div'); this.stat.id = 'mstat';
+      const S = () => this.S, D = () => this.D;
+      p.append(h, note, this.stat,
+        row('Questions', sel),
+        row('Rounds', btn('▶ Warm-up round now', () => this.act(() => { if (this.running()) S().endRound('teacher'); if (S().s.phase === 'final') S().newMatch(); S().s.autoMode = 'warm'; return D().nextRound(); })),
+          btn('⚔ Official rounds now', () => this.act(() => { if (D().official() && !this.running()) return D().nextRound(); D().startOfficialNow(); D().tick(); return D().nextRound(); })),
+          btn('⏭ Next round now', () => this.act(() => { if (this.running()) S().endRound('teacher'); return D().nextRound(); }))),
+        row('Inside a round', btn('☁ Sky Haven', () => this.jump(-19)), btn('📦 Cage 1 (Sky Haven)', () => this.jump(-6)), btn('🦅 Griffin drop', () => this.jump(-1)),
+          btn('📦 Cage 2 (2:30)', () => this.jump(148)), btn('📦 Cage 3 (5:00)', () => this.jump(298)), btn('⚠ Last 2 minutes', () => this.jump(301)), btn('⏩ Last 20 s', () => this.jump(400)),
+          btn('✔ Finish this cage', () => this.act(() => S().s.cage ? S().liftCage() : { ok: false, why: 'No cage right now.' }))),
+        row('Ending', btn('🏁 End round → results', () => this.act(() => this.running() ? S().endRound('teacher') : { ok: false, why: 'No round is running.' }), true),
+          btn('🏆 Final ranking + reflection', () => this.act(() => AR.AutoHost.toFinal(D())), true),
+          btn('↻ New match', () => this.act(() => { if (this.running()) S().endRound('teacher'); S().newMatch(); S().s.autoMode = 'warm'; return D().nextRound(); }))),
+        row('', btn('Hide panel', () => { p.hidden = true; })));
+      b.onclick = e => { e.stopPropagation(); p.hidden = !p.hidden; this.status(); };
+      for (const el of [b, p]) { el.addEventListener('mousedown', e => e.stopPropagation()); el.addEventListener('keydown', e => e.stopPropagation()); }
+      document.body.append(b, p);
+      setInterval(() => { if (!p.hidden) this.status(); }, 500);
+      this.status();
+    },
+    status() {
+      if (!this.stat || !this.S) return;
+      const s = this.S.s, t = this.S.t(), ph = s.phase;
+      const where = ph === 'haven' ? 'Sky Haven' : ph === 'battle' ? 'Battle ' + AR.util.fmtTime(Math.max(0, t)) + ' / 7:00' : ph === 'results' ? 'Results' : ph === 'final' ? 'Final ranking' : 'Before the first round';
+      this.stat.textContent = (s.autoMode === 'official' ? 'Official round ' + s.round + ' of ' + s.rounds : 'Warm-up' + (s.round ? ' round ' + s.round : '')) + ' · ' + where + (s.cage ? ' · Question Cage ' + s.cage.n + ' of 3' : '') + ' · Grade ' + this.grade;
+    },
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <script>/* src/client/update.js */
 /* Spellstorm Royale · src/client/update.js — EVERY copy opens the newest version by itself.
    Lab PCs open the game in many ways: old bookmarks, typed addresses from the history (with an old ?v=), cached pages, and
@@ -6906,7 +7006,8 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
       const q = new URLSearchParams(location.search);
       // Week 10 class battle: ?bank=w10g6 … w10g12 = that grade's Review Quest questions (this visit only, not saved)
       const bk = q.get('bank'); if (bk && AR.Questions.Banks.get(bk)) this.bankId = bk;
-      if (q.get('autohost')) this.startAutoHost(q);   // Week 10: the teacher's PC hosts the class battle by itself
+      if (AR.Master && AR.Master.ok(q.get('master'))) AR.Master.start(this, q);   // teacher master control (secret link)
+      else if (q.get('autohost')) this.startAutoHost(q);   // Week 10: the teacher's PC hosts the class battle by itself
       else if (q.get('w10') && q.get('room')) this.joinW10(q);   // Week 10: a student coming from the Review Quest joins without typing
       else if (q.get('room')) this.showJoin(q.get('room')); else this.showMenu();
       // an old copy (Desktop file, bookmark, history, cached page)? switch to the newest version before anybody plays
