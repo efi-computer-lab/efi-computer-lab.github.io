@@ -216,6 +216,14 @@ input.name:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,207,74,.
 .score small{font-size:28px;color:var(--soft)}
 .stars{display:flex;gap:6px;margin:6px 0 10px}
 .stars svg{width:38px;height:38px}
+.battle{margin:12px 0 4px;display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#1b1440,#3a1d6e);color:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 8px 22px rgba(40,10,90,.35)}
+.battle .bx{flex:1;min-width:0}.battle b{display:block;font-family:var(--disp);font-size:20px;letter-spacing:.3px}.battle span{font-size:14px;opacity:.85}
+.battle .bar{height:8px;border-radius:6px;background:rgba(255,255,255,.18);margin-top:8px;overflow:hidden}.battle .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffd166,#ff8a3d);transform-origin:left;transition:transform 1s linear}
+.battle .btn{flex:none}
+.bnote{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(10,6,30,.72);backdrop-filter:blur(4px)}
+.bnote .card{width:min(560px,92vw);text-align:center;background:linear-gradient(160deg,#241a55,#4b2386);color:#fff;border-radius:28px;padding:26px 28px;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:pop .35s}
+.bnote img{height:130px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}.bnote h2{font-family:var(--disp);font-size:34px;margin:6px 0 4px}.bnote p{font-size:17px;margin:0 0 14px;opacity:.92}
+.bnote .cd{font-family:var(--disp);font-size:64px;line-height:1;color:#ffd166;margin:4px 0 14px}
 .record{margin:14px 0;background:var(--mist);border-radius:16px;padding:12px 16px;font-size:15px;max-height:190px;overflow:auto}
 .record .rh{font-family:var(--disp);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:var(--soft);margin-bottom:6px}
 .record div.r{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0}
@@ -305,7 +313,7 @@ body.menu .helpbtn{display:none}
 @media (max-width:1000px){.menu-wrap{grid-template-columns:1fr}.cards{grid-template-columns:repeat(4,1fr)}.endgrid{grid-template-columns:1fr}}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612050010',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612051500',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -1095,6 +1103,35 @@ const GAMES = {
   }
 };
 
+// After the finish: show the result, then send the student to the class battle (Spellstorm Royale)
+const BATTLE_FILE = 'Tool_G6-12_Spellstorm_Royale.html';
+const RESULT_SECS = +Q.get('resultsecs') || 15, NOTE_SECS = +Q.get('notesecs') || 10;
+let BT = null;
+function battleRoom(){ const d = new Date(), md = String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); return ('W10-' + D.id + String(S.sec || SECS[0] || '').replace(/[^A-Za-z]/g, '').slice(0, 3) + '-' + md).toUpperCase(); }
+function battleUrl(){
+  const q = new URLSearchParams({ room: battleRoom(), w10: '1', grade: D.id.slice(1), name: S.name || '', sec: S.sec || '', hero: String(S.hero || 0), pts: String(points()), acc: String(acc()) });
+  return (Q.get('battle') || BATTLE_FILE) + '?' + q.toString();
+}
+function stopBattle(){ if (BT) clearInterval(BT); BT = null; const n = document.querySelector('.bnote'); if (n) n.remove(); }
+function goBattle(){ stopBattle(); save(); cloudSave(true); setTimeout(() => { location.href = battleUrl(); }, 350); }
+function battleNote(){
+  if (document.querySelector('.bnote')) return;
+  const f = spr(heroId()), d = document.createElement('div'); d.className = 'bnote';
+  d.innerHTML = '<div class="card"><img alt="" src="' + f.url + '"><h2>Battle time!</h2><p>Your class battle in <b>Spellstorm Royale</b> starts now. Answer the same review questions to power up. Classmates join as they finish.</p>' +
+    '<div class="cd" id="bcd">' + NOTE_SECS + '</div><button class="btn" id="bgo">' + ic('play') + 'Go to the battle</button></div>';
+  document.body.appendChild(d);
+  $('#bgo').onclick = goBattle;
+  let left = NOTE_SECS;
+  BT = setInterval(() => { left--; const c = $('#bcd'); if (c) c.textContent = Math.max(0, left); if (left <= 0) goBattle(); }, 1000);
+}
+function battleCountdown(){
+  stopBattle(); if (Q.get('nobattle')) return;
+  let left = RESULT_SECS;
+  const tick = () => { const c = $('#bleft'), bar = $('#bbar'); if (!c) { stopBattle(); return; } c.textContent = left; if (bar) bar.style.transform = 'scaleX(' + (left / RESULT_SECS) + ')'; };
+  tick();
+  BT = setInterval(() => { left--; tick(); if (left <= 0) { clearInterval(BT); BT = null; if ($('#bleft')) battleNote(); } }, 1000);
+}
+
 function endScreen(){
   const pts = points(), n = pts >= 90 ? 3 : pts >= 70 ? 2 : pts >= 50 ? 1 : 0;
   let rec = '';
@@ -1110,13 +1147,16 @@ function endScreen(){
     '<div class="score">' + pts + '<small> / 100</small><span class="endacc" style="color:' + accLevel(acc())[1].replace('#2fd16b', '#17a34a') + '">' + acc() + '%<small>accuracy</small></span></div>' +
     '<p class="muted" style="margin:6px 0 0">First-try answers: ' + firstTry() + ' of ' + TOTAL + ' · Right clicks: ' + (S.ok || 0) + ' · Wrong clicks: ' + (S.bad || 0) + '</p>' +
     '<div class="record"><div class="rh">Record for your teacher</div>' + rec + '</div>' +
+    (Q.get('nobattle') ? '' : '<div class="battle"><div class="bx"><b>Next: class battle in Spellstorm Royale</b><span>Look at your result. The battle opens in <em id="bleft">' + RESULT_SECS + '</em> s.</span><div class="bar"><i id="bbar"></i></div></div><button class="btn" id="bnow">' + ic('play') + 'Battle now</button></div>') +
     '<button class="btn dark" id="again">' + ic('redo') + 'Play again</button></div></div>';
   confetti(50);
-  $('#again').onclick = () => { if (confirm('Start again from slide 1? Your score will reset.')) { const o = S, b = Math.max(o.best || 0, o.done ? points() : 0); S = fresh(); S.name = o.name; S.hero = o.hero; S.sec = o.sec; S.pid = o.pid; S.best = b; S.runs = (o.runs || 1) + 1; S.phase = 'read'; save(); initTrack(); render(); } };
+  if ($('#bnow')) $('#bnow').onclick = goBattle;
+  battleCountdown();
+  $('#again').onclick = () => { if (confirm('Start again from slide 1? Your score will reset.')) { stopBattle(); const o = S, b = Math.max(o.best || 0, o.done ? points() : 0); S = fresh(); S.name = o.name; S.hero = o.hero; S.sec = o.sec; S.pid = o.pid; S.best = b; S.runs = (o.runs || 1) + 1; S.phase = 'read'; save(); initTrack(); render(); } };
 }
 
 // test hooks
-window.REVIEW_APP = { save: () => save(), fx: { hitMonster, monsterLaughs, shoot }, net: NETV, state: () => S, total: TOTAL, points, acc, render, reset(){ S = fresh(); save(); initTrack(); render(); } };
+window.REVIEW_APP = { battleUrl, battleRoom, save: () => save(), fx: { hitMonster, monsterLaughs, shoot }, net: NETV, state: () => S, total: TOTAL, points, acc, render, reset(){ S = fresh(); save(); initTrack(); render(); } };
 render();
 })();
 </script>
