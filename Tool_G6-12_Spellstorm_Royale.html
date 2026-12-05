@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- the game draws its own colours: opt out of the browser's automatic dark mode -->
 <meta name="color-scheme" content="only light">
-<meta name="sr-build" content="20261205075841">
-<!-- Built 2026-12-05T07:58:41.627Z by tools/build.js from the spellstorm-royale project. Do not edit: edit the source and rebuild. -->
+<meta name="sr-build" content="20261205081754">
+<!-- Built 2026-12-05T08:17:54.693Z by tools/build.js from the spellstorm-royale project. Do not edit: edit the source and rebuild. -->
 <title>Spellstorm Royale</title>
 <style>/* src/client/styles.css */
 /* Spellstorm Royale · src/client/styles.css — base look shared with Arcane Realms (menus, panels, buttons, modals, question panel, toasts). Game layout: royale.css */
@@ -625,7 +625,7 @@ body.lowfx .hypeflash{display:none}body.lowfx canvas.shake{animation:none}
 
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612052130',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612052200',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -6146,12 +6146,13 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
         return;
       }
       const C = AR.Chars, sel = C.pick(o, o.time), cache = this.poseCache || (this.poseCache = {});
-      if (this.lowFx() && sel.frame) sel.frame -= sel.frame % 3;   // slow PCs: the same new characters, every 3rd animation frame
+      // every PC: the same new characters with smooth animation (teacher 2026-12-05; measured: no fps cost on slow PCs)
       let key = sel.kind + ':' + sel.clip + ':' + sel.frame, parts = cache[key];
       if (!parts) {
         if ((this.posesBuilt || 0) >= 2) { const k0 = sel.kind + ':' + sel.clip + ':0', k1 = sel.kind + ':idle:0'; parts = cache[k0] || cache[k1]; }
         if (!parts) { this.posesBuilt = (this.posesBuilt || 0) + 1; parts = cache[key] = C.pose(sel.kind, sel.clip, sel.frame).map(g => (g ? this.r.mesh(g) : null)); }
       }
+      this.blobShadow(items, base.pos);
       const robe = o.cls === 'healer' ? C.HEALER_ROBE : (M().LOOKS.robe[((o.look && o.look.robe) | 0) % M().LOOKS.robe.length]);
       if (parts[0]) items.push(Object.assign({ mesh: parts[0] }, base));
       if (parts[1]) items.push(Object.assign({ mesh: parts[1], tint: o.squad || '#d0d4da' }, base));
@@ -6176,7 +6177,7 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
     mountMesh(kind, v, moving, time) {
       const D = AR.CharData && AR.CharData[kind];
       if (D && AR.Chars) {   // the downloaded, animated horse / wolf (Quaternius, CC0) + a saddle
-        const clip = moving ? 'run' : 'idle', C = D.clips[clip], n = C.f.length, fr0 = Math.floor((((time || 0) / 1000) % C.dur) / C.dur * n) % n, fr = this.lowFx() ? fr0 - fr0 % 3 : fr0, k = 'ride:' + kind + ':' + clip + ':' + fr;
+        const clip = moving ? 'run' : 'idle', C = D.clips[clip], n = C.f.length, fr0 = Math.floor((((time || 0) / 1000) % C.dur) / C.dur * n) % n, fr = fr0, k = 'ride:' + kind + ':' + clip + ':' + fr;
         if (this.charCache[k]) return this.charCache[k];
         if ((this.posesBuilt || 0) >= 2) { const k0 = 'ride:' + kind + ':' + clip + ':0'; if (this.charCache[k0]) return this.charCache[k0]; }
         this.posesBuilt = (this.posesBuilt || 0) + 1;
@@ -6221,6 +6222,19 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
         MR().grassBlades(g, x, y - 0.03, z, 0.35 + rnd() * 0.4, rnd() * 6.28, cols[v], tips[v]);
       }
       return g.count ? this.r.mesh(g) : null;
+    }
+    /** Slow PCs have no real shadows: a soft dark spot on the ground under each character instead (2 see-through discs). */
+    blobShadow(items, pos) {
+      if (this.r.quality.shadows || !pos) return;
+      const I = this.world && this.world.island, gy = I ? I.landing(pos[0], pos[2], pos[1] + 0.3) : pos[1], up = pos[1] - gy;
+      if (!(up > -0.5 && up < 8)) return;
+      const k = 1 - Math.max(0, up) / 8, disc = this.blobMesh || (this.blobMesh = this.r.mesh((() => {
+        const g = new GK.Geo(), n = 20;
+        for (let i = 0; i < n; i++) { const a0 = i / n * Math.PI * 2, a1 = (i + 1) / n * Math.PI * 2; g.triN([0, 0, 0], [Math.cos(a1), 0, Math.sin(a1)], [Math.cos(a0), 0, Math.sin(a0)], [0, 1, 0], '#000000', 0); }
+        return g;
+      })()));
+      const at = [pos[0], gy + 0.06, pos[2]];
+      items.push({ mesh: disc, pos: at, scale: 0.75, alpha: 0.22 * k, noShadow: true }, { mesh: disc, pos: at, scale: 0.5, alpha: 0.3 * k, noShadow: true });
     }
     ringMesh(color) { return this.ringCache[color] || (this.ringCache[color] = this.r.mesh(M().ring(color))); }
 
