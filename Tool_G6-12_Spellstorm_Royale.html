@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- the game draws its own colours: opt out of the browser's automatic dark mode -->
 <meta name="color-scheme" content="only light">
-<meta name="sr-build" content="20261205063723">
-<!-- Built 2026-12-05T06:37:23.144Z by tools/build.js from the spellstorm-royale project. Do not edit: edit the source and rebuild. -->
+<meta name="sr-build" content="20261205065310">
+<!-- Built 2026-12-05T06:53:10.803Z by tools/build.js from the spellstorm-royale project. Do not edit: edit the source and rebuild. -->
 <title>Spellstorm Royale</title>
 <style>/* src/client/styles.css */
 /* Spellstorm Royale · src/client/styles.css — base look shared with Arcane Realms (menus, panels, buttons, modals, question panel, toasts). Game layout: royale.css */
@@ -363,6 +363,9 @@ body.lowfx .nlabel { text-shadow: none; } body.lowfx .stambar i { transition: no
 /* PUBG-style aiming */
 .reticle.ads .r-ring { inset: 12px; border-color: #ff6b6b; }
 .clickplay { position: absolute; left: 50%; top: 34%; transform: translateX(-50%); background: rgba(0, 0, 0, 0.6); color: #fff; padding: 8px 18px; border-radius: 22px; font-size: 18px; font-weight: 700; pointer-events: none !important; }
+.clickplay { pointer-events: auto !important; cursor: pointer; }
+.clickplay.paused { top: 30%; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 30px; border-radius: 20px; background: rgba(16, 26, 51, 0.92); border: 2px solid #ffd166; max-width: min(460px, 90vw); text-align: center; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
+.clickplay.paused b { font-size: 28px; color: #ffd166; } .clickplay.paused span { font-size: 19px; } .clickplay.paused small { font-size: 13px; font-weight: 500; opacity: 0.8; }
 .clickplay[hidden], .keyhelp[hidden], .stance[hidden], .stambar[hidden] { display: none; }
 .keyhelp { position: absolute; left: 50%; top: 92px; transform: translateX(-50%); display: flex; gap: 10px; font-size: 13px; background: rgba(0, 0, 0, 0.5); padding: 4px 12px; border-radius: 10px; white-space: nowrap; pointer-events: none !important; }
 .stambar { height: 5px; margin: 3px 0 4px; border-radius: 3px; background: rgba(255, 255, 255, 0.15); overflow: hidden; }
@@ -622,7 +625,7 @@ body.lowfx .hypeflash{display:none}body.lowfx canvas.shake{animation:none}
 
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612051700',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612051900',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -7249,7 +7252,7 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
         const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved += Math.abs(dx) + Math.abs(dy); drag.x = e.clientX; drag.y = e.clientY;
         if (s && s.drag) s.drag(dx, dy);
       });
-      document.addEventListener('pointerlockchange', () => { const s = this.session; if (s && !locked() && s.releaseAll) s.releaseAll(); });
+      document.addEventListener('pointerlockchange', () => { const s = this.session; if (s && !locked()) { if (s.releaseAll) s.releaseAll(); if (s.wantsLock && !s.selfUnlocked && s.wantsLock()) s.escPaused = true; } });
       cv.addEventListener('wheel', e => { e.preventDefault(); if (this.session && this.session.wheel) this.session.wheel(e.deltaY); }, { passive: false });
       cv.addEventListener('contextmenu', e => e.preventDefault());
     },
@@ -7357,7 +7360,7 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
       this.koReward = h('div.ko-reward'); this.stateWatch = h('div.small.ko-watch');
       this.overlay = h('div.statebox', { hidden: true, 'aria-label': 'Knockout and respawn', 'aria-live': 'polite' }, this.stateTitle, this.stateHelp, this.koAnswer, this.koGuide, this.koReward, this.stateWatch);
 
-      this.clickEl = h('div.clickplay', { hidden: true }, '🖱 Click to play');
+      this.clickEl = h('div.clickplay', { hidden: true, onclick: e => { e.stopPropagation(); if (this.wantsLock()) this.lock(); } }, '🖱 Click to play');
       this.stamEl = h('div.stambar', h('i'));
       this.stanceEl = h('div.stance', { hidden: true });
       this.aimBtn = h('span');
@@ -7529,16 +7532,26 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
       const cv = this.app.canvas;
       if (!this._lockWatch) {   // some PCs / browsers refuse to capture the mouse: then the game works with "drag to look"
         this._lockWatch = true;
-        document.addEventListener('pointerlockerror', () => this.lockGaveUp());
+        document.addEventListener('pointerlockerror', () => this.lockRefused());
+        document.addEventListener('fullscreenchange', () => { if (!this.locked() && this.wantsLock() && !this.escPaused) this.grab(); });   // full screen can cancel the first try
       }
-      clearTimeout(this._lockT); this._lockT = setTimeout(() => { if (!this.locked()) this.lockGaveUp(); }, 900);
+      this.escPaused = false;
+      this.grab();
       // full screen + keyboard lock: Ctrl (crawl) + W can't close the tab then. Esc still leaves (hold Esc to leave full screen).
       if (this.app.settings.full && !document.fullscreenElement && document.documentElement.requestFullscreen) {
         try { document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => { if (navigator.keyboard && navigator.keyboard.lock) return navigator.keyboard.lock().then(() => { this.kbLocked = true; }); }).catch(() => {}); } catch (e) { /* stays windowed */ }
       }
-      try { const r = cv.requestPointerLock && cv.requestPointerLock(); if (r && r.catch) r.catch(() => this.lockGaveUp()); } catch (e) { this.lockGaveUp(); }
     }
-    unlock() { if (this.locked() && document.exitPointerLock) document.exitPointerLock(); }
+    /** Capture the mouse: the mouse turns the view until Esc. */
+    grab(quiet) {
+      const cv = this.app.canvas; if (this.locked()) return;
+      if (quiet) this.quietAt = performance.now();
+      try { const r = cv.requestPointerLock && cv.requestPointerLock(); if (r && r.catch) r.catch(() => { if (!quiet) this.lockRefused(); }); } catch (e) { if (!quiet) this.lockRefused(); }
+    }
+    lockRefused() { if (performance.now() - (this.quietAt || 0) < 1000) return;   // a re-grab without a click may be refused: not a failure
+      setTimeout(() => { if (this.locked()) return; this.lockFails = (this.lockFails || 0) + 1; if (this.lockFails >= 3) this.lockGaveUp(); }, 300); }
+    /** The game let go of the mouse (cage, chat, panel): it grabs it again by itself afterwards. Esc = the student let go. */
+    unlock(byStudent) { if (byStudent) this.escPaused = true; else this.selfUnlocked = true; if (this.locked() && document.exitPointerLock) document.exitPointerLock(); }
     lockGaveUp() { if (this.lockFailed || this.locked()) return; this.lockFailed = true; toast('🖱 Hold a mouse button and move the mouse to look around.', 'info'); }
     kbSafe() { return !!(this.kbLocked && document.fullscreenElement); }
     releaseAll() { this.firing = false; this.setAim(false); if (this.sprinting) { this.sprinting = false; this.link.send('sprint', { on: 0 }); } }
@@ -7690,7 +7703,7 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
         return;
       }
       if (e.code === 'KeyF' && !rep && st === 'ground') { this.toggleRide(); return; }
-      if (e.code === 'Escape') { if (this.aiming) this.setAim(false); this.unlock(); return; }
+      if (e.code === 'Escape') { if (this.aiming) this.setAim(false); this.unlock(true); return; }
       if (e.code === 'KeyV' && !rep) { this.sc.cam.perspective = this.sc.cam.perspective === 'first' ? 'third' : 'first'; return; }
       if (e.code === 'KeyH' && !rep) { this.helpUntil = this.keyHelp && !this.keyHelp.hidden ? 0 : performance.now() + 15000; return; }
       if (e.code === 'Enter' && this.chatIn) { e.preventDefault(); this.unlock(); this.chatIn.focus(); return; }
@@ -7766,6 +7779,8 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
       if (!this.pos && m.sp) this.placeAt(m.sp);
       this.hitFx(m, now);
       const lk = this.locked();
+      if (lk) { this.lockFails = 0; this.selfUnlocked = false; this.escPaused = false; }
+      else if (this.selfUnlocked && !this.escPaused && !this.lockFailed && this.wantsLock() && now - (this.regrabAt || 0) > 1200) { this.regrabAt = now; this.grab(true); }
       if (lk && now - (this.blockAt || 0) > 100) { this.blockAt = now; if (this.blocking()) { this.unlock(); this.releaseAll(); } }
       if (this.firing && (lk || this.lockFailed)) this.fire();
       const ret = !((lk || (this.lockFailed && !this.blocking())) && st === 'ground'); if (this.reticle.hidden !== ret) this.reticle.hidden = ret;
@@ -7874,6 +7889,7 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
         else if (this.wet()) this.stanceEl.textContent = '🏊 Swimming · C / Z = dive';
         this.stanceEl.hidden = !dv && !this.wet();
         const cp = myFall || st === 'down' || st === 'out' || this.locked() || this.lockFailed || !this.wantsLock() || !!this.tutorial; if (this.clickEl.hidden !== cp) this.clickEl.hidden = cp;
+        const pz = !!this.escPaused; if (this.clickEl.classList.contains('paused') !== pz) { this.clickEl.classList.toggle('paused', pz); clear(this.clickEl); if (pz) this.clickEl.append(h('b', '⏸ Game paused for you'), h('span', 'Click here to go back to the game'), h('small', 'Your mouse is free now (music, other windows). The battle goes on for the others: your character waits where you left it.')); else this.clickEl.textContent = '🖱 Click to play'; }
         this.keyHelp.hidden = this.caged() || !((st === 'haven' && this.classEl && this.classEl.hidden && !answering) || (this.helpUntil && now < this.helpUntil));
         this.learnBtn.hidden = answering || this.caged() || !(st === 'haven' && !(g && g.cn));
         AR.iconText(this.learnBtn, '📖 Questions');
