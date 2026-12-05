@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- the game draws its own colours: opt out of the browser's automatic dark mode -->
 <meta name="color-scheme" content="only light">
-<meta name="sr-build" content="20261205065310">
-<!-- Built 2026-12-05T06:53:10.803Z by tools/build.js from the spellstorm-royale project. Do not edit: edit the source and rebuild. -->
+<meta name="sr-build" content="20261205065802">
+<!-- Built 2026-12-05T06:58:02.642Z by tools/build.js from the spellstorm-royale project. Do not edit: edit the source and rebuild. -->
 <title>Spellstorm Royale</title>
 <style>/* src/client/styles.css */
 /* Spellstorm Royale · src/client/styles.css — base look shared with Arcane Realms (menus, panels, buttons, modals, question panel, toasts). Game layout: royale.css */
@@ -625,7 +625,7 @@ body.lowfx .hypeflash{display:none}body.lowfx canvas.shake{animation:none}
 
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612051900',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612052000',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -4040,7 +4040,9 @@ window.GK_ONLINE_CONFIG = {
   'use strict';
   const AR = root.AR = root.AR || {};
   const B = () => AR.Balance;
-  const NAMES = ['Ava', 'Bryn', 'Cato', 'Dara', 'Elio', 'Faye', 'Gus', 'Hana', 'Ivo', 'Juno', 'Kai', 'Lumi', 'Milo', 'Nia', 'Odin', 'Pia', 'Quin', 'Rex', 'Sol', 'Tali', 'Uma', 'Vex', 'Wren', 'Xan', 'Yuki', 'Zed', 'Ari', 'Bo', 'Cyra', 'Dex'];
+  // English, Vietnamese and Russian first names, mixed so every match has some of each
+  const NAMES = ['Oliver', 'Minh', 'Ivan', 'Emma', 'Linh', 'Olga', 'Jack', 'Huy', 'Dmitri', 'Sophie', 'Lan', 'Anya', 'Harry', 'Tuấn', 'Sasha', 'Lily', 'Mai', 'Nikolai',
+    'James', 'Khoa', 'Katya', 'Grace', 'Ngọc', 'Mikhail', 'Noah', 'Bảo', 'Natasha', 'Chloe', 'Thảo', 'Alexei', 'Ethan', 'Phúc', 'Irina', 'Ava', 'Hương', 'Pavel'];
   const SKILL = {
     easy:   { acc: 0.6, qSec: 9, aim: 0.12, react: 1.1, range: 22 },
     normal: { acc: 0.78, qSec: 6.5, aim: 0.06, react: 0.7, range: 26 },
@@ -4052,7 +4054,9 @@ window.GK_ONLINE_CONFIG = {
     create() {
       const S = this.S, i = this.n++, pid = 'bot' + i.toString(36) + Math.floor(S.rnd() * 1e6).toString(36) + 'xx';
       const look = { robe: Math.floor(S.rnd() * 10), hat: Math.floor(S.rnd() * 4), skin: Math.floor(S.rnd() * 6), hair: Math.floor(S.rnd() * 8), gem: Math.floor(S.rnd() * 6), trim: Math.floor(S.rnd() * 6) };
-      const r = S.join(pid, 'Bot ' + NAMES[i % NAMES.length], look);
+      const taken = new Set(Object.values(S.s.players).map(P => P.name));
+      let nm = NAMES[i % NAMES.length]; for (let k = 2; taken.has(nm); k++) nm = NAMES[i % NAMES.length] + ' ' + k;   // never two with the same name
+      const r = S.join(pid, nm, look);
       if (!r.ok) return null;
       r.player.bot = true; this.brains[pid] = this.fresh();
       return pid;
@@ -5890,7 +5894,7 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
    One character kind per class (Wizard + Healer = Mage, Archer = Hooded Rogue, Guardian = Knight). For a pose (clip + frame)
    the vertices are skinned once on the CPU and kept as three ordinary meshes: the fixed colours, the squad-coloured parts
    (capes, the mage hat) and the personal-coloured cloth. The squad / personal colours are a per-item tint, so one mesh
-   serves every player. Slow PCs keep the hand-built mage (scene.lowFx). */
+   serves every player. Every PC draws these (slow PCs: every 3rd animation frame); the hand-built mage is only a fallback. */
 (function (root) {
   'use strict';
   const AR = root.AR = root.AR || {};
@@ -6120,7 +6124,7 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
       const k = JSON.stringify(look || {}) + ':' + pose + ':' + (o.stance || '') + ':' + (o.cls || '') + ':' + (o.sit ? 1 : 0);
       if (this.charCache[k]) return this.charCache[k];
       const g = M().mage(look, o.sit ? 0.5 : pose / 4);
-      if (o.cls && MR().classGear && !this.lowFx()) g.add(MR().classGear(o.cls));
+      if (o.cls && MR().classGear) g.add(MR().classGear(o.cls));
       if (o.stance === 'crouch') g.scale(1.08, 0.68, 1.08).rotX(0.22, [0, 0.3, 0]);          // squatting low, leaning forward
       else if (o.stance === 'prone') g.rotX(1.45, [0, 0, 0]).move(0, 0.32, -0.6);           // lying on the belly, head forward
       return (this.charCache[k] = this.r.mesh(g));
@@ -6136,12 +6140,13 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
         base.pitch = -Math.PI / 2 * ease;
         base.pos = [o.pos[0], o.pos[1] + 0.28 * Math.sin(ease * Math.PI / 2), o.pos[2]];
       }
-      if (!AR.Chars || !AR.Chars.ready() || this.lowFx()) {
+      if (!AR.Chars || !AR.Chars.ready()) {
         if (o.down) return;
         items.push(Object.assign({ mesh: this.charMesh(o.look, o.walking, o.time, { stance: o.stance, cls: o.cls, fast: o.fast, sit: o.sit }) }, base));
         return;
       }
       const C = AR.Chars, sel = C.pick(o, o.time), cache = this.poseCache || (this.poseCache = {});
+      if (this.lowFx() && sel.frame) sel.frame -= sel.frame % 3;   // slow PCs: the same new characters, every 3rd animation frame
       let key = sel.kind + ':' + sel.clip + ':' + sel.frame, parts = cache[key];
       if (!parts) {
         if ((this.posesBuilt || 0) >= 2) { const k0 = sel.kind + ':' + sel.clip + ':0', k1 = sel.kind + ':idle:0'; parts = cache[k0] || cache[k1]; }
@@ -6170,8 +6175,8 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
     /** A ride: horse / wolf / broom. v = colour variant, moving = gallop. */
     mountMesh(kind, v, moving, time) {
       const D = AR.CharData && AR.CharData[kind];
-      if (D && !this.lowFx() && AR.Chars) {   // the downloaded, animated horse / wolf (Quaternius, CC0) + a saddle
-        const clip = moving ? 'run' : 'idle', C = D.clips[clip], n = C.f.length, fr = Math.floor((((time || 0) / 1000) % C.dur) / C.dur * n) % n, k = 'ride:' + kind + ':' + clip + ':' + fr;
+      if (D && AR.Chars) {   // the downloaded, animated horse / wolf (Quaternius, CC0) + a saddle
+        const clip = moving ? 'run' : 'idle', C = D.clips[clip], n = C.f.length, fr0 = Math.floor((((time || 0) / 1000) % C.dur) / C.dur * n) % n, fr = this.lowFx() ? fr0 - fr0 % 3 : fr0, k = 'ride:' + kind + ':' + clip + ':' + fr;
         if (this.charCache[k]) return this.charCache[k];
         if ((this.posesBuilt || 0) >= 2) { const k0 = 'ride:' + kind + ':' + clip + ':0'; if (this.charCache[k0]) return this.charCache[k0]; }
         this.posesBuilt = (this.posesBuilt || 0) + 1;
