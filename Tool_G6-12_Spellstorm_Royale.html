@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- the game draws its own colours: opt out of the browser's automatic dark mode -->
 <meta name="color-scheme" content="only light">
-<meta name="sr-build" content="20261205065802">
-<!-- Built 2026-12-05T06:58:02.642Z by tools/build.js from the spellstorm-royale project. Do not edit: edit the source and rebuild. -->
+<meta name="sr-build" content="20261205075841">
+<!-- Built 2026-12-05T07:58:41.627Z by tools/build.js from the spellstorm-royale project. Do not edit: edit the source and rebuild. -->
 <title>Spellstorm Royale</title>
 <style>/* src/client/styles.css */
 /* Spellstorm Royale · src/client/styles.css — base look shared with Arcane Realms (menus, panels, buttons, modals, question panel, toasts). Game layout: royale.css */
@@ -69,7 +69,7 @@ input.code { text-transform: uppercase; letter-spacing: 2px; font-weight: 700; }
 .subtitle { font-family: Georgia, serif; font-size: clamp(20px, 3vw, 30px); color: var(--accent); margin-bottom: 8px; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7); }
 .tagline { max-width: 620px; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); }
 .grades { display: flex; gap: 14px; margin: 14px 0 4px; flex-wrap: wrap; justify-content: center; }
-.grade { font: inherit; color: var(--text); background: var(--panel); border: 2px solid var(--line); border-radius: 14px; padding: 12px 22px; cursor: pointer; display: flex; flex-direction: column; min-width: 240px; }
+.grade { font: inherit; color: var(--text); background: var(--panel); border: 2px solid var(--line); border-radius: 14px; padding: 12px 22px; cursor: pointer; display: flex; flex-direction: column; min-width: 150px; }
 .grade b { font-size: 1.35em; font-family: Georgia, serif; }
 .grade span { font-size: 0.85em; color: var(--muted); }
 .grade.on { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.35); background: var(--panel2); }
@@ -625,7 +625,7 @@ body.lowfx .hypeflash{display:none}body.lowfx canvas.shake{animation:none}
 
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612052000',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612052130',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -6997,7 +6997,7 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
   const STATE_ICON = { haven: '☁', fly: '🦅', glide: '🪂', ground: '', down: '💫', out: '👻', lobby: '' };
 
   const App = AR.App = {
-    bankId: LS.get('sr.bank', 'g68'),
+    bankId: (sb => /^w10g([6-9]|1[0-2])$/.test(sb) ? sb : 'w10g6')(LS.get('sr.bank', '')),   // Week 10 question sets
     look: LS.get('sr.look', { robe: Math.floor(Math.random() * 10), hat: 0, skin: 1, hair: 1, gem: 0, trim: 0 }),
     settings: Object.assign({ low: false, big: false, sens: 1, full: true, sfx: true }, LS.get('sr.settings', {})),
     keys: {}, mouse: { x: 0, y: 0 }, session: null,
@@ -7068,7 +7068,7 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
         h('p.small.update-status', { role: 'status' }, this.updateStatus || 'Checking for updates automatically…'),
         h('a.latest-version',{href:'https://efi-computer-lab.github.io/Spellstorm_Play.html'},'Bookmark game link'),
         h('p.tagline', 'Pick a class, answer in the Question Cages for boosters, loot chests and win with your squad. The storm is coming!'), resume,
-        h('div.grades', grade('g68', 'Grades 6–8', 'parts · files · scams · passwords'), grade('g912', 'Grades 9–12', 'phishing · MFA · backups · logic')),
+        h('div.grades', [6, 7, 8, 9, 10, 11, 12].map(g => { const B = AR.Questions.Banks.get('w10g' + g); return grade('w10g' + g, 'Grade ' + g, B ? String(B.label || '').replace(/^Grade \d+ · /, '').replace(/ Review Quest$/, '') : ''); })),
         h('div.actions',
           h('button.btn.big', { onclick: () => this.startHost() }, h('span.ico', '🏰'), 'Host a game', h('small', 'Teacher: make a room')),
           h('button.btn.big.primary', { onclick: () => this.showJoin() }, h('span.ico', '🔑'), 'Join by code', h('small', 'Student: type the room code')),
