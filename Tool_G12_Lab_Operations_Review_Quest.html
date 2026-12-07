@@ -313,7 +313,7 @@ body.menu .helpbtn{display:none}
 @media (max-width:1000px){.menu-wrap{grid-template-columns:1fr}.cards{grid-template-columns:repeat(4,1fr)}.endgrid{grid-template-columns:1fr}}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612071700',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612071800',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -328,6 +328,7 @@ check(true);document.addEventListener('visibilitychange',function(){if(document.
   <span class="ttl" id="ttl"></span>
   <span class="sp"></span>
   <button class="helpbtn" id="help">How it works</button>
+  <button class="helpbtn" id="reset" title="Start the quest again from slide 1">↺ Reset</button>
   <span class="who" id="who"></span>
 </div>
 <div class="track" id="track"></div>
@@ -857,6 +858,8 @@ function helpOverlay(){
   document.body.appendChild(o); o.querySelector('#hx').onclick = () => o.remove();
 }
 $('#help').onclick = helpOverlay;
+// ↺ Reset (teacher 2026-12-07): start again from slide 1 at any time; keeps the name, hero and best score (like 'Start again')
+$('#reset').onclick = () => { if (!confirm('Reset? You start again from slide 1 and your score goes back to 0.')) return; stopBattle(); const o = S, b = Math.max(o.best || 0, o.done ? points() : 0); S = fresh(); if (o.name) { S.name = o.name; S.hero = o.hero; S.sec = o.sec; S.pid = o.pid; S.best = b; S.runs = (o.runs || 1) + 1; S.phase = 'read'; } save(); initTrack(); render(); };
 
 let timer = null;
 function readScreen(){
