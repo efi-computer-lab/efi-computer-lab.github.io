@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- the game draws its own colours: opt out of the browser's automatic dark mode -->
 <meta name="color-scheme" content="only light">
-<meta name="sr-build" content="20261205081754">
-<!-- Built 2026-12-05T08:17:54.693Z by tools/build.js from the spellstorm-royale project. Do not edit: edit the source and rebuild. -->
+<meta name="sr-build" content="20261207013741">
+<!-- Built 2026-12-07T01:37:41.417Z by tools/build.js from the spellstorm-royale project. Do not edit: edit the source and rebuild. -->
 <title>Spellstorm Royale</title>
 <style>/* src/client/styles.css */
 /* Spellstorm Royale · src/client/styles.css — base look shared with Arcane Realms (menus, panels, buttons, modals, question panel, toasts). Game layout: royale.css */
@@ -623,9 +623,18 @@ body.lowfx .hypeflash{display:none}body.lowfx canvas.shake{animation:none}
 /* UI-root hit testing must never turn visual announcements into click blockers. */
 #ui .hype,#ui .hype *,#ui .hypeflash{pointer-events:none!important}
 
+/* reload (2026-12-07): a green ring fills around the crosshair and over the attack slot after each attack */
+.reticle .r-load { position: absolute; inset: -4px; border-radius: 50%; opacity: 0; background: conic-gradient(#69f069 calc(var(--rl, 1) * 360deg), rgba(0, 0, 0, 0.45) 0); -webkit-mask: radial-gradient(circle, transparent 17px, #000 18px); mask: radial-gradient(circle, transparent 17px, #000 18px); }
+.reticle.loading .r-load { opacity: 1; } .reticle.loading .r-ring { opacity: 0.45; }
+.reticle.early .r-load { animation: rlearly 0.3s ease-out; } @keyframes rlearly { 30% { transform: scale(1.25); filter: brightness(1.6); } }
+.slot.wslot.loading::after { content: ''; position: absolute; inset: 0; border-radius: 6px; pointer-events: none; background: conic-gradient(transparent calc(var(--rl, 1) * 360deg), rgba(0, 0, 0, 0.62) 0); }
+/* game paused notice (2026-12-07): the teacher's PC stopped sending */
+.stall { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 90; background: rgba(20, 26, 46, 0.94); border: 2px solid #ffd166; border-radius: 14px; padding: 10px 18px; color: #fff; text-align: center; pointer-events: none; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+.stall[hidden] { display: none; } .stall b { display: block; font-size: 1.3em; color: #ffd166; } .stall span { font-size: 0.9em; opacity: 0.85; }
+
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612052200',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612071200',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -4608,9 +4617,24 @@ window.GK_ONLINE_CONFIG = {
         try { S.handle(String(m.f), m); } catch (e) { console.error('[host] request failed', m, e); }
         this.flush();
       });
-      this.timer = setInterval(() => this.step(), 1000 / AR.Balance.net.tickRate);
+      this.startTicker();
       this.flush();
       return this;
+    }
+    /** The game clock of the whole class runs here, in the teacher's tab. A hidden / minimised tab slows normal timers
+        to once a second (after 5 min: once a minute), which froze everyone's game. A small worker timer is not slowed,
+        so it drives the game; the normal timer stays as a backup (steps closer than 80 % of a tick are skipped). The
+        screen is also kept awake while hosting (where the browser allows it). */
+    startTicker() {
+      const ms = 1000 / AR.Balance.net.tickRate, tick = () => { const n = Date.now(); if (n - (this.stepAt || 0) < ms * 0.8) return; this.stepAt = n; this.step(); };
+      this.timer = setInterval(tick, ms);
+      if (typeof document === 'undefined' || typeof Worker === 'undefined') return;   // tests (Node): the normal timer only
+      try {
+        const url = URL.createObjectURL(new Blob(['setInterval(function(){postMessage(0)},' + Math.round(ms) + ')'], { type: 'text/javascript' }));
+        this.worker = new Worker(url); this.worker.onmessage = tick; this.worker.onerror = () => { try { this.worker.terminate(); } catch (e) { /* ignore */ } this.worker = null; };
+      } catch (e) { this.worker = null; }
+      const wake = () => { try { if (!this.stopped && navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').then(l => { this.wakeLock = l; }).catch(() => {}); } catch (e) { /* not allowed here */ } };
+      this.onVis = () => { wake(); tick(); }; document.addEventListener('visibilitychange', this.onVis); wake();
     }
     step() {
       if (this.stopped) return;
@@ -4634,6 +4658,7 @@ window.GK_ONLINE_CONFIG = {
         if (s !== this.lastPos) { up.pos = s || ''; this.lastPos = s; }
         D.pos = false; this.posAt = now;
       }
+      if (now - (this.hbAt || 0) >= 2000) { up.hb = now; this.hbAt = now; }   // heartbeat: students see a notice when it stops
       // effects (beams, knock-outs): one short string, 4 times a second, only when something happened
       this.fxBuf = (this.fxBuf || []).concat(S.takeFx());
       // Firebase may skip a value that is replaced quickly, so each publish repeats the last 6 batches (each entry marked
@@ -4656,7 +4681,7 @@ window.GK_ONLINE_CONFIG = {
       try { localStorage.setItem('sr.host.' + this.room, this.S.save()); localStorage.setItem('sr.host.last', this.room); } catch (e) { /* storage off */ }
     }
     stop(clearRoom) {
-      this.stopped = true; clearInterval(this.timer);
+      this.stopped = true; clearInterval(this.timer); if (this.worker) { this.worker.terminate(); this.worker = null; } if (this.onVis) document.removeEventListener('visibilitychange', this.onVis); if (this.wakeLock) { this.wakeLock.release().catch(() => {}); this.wakeLock = null; }
       for (const p of ['players', 'in']) this.ref(p).off();
       this.save();
       if (clearRoom) { this.T.ref(this.base).remove(); try { localStorage.removeItem('sr.host.' + this.room); } catch (e) { /* ignore */ } }
@@ -4732,6 +4757,7 @@ window.GK_ONLINE_CONFIG = {
       ps.on('child_removed', s => { delete this.ps[s.key]; this.emit('ps', s.key); if (s.key === this.id && this.g) { forgetSession(this.room,this.id); this.kicked = true; this.emit('kicked'); this.stop(); } });
       this.ref('pv/' + this.id).on('value', s => { this.pv = s.val(); this.emit('pv', this.pv); });
       this.ref('pos').on('value', s => { this.parsePos(s.val()); this.emit('pos'); });
+      this.ref('hb').on('value', s => { if (s.val()) this.hbAt = Date.now(); });   // the teacher's PC is alive
       this.ref('fx').on('value', s => {
         const v = String(s.val() || ''), bar = v.indexOf('|'), seq = bar < 0 ? 0 : Number(v.slice(0, bar)) || 0;
         if (this.fxSeq == null) { this.fxSeq = seq; return; }   // the first value when I join is old history: draw nothing
@@ -4780,7 +4806,7 @@ window.GK_ONLINE_CONFIG = {
     stop() {
       if (this.stopped) return;
       this.stopped = true; clearInterval(this.beat);
-      for (const p of ['g', 'ps', 'pos', 'pv/' + this.id, 'fx']) this.ref(p).off();
+      for (const p of ['g', 'ps', 'pos', 'pv/' + this.id, 'fx', 'hb']) this.ref(p).off();
       if (this.chatTeam) this.ref('chat/' + this.chatTeam).off();
       if (!this.kicked) this.ref('players/' + this.id).update({ on: 0 }).catch(()=>{});
     }
@@ -7391,7 +7417,7 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
         h('div.panel.hud-chat', this.chatList, h('div.quickbar', B.chat.quick.map((q, i) => h('button.mini', { onclick: () => this.link.send('quick', { i }) }, q))), chatIn),
         h('div.hud-bottom', this.jumpBtn, this.rideBtn, this.learnBtn, this.stanceEl,
           h('div.panel.weaponbar', this.hpEl)),
-        h('div.reticle', { hidden: true }, h('i.r-ring'), h('i.r-dot')),
+        h('div.reticle', { hidden: true }, h('i.r-load'), h('i.r-ring'), h('i.r-dot')),
         h('div.redge', { hidden: true }), this.hitEl, this.hitDir, this.overlay, this.clickEl,
         this.keyHelp = h('div.keyhelp', { hidden: true }, [['🖱', 'look'], ['Click', 'attack'], ['Right', 'aim'], ['WASD', 'move'], ['Shift', 'sprint'], ['Space', 'jump'], ['C', 'crouch'], ['Ctrl', 'crawl'], ['F', 'ride'], ['E', 'loot']].map(([k, t]) => h('span', h('kbd', k), ' ' + t)))));
       // Render this action card above body-level toasts, rather than inside the HUD stacking context.
@@ -7581,7 +7607,10 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
       if (this.reticle) this.reticle.classList.toggle('ads', on);
     }
     lookBy(dx, dy) { const c = this.sc.cam, k = (this.app.settings.sens || 1) * (this.aiming ? 0.55 : 1); c.yaw += dx * 0.0032 * k; c.pitch = U.clamp(c.pitch + dy * 0.0028 * k, -0.6, 1.15); }
-    trigger(down) { this.firing = !!down && this.me().st === 'ground'; if (this.firing) this.fire(); }
+    trigger(down) {
+      if (down && this._rlOn && this.reticle) { this.reticle.classList.remove('early'); void this.reticle.offsetWidth; this.reticle.classList.add('early'); }   // clicked while reloading: the ring pulses
+      this.firing = !!down && this.me().st === 'ground'; if (this.firing) this.fire();
+    }
     weaponNow() { return (B.classes[this.me().cls] || B.classes.wizard).attack; }
     /** What the crosshair points at (3D): the first player, building, tree, rock or ground along the camera's centre line. */
     aimPoint3() {
@@ -7670,6 +7699,22 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
     /** In deep water (swimming)? diving: also under the surface. */
     wet() { return !!this.pos && this.me().st === 'ground' && this.app.island.swimming(this.pos[0], this.pos[2]); }
     diving() { return this.wet() && !!(this.me().mo || {}).stance; }
+    /** The game runs on the teacher's PC. If its heartbeat stops (tab asleep, PC off, no internet) for over 6 s, say so
+        instead of a silent freeze; it hides by itself when the game comes back. */
+    stallUi() {
+      const L = this.link, off = !!L.hbAt && Date.now() - L.hbAt > 6000;
+      if (!this.stallEl || !this.stallEl.isConnected) { this.stallEl = h('div.stall', { hidden: true, role: 'status', 'aria-live': 'polite' }, h('b'), h('span')); this.app.ui.appendChild(this.stallEl); this._stall = null; }
+      const k = !off ? '' : (navigator.onLine === false ? 'net' : 'host');
+      if (k === this._stall) return; this._stall = k; this.stallEl.hidden = !k;
+      if (k) { this.stallEl.firstChild.textContent = k === 'net' ? '📶 No internet on this PC' : '⏳ Game paused'; this.stallEl.lastChild.textContent = k === 'net' ? 'Check the cable / Wi-Fi. The game comes back by itself.' : "Waiting for the teacher's computer… It comes back by itself."; }
+    }
+    /** Reload: after each attack a green ring fills around the crosshair and over the attack slot; full = ready. */
+    reloadUi(now) {
+      const dur = this.weaponNow().interval * 950, k = Math.min(1, (now - (this.lastFire || 0)) / dur), on = k < 1;
+      if (on !== this._rlOn) { this._rlOn = on; this.reticle.classList.toggle('loading', on); if (this.atkSlot) this.atkSlot.classList.toggle('loading', on); }
+      const v = on ? k.toFixed(2) : '1';
+      if (v !== this._rlV) { this._rlV = v; this.reticle.style.setProperty('--rl', v); if (this.atkSlot) this.atkSlot.style.setProperty('--rl', v); }
+    }
     fire() {
       if (this.me().st !== 'ground' || this.caged()) return;
       if (this.wet()) { this.tip('swimfire', '🏊 No attacks while swimming. Swim to land!'); return; }
@@ -7778,6 +7823,11 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
       for (const e of list) if ('abifwm'.indexOf(e.k) >= 0) for (const pid in this.remote) { const R = this.remote[pid]; if (Math.hypot(R.x - e.x1, R.z - e.z1) < 2) { R.attackAt = now; break; } }
       for (const e of list) this.fxList.push({ k: e.k, a: [e.x1, e.z1], b: [e.x2, e.z2], t0: now, dur: e.k === 'b' ? 380 : 700, col: e.tm ? '#' + e.tm : '#ffffff', seed: Math.random() });
     }
+    /** Green splash where a player was hit: droplets fly out and fall, a quick green puff in the middle. */
+    splash(x, y, z, lost, now) {
+      if (this.fxList.length > 80) return;
+      this.fxList.push({ k: 'G', a: [x, z], y: y + 1.1, t0: now, dur: 650, seed: Math.random() * 6.28, n: lost >= 25 ? 10 : 7, col: '#57d957' });
+    }
     fxItems(items, now) {
       const I = this.app.island, M2 = AR.Models2, M3 = AR.Models3;
       this.fxList = this.fxList.filter(f => now - f.t0 < f.dur);
@@ -7787,6 +7837,14 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
           const dx = f.b[0] - f.a[0], dz = f.b[1] - f.a[1], len = Math.hypot(dx, dz) || 1, y0 = I.ground(f.a[0], f.a[1]) + 1.5, shape = Math.floor(now / 50) % 3;
           items.push({ mesh: this.sc.mesh('beam' + f.col + shape, () => M3.beam(f.col, shape)), pos: [f.a[0], y0, f.a[1]], yaw: Math.atan2(dx, dz), scale: [1 + t, 1 + t, len], alpha: fade, noShadow: true });
           items.push({ mesh: this.sc.mesh('burstY', () => M2.burst('#fff3bf')), pos: [f.b[0], I.ground(f.b[0], f.b[1]) + 1.2, f.b[1]], scale: 0.3 + t * 1.2, alpha: fade * 0.8, noShadow: true });
+        } else if (f.k === 'G') {
+          const s = (now - f.t0) / 1000, gy = I.ground(f.a[0], f.a[1]) + 0.05, drop = this.sc.mesh('splashDrop', () => M2.burst('#4cd04c')), puff = this.sc.mesh('splashPuff', () => M2.burst('#8cf08c'));
+          items.push({ mesh: puff, pos: [f.a[0], f.y, f.a[1]], scale: 0.25 + t * 0.35, alpha: 0.75 * (1 - t), noShadow: true });
+          for (let i = 0; i < f.n; i++) {
+            const an = f.seed + i * 6.28 / f.n, v = 2.2 + (i % 3) * 0.9, vy = 2.4 + (i % 2) * 1.6;
+            const y = Math.max(gy, f.y + vy * s - 9 * s * s);
+            items.push({ mesh: drop, pos: [f.a[0] + Math.cos(an) * v * s, y, f.a[1] + Math.sin(an) * v * s], scale: (0.09 + (i % 2) * 0.04) * (1 - t * 0.4), alpha: fade, noShadow: true });
+          }
         } else if (f.k === 'd') items.push({ mesh: this.sc.mesh('burstP', () => M2.burst('#b197fc')), pos: [f.a[0], I.ground(f.a[0], f.a[1]) + 1, f.a[1]], scale: 0.6 + t * 2.5, alpha: 0.8 - t * 0.8, noShadow: true });
       }
     }
@@ -7797,6 +7855,8 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
       const m = this.me(), st = m.st || 'lobby', t = this.t();
       if (!this.pos && m.sp) this.placeAt(m.sp);
       this.hitFx(m, now);
+      this.reloadUi(now);
+      this.stallUi();
       const lk = this.locked();
       if (lk) { this.lockFails = 0; this.selfUnlocked = false; this.escPaused = false; }
       else if (this.selfUnlocked && !this.escPaused && !this.lockFailed && this.wantsLock() && now - (this.regrabAt || 0) > 1200) { this.regrabAt = now; this.grab(true); }
@@ -7836,6 +7896,7 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
         const mv = Math.hypot(P.x - R.x, P.z - R.z), mdx = P.x - R.x, mdz = P.z - R.z;
         R.back = mv > 0.05 && (mdx * Math.sin(R.yaw) + mdz * Math.cos(R.yaw)) < -0.3 * mv;
         R.x += (P.x - R.x) * k; R.z += (P.z - R.z) * k; R.y += ((P.y || 0) - (R.y || 0)) * k; R.yaw += (P.yaw - R.yaw) * k; R.walk = mv > 0.05 && ps.st === 'ground';
+        if (R.hp != null && R.hp - ps.hp >= 6 && (R.st === 'ground' || R.st === 'glide')) this.splash(R.x, Math.max(I.ground(R.x, R.z), R.y || 0), R.z, R.hp - ps.hp, now);   // green splash when hit
         R.mate = !!myQ && ps.sq === myQ.id; R.color = colorOf[ps.sq] || '#ccc'; R.name = ps.n; R.st = ps.st; R.hp = ps.hp; R.seen = now;
         if (['fly', 'down', 'out', 'lobby'].includes(ps.st)) continue;   // dead actors are drawn from their retained fall transform
         const gy = I.ground(R.x, R.z), mo = ps.mo || {}, tt = Math.max(0, t), ride = ps.rd && this.mounts().find(M => M.id === ps.rd);
@@ -7923,6 +7984,7 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
       const hp = (m.hp || 0) + (m.shd || 0), st = m.st;
       if (this.lastHp != null && hp < this.lastHp && (st === 'ground' || st === 'glide' || st === 'down') && m.hp >= 0) {
         const lost = this.lastHp - hp; this.hitUntil = now + 320; this.hitPow = Math.min(1, 0.35 + lost / 40);
+        if (lost >= 6 && this.pos && st !== 'down') this.splash(this.pos[0], this.pos[1], this.pos[2], lost, now);
         if (m.hf && this.link.serverNow() - m.hf[2] < 1500 && this.pos) { this.hitDirAt = now; this.hitDirFrom = m.hf; }
       }
       this.lastHp = hp;
