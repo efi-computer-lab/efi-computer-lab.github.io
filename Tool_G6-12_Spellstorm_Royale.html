@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- the game draws its own colours: opt out of the browser's automatic dark mode -->
 <meta name="color-scheme" content="only light">
-<meta name="sr-build" content="20261207014128">
-<!-- Built 2026-12-07T01:41:28.578Z by tools/build.js from the spellstorm-royale project. Do not edit: edit the source and rebuild. -->
+<meta name="sr-build" content="20261207014834">
+<!-- Built 2026-12-07T01:48:34.598Z by tools/build.js from the spellstorm-royale project. Do not edit: edit the source and rebuild. -->
 <title>Spellstorm Royale</title>
 <style>/* src/client/styles.css */
 /* Spellstorm Royale · src/client/styles.css — base look shared with Arcane Realms (menus, panels, buttons, modals, question panel, toasts). Game layout: royale.css */
@@ -634,7 +634,7 @@ body.lowfx .hypeflash{display:none}body.lowfx canvas.shake{animation:none}
 
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612071400',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612071600',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -7831,7 +7831,7 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
     /** Green splash where a player was hit: droplets fly out and fall, a quick green puff in the middle. */
     splash(x, y, z, lost, now) {
       if (this.fxList.length > 80) return;
-      this.fxList.push({ k: 'G', a: [x, z], y: y + 1.1, t0: now, dur: 650, seed: Math.random() * 6.28, n: lost >= 25 ? 10 : 7, col: '#57d957' });
+      this.fxList.push({ k: 'G', a: [x, z], y: y + 1.1, t0: now, dur: 1100, seed: Math.random() * 6.28, n: lost >= 25 ? 18 : 14, col: '#57d957' });
     }
     fxItems(items, now) {
       const I = this.app.island, M2 = AR.Models2, M3 = AR.Models3;
@@ -7842,13 +7842,14 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
           const dx = f.b[0] - f.a[0], dz = f.b[1] - f.a[1], len = Math.hypot(dx, dz) || 1, y0 = I.ground(f.a[0], f.a[1]) + 1.5, shape = Math.floor(now / 50) % 3;
           items.push({ mesh: this.sc.mesh('beam' + f.col + shape, () => M3.beam(f.col, shape)), pos: [f.a[0], y0, f.a[1]], yaw: Math.atan2(dx, dz), scale: [1 + t, 1 + t, len], alpha: fade, noShadow: true });
           items.push({ mesh: this.sc.mesh('burstY', () => M2.burst('#fff3bf')), pos: [f.b[0], I.ground(f.b[0], f.b[1]) + 1.2, f.b[1]], scale: 0.3 + t * 1.2, alpha: fade * 0.8, noShadow: true });
-        } else if (f.k === 'G') {
-          const s = (now - f.t0) / 1000, gy = I.ground(f.a[0], f.a[1]) + 0.05, drop = this.sc.mesh('splashDrop', () => M2.burst('#4cd04c')), puff = this.sc.mesh('splashPuff', () => M2.burst('#8cf08c'));
-          items.push({ mesh: puff, pos: [f.a[0], f.y, f.a[1]], scale: 0.25 + t * 0.35, alpha: 0.75 * (1 - t), noShadow: true });
+        } else if (f.k === 'G') {   // big, bright green splash: a burst, flying drops, and a green puddle on the ground
+          const s = (now - f.t0) / 1000, gy = I.ground(f.a[0], f.a[1]) + 0.05, drop = this.sc.mesh('splashDrop', () => M2.burst('#39e639')), puff = this.sc.mesh('splashPuff', () => M2.burst('#9dff7a')), pool = this.sc.mesh('splashPool', () => M2.burst('#1fa31f'));
+          items.push({ mesh: puff, pos: [f.a[0], f.y, f.a[1]], scale: 0.55 + Math.min(1, t * 3) * 0.75, alpha: t < 0.25 ? 1 : Math.max(0, 1 - (t - 0.25) * 2.2), glow: 1, noShadow: true });
+          items.push({ mesh: pool, pos: [f.a[0], gy, f.a[1]], scale: [0.5 + Math.min(1, t * 2.5) * 0.9, 0.05, 0.5 + Math.min(1, t * 2.5) * 0.9], alpha: Math.min(1, 1.6 * fade), noShadow: true });
           for (let i = 0; i < f.n; i++) {
-            const an = f.seed + i * 6.28 / f.n, v = 2.2 + (i % 3) * 0.9, vy = 2.4 + (i % 2) * 1.6;
+            const an = f.seed + i * 6.28 / f.n, v = 2.6 + (i % 4) * 0.9, vy = 3 + (i % 3) * 1.4;
             const y = Math.max(gy, f.y + vy * s - 9 * s * s);
-            items.push({ mesh: drop, pos: [f.a[0] + Math.cos(an) * v * s, y, f.a[1] + Math.sin(an) * v * s], scale: (0.09 + (i % 2) * 0.04) * (1 - t * 0.4), alpha: fade, noShadow: true });
+            items.push({ mesh: drop, pos: [f.a[0] + Math.cos(an) * v * s, y, f.a[1] + Math.sin(an) * v * s], scale: (0.22 + (i % 3) * 0.07) * (t < 0.7 ? 1 : 1 - (t - 0.7) * 3), glow: 0.7, noShadow: true });   // solid drops, shrink away at the end
           }
         } else if (f.k === 'd') items.push({ mesh: this.sc.mesh('burstP', () => M2.burst('#b197fc')), pos: [f.a[0], I.ground(f.a[0], f.a[1]) + 1, f.a[1]], scale: 0.6 + t * 2.5, alpha: 0.8 - t * 0.8, noShadow: true });
       }
@@ -8145,7 +8146,7 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
     const keep = [];
     for (const f of this.fxList) {
       const t = (now - f.t0) / f.dur; if (t >= 1 || f.dead) continue; keep.push(f);
-      if (f.k === 'd') continue;   // knock-out bursts: app.js
+      if (f.k === 'd' || f.k === 'G') continue;   // knock-out bursts + green hit splashes: app.js
       const fade = Math.max(0, 1 - t), y0 = f.y1 != null ? f.y1 : I.ground(f.a[0], f.a[1]) + 1.3, y1 = f.y2 != null ? f.y2 : I.ground(f.b[0], f.b[1]) + 1.3;
       const dx = f.b[0] - f.a[0], dz = f.b[1] - f.a[1], dy = y1 - y0, flat = Math.hypot(dx, dz) || 1e-3, len = Math.hypot(flat, dy) || 1, yaw = Math.atan2(dx, dz), pitch = Math.atan2(dy, flat);   // the renderer tilts +z UP for a positive pitch: a downward shot needs a negative one
       if (f.k === 'L') {   // Lightning Strike: a crackling bolt + a flash where it hit
@@ -8172,8 +8173,8 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
       else if (f.k === 'k') for (const q of [f.a, f.b]) items.push({ mesh: sc.mesh('burstP', () => M2.burst('#b197fc')), pos: [q[0], I.ground(q[0], q[1]) + 1, q[1]], scale: 0.4 + t * 1.5, alpha: fade, noShadow: true });
       else if (f.k === 'O') items.push({ mesh: sc.mesh('burstG', () => M2.burst('#ffd43b')), pos: [f.a[0], I.ground(f.a[0], f.a[1]) + 1, f.a[1]], scale: 0.4 + t * 2, alpha: fade, noShadow: true });
     }
-    const mine = keep.filter(f => f.k !== 'd');
-    this.fxList = keep.filter(f => f.k === 'd'); oldFx.call(this, items, now);   // app.js draws the knock-out bursts
+    const app = f => f.k === 'd' || f.k === 'G', mine = keep.filter(f => !app(f));
+    this.fxList = keep.filter(app); oldFx.call(this, items, now);   // app.js draws the knock-out bursts + splashes
     this.fxList = mine.concat(this.fxList);
   };
   // ===================== KILL ANNOUNCEMENTS (FIRST KILL, DOUBLE KILL, KILLING SPREE …) =====================
