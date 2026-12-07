@@ -313,7 +313,7 @@ body.menu .helpbtn{display:none}
 @media (max-width:1000px){.menu-wrap{grid-template-columns:1fr}.cards{grid-template-columns:repeat(4,1fr)}.endgrid{grid-template-columns:1fr}}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612051700',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612071700',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -395,17 +395,23 @@ window.REVIEW = {
         { t: 'A command runs as soon as you type it — no need to press Enter.', a: false, why: 'You must press Enter to run it.' } ] } ] },
 
     { slide: 6, title: 'Network configuration', games: [
-      { type: 'cmd', prompt: 'Type the command!', asks: [
-        { q: 'Show the IPv4 address and default gateway.', a: ['ipconfig'], hint: 'The base command starts with "ip…".' },
-        { q: 'Show deeper details, like DHCP settings.', a: ['ipconfig /all'], hint: 'Base command + /all' } ] },
+      { type: 'doctor', prompt: 'Pick the right command!', cases: [
+        { say: 'Show the IPv4 address and default gateway.', face: '⬛🌐', options: [
+          { t: 'ipconfig', icon: '🌐' }, { t: 'ping', icon: '📨' }, { t: 'dir', icon: '📁' } ], answer: 0,
+          why: 'ipconfig shows the IPv4 address and the default gateway.' },
+        { say: 'Show deeper details, like DHCP settings.', face: '⬛🔍', options: [
+          { t: 'ipconfig', icon: '🌐' }, { t: 'ipconfig /all', icon: '🔍' }, { t: 'dir /w', icon: '📁' } ], answer: 1,
+          why: 'Adding /all to ipconfig shows the deeper details, like DHCP.' } ] },
       { type: 'doctor', prompt: 'Read the ipconfig output!', cases: [
         { say: 'IPv4 Address: 192.168.1.24 · Default Gateway: 192.168.1.1 — which is the ROUTER?', face: '⬛🔎', options: [
           { t: '192.168.1.1', icon: '🚪' }, { t: '192.168.1.24', icon: '💻' }, { t: '255.255.255.0', icon: '🎭' } ], answer: 0,
           why: 'The default gateway is the router address. The IPv4 address is the local IP.' } ] } ] },
 
     { slide: 7, title: 'Network connectivity', games: [
-      { type: 'cmd', prompt: 'Type the command!', asks: [
-        { q: 'Test if the gateway 192.168.1.1 replies.', a: ['ping 192.168.1.1'], hint: 'ping + the gateway address' } ] },
+      { type: 'doctor', prompt: 'Pick the right command!', cases: [
+        { say: 'Test if the gateway 192.168.1.1 replies.', face: '⬛📨', options: [
+          { t: 'ipconfig /all', icon: '🌐' }, { t: 'ping 192.168.1.1', icon: '📨' }, { t: 'dir 192.168.1.1', icon: '📁' } ], answer: 1,
+          why: 'ping + the address sends a test message and waits for a reply.' } ] },
       { type: 'order', prompt: 'Check connectivity in order!', stage: '📶', stages: ['🔌 Link checked', '📨 Ping sent'],
         items: ['Check the physical cable or wireless link', 'Run ping 192.168.1.1'] },
       { type: 'sort', prompt: 'Reply or request timed out?', bins: [
@@ -414,10 +420,16 @@ window.REVIEW = {
         { t: 'Incorrect setting', bin: 1 }, { t: 'Device does not allow ping (filtering)', bin: 1 } ] } ] },
 
     { slide: 8, title: 'Directory structures', games: [
-      { type: 'cmd', prompt: 'Type the command!', asks: [
-        { q: 'List the files and folders where you are now.', a: ['dir'], hint: 'Three letters, short for directory.' },
-        { q: 'List what is inside the Projects folder.', a: ['dir projects'], hint: 'dir + the folder name' },
-        { q: 'List in the condensed wide format.', a: ['dir /w'], hint: 'dir + /w' } ] },
+      { type: 'doctor', prompt: 'Pick the right command!', cases: [
+        { say: 'List the files and folders where you are now.', face: '⬛📁', options: [
+          { t: 'dir', icon: '📁' }, { t: 'ping', icon: '📨' }, { t: 'ipconfig', icon: '🌐' } ], answer: 0,
+          why: 'dir (short for directory) lists the files and folders where you are.' },
+        { say: 'List what is inside the Projects folder.', face: '⬛📂', options: [
+          { t: 'dir /w', icon: '📄' }, { t: 'dir projects', icon: '📂' }, { t: 'ping projects', icon: '📨' } ], answer: 1,
+          why: 'dir + the folder name lists what is inside that folder.' },
+        { say: 'List in the condensed wide format.', face: '⬛↔️', options: [
+          { t: 'dir /all', icon: '🔍' }, { t: 'ipconfig /w', icon: '🌐' }, { t: 'dir /w', icon: '↔️' } ], answer: 2,
+          why: 'dir /w lists the files in the wide format (several columns).' } ] },
       { type: 'tf', prompt: 'True or false?', facts: [
         { t: 'A directory is another name for a folder.', a: true },
         { t: 'The dir command deletes old files.', a: false, why: 'dir is non-destructive. It only lists items.' } ] } ] },
