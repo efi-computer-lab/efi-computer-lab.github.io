@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- the game draws its own colours: opt out of the browser's automatic dark mode -->
 <meta name="color-scheme" content="only light">
-<meta name="sr-build" content="20261207013741">
-<!-- Built 2026-12-07T01:37:41.417Z by tools/build.js from the spellstorm-royale project. Do not edit: edit the source and rebuild. -->
+<meta name="sr-build" content="20261207014128">
+<!-- Built 2026-12-07T01:41:28.578Z by tools/build.js from the spellstorm-royale project. Do not edit: edit the source and rebuild. -->
 <title>Spellstorm Royale</title>
 <style>/* src/client/styles.css */
 /* Spellstorm Royale · src/client/styles.css — base look shared with Arcane Realms (menus, panels, buttons, modals, question panel, toasts). Game layout: royale.css */
@@ -634,7 +634,7 @@ body.lowfx .hypeflash{display:none}body.lowfx canvas.shake{animation:none}
 
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612071200',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612071400',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -4634,6 +4634,8 @@ window.GK_ONLINE_CONFIG = {
         this.worker = new Worker(url); this.worker.onmessage = tick; this.worker.onerror = () => { try { this.worker.terminate(); } catch (e) { /* ignore */ } this.worker = null; };
       } catch (e) { this.worker = null; }
       const wake = () => { try { if (!this.stopped && navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').then(l => { this.wakeLock = l; }).catch(() => {}); } catch (e) { /* not allowed here */ } };
+      // a page holding a Web Lock is not frozen by the browser (Edge 'sleeping tabs' / tab freezing)
+      try { if (navigator.locks) navigator.locks.request('spellstorm-host-' + Math.random().toString(36).slice(2), () => new Promise(r => { this.unlockHost = r; })).catch(() => {}); } catch (e) { /* not available */ }
       this.onVis = () => { wake(); tick(); }; document.addEventListener('visibilitychange', this.onVis); wake();
     }
     step() {
@@ -4681,7 +4683,7 @@ window.GK_ONLINE_CONFIG = {
       try { localStorage.setItem('sr.host.' + this.room, this.S.save()); localStorage.setItem('sr.host.last', this.room); } catch (e) { /* storage off */ }
     }
     stop(clearRoom) {
-      this.stopped = true; clearInterval(this.timer); if (this.worker) { this.worker.terminate(); this.worker = null; } if (this.onVis) document.removeEventListener('visibilitychange', this.onVis); if (this.wakeLock) { this.wakeLock.release().catch(() => {}); this.wakeLock = null; }
+      this.stopped = true; clearInterval(this.timer); if (this.worker) { this.worker.terminate(); this.worker = null; } if (this.onVis) document.removeEventListener('visibilitychange', this.onVis); if (this.wakeLock) { this.wakeLock.release().catch(() => {}); this.wakeLock = null; } if (this.unlockHost) { this.unlockHost(); this.unlockHost = null; }
       for (const p of ['players', 'in']) this.ref(p).off();
       this.save();
       if (clearRoom) { this.T.ref(this.base).remove(); try { localStorage.removeItem('sr.host.' + this.room); } catch (e) { /* ignore */ } }
@@ -6500,7 +6502,7 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
     get open() { return !this.el.hidden; }
     hide() { this.el.hidden = true; }
     update(pv) {
-      if (!pv || !pv.in) { this.el.hidden = true; this.tok = null; return; }
+      if (!pv || !pv.in) { this.el.hidden = true; this.tok = null; clearInterval(this.retry); return; }
       this.el.hidden = false;
       const q = pv.q;
       const key = q ? q.tok + ':' + q.st : 'none:' + (pv.mastered ? 'm' : 'w');
@@ -6509,7 +6511,7 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
       clear(this.el);
       const cage = pv.mode === 'cage', B = AR.Balance, C = B.cage;
       this.el.classList.toggle('cagemode', cage);
-      clearTimeout(this.autoNext);
+      clearTimeout(this.autoNext); clearInterval(this.retry);
       if (cage) {
         const n = pv.cn, r = pv.cr, bonus = n >= C.questions;
         this.timerEl = h('span.cagetime');
@@ -6524,7 +6526,7 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
         h('button.ghost', { onclick: () => this.link.send('leave'), title: 'Stop answering' }, '✕ Close')));
       if (!q) {
         this.el.appendChild(h('p.big', pv.mastered ? '🏆 You answered every question in this bank!' : '⏳ Getting a new question…'));
-        if (!pv.mastered) this.el.appendChild(h('button.btn', { onclick: () => this.link.send('next') }, 'Try again'));
+        if (!pv.mastered) { this.el.appendChild(h('button.btn', { onclick: () => this.link.send('next') }, 'Try again')); this.askAgain(); }
         return;
       }
       const P = q.pub, kind = KIND[P.kind] || KIND.standard;
@@ -6539,7 +6541,7 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
         const ok = q.st === 'done', fb = q.fb || {};
         this.el.appendChild(h('div.result.' + (ok ? 'good' : 'bad'), ok ? '✔ Correct!  +⭐' + fb.pts + (pv.cn <= C.questions ? '  ⚡ +' + Math.round(C.boostPer * 100) + ' %' : '') : '✘ Not this time.'));
         if (!ok) { this.el.appendChild(h('div.correct', h('b', 'Right answer: '), this.describe(P, fb.reveal))); if (fb.ex) this.el.appendChild(h('div.explain', fb.ex)); }
-        const go = () => this.link.send('next');
+        const go = () => { this.link.send('next'); this.askAgain(); };
         this.el.appendChild(h('div.row.end', h('button.btn.primary', { onclick: e => { e.target.disabled = true; clearTimeout(this.autoNext); go(); } }, 'Next ▶')));
         this.autoNext = setTimeout(go, ok ? 1400 : 3200);
       } else if (q.st === 'done') {
@@ -6561,8 +6563,11 @@ GK.ModelData["chest"] = {"q":1000,"p":[-84,66,136,-130,0,136,-84,0,136,-130,0,13
       }
     }
     nextRow() {
-      return h('div.row.end', h('button.btn', { onclick: () => this.link.send('leave') }, 'Close'), h('button.btn.primary', { onclick: e => { e.target.disabled = true; this.link.send('next'); } }, 'Next question ▶'));
+      return h('div.row.end', h('button.btn', { onclick: () => this.link.send('leave') }, 'Close'), h('button.btn.primary', { onclick: e => { e.target.disabled = true; this.link.send('next'); this.askAgain(); setTimeout(() => { e.target.disabled = false; }, 2500); } }, 'Next question ▶'));
     }
+    /** A 'next' request can be missed (sent while the cage was closing, or the teacher's PC was busy): ask again every
+        2.5 s until the new question arrives (update() stops it). The server ignores extra asks once a question is open. */
+    askAgain() { clearInterval(this.retry); this.retry = setInterval(() => { if (this.el.hidden) return clearInterval(this.retry); this.link.send('next'); }, 2500); }
     /** The cage timer (called every frame by cage.js; changes the text once a second). */
     tick() {
       const g = this.link.g; if (!this.timerEl || !g || !g.cg) return;
