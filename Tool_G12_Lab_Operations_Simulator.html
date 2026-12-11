@@ -330,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111656',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111703',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -494,39 +494,39 @@ window.SIM = {
   ]
 };
 
-// Real-life box after each correct answer (key: m<mission> s<situation>|c<check> v<version>) — [why you need this, real-life example]
+// Real-life box after each correct answer — basic words only (students know no tech terms). [why you need this, real-life example]
 window.SIM.life = {
-  m0s0v0: ['Every command tool waits for <b>Enter</b>. IT staff, programmers and engineers type commands every day.', 'You type a command on a school server and wait… nothing happens for 5 minutes, because you never pressed Enter. Knowing this saves you time and panic.'],
-  m0s0v1: ['Computers do exactly what you type, letter by letter. One wrong letter and the command fails.', 'A technician types <b>ipconfg</b> on a customer\'s PC, gets “is not recognized” and thinks Windows is broken. The real problem was one missing letter.'],
-  m0s1v0: ['Commands let you check and fix a PC much faster than clicking through many windows. Many IT jobs use them.', 'At an internship, your boss says “run a command to get the PC\'s address.” If you know what a command is, you can do it in 5 seconds.'],
-  m0s1v1: ['Command Prompt is on every Windows PC: at school, at home and in every office. You can always find it with search.', 'A help-desk worker on the phone tells you: “Open cmd.” You search <b>cmd</b> and open it, and they can help you fix your internet.'],
-  m0c0v0: ['Pressing Enter is the moment the computer starts the work. Until then you can still fix a typo.', 'You type a long command, see a mistake before pressing Enter, and fix it. Nothing bad happened because it had not run yet.'],
-  m1s0v0: ['The <b>default gateway</b> is your router: the door from your PC to the internet. If the door is closed, nothing online works.', 'At home the Wi-Fi is “connected” but no websites open. You run ipconfig, find the gateway 192.168.1.1, and know which box to check and restart: the router.'],
-  m1s0v1: ['<b>ipconfig /all</b> shows the deep details: DHCP (who gave the PC its address), DNS servers and the network card\'s physical address.', 'The school IT team asks: “Is your laptop getting its address from DHCP?” You run <b>ipconfig /all</b>, read “DHCP Enabled: Yes”, and tell them in one minute.'],
-  m1s1v0: ['<b>ipconfig</b> is usually the first command a technician runs when “the internet is not working”. It shows if the PC even has an address.', 'Your PC shows an address like 169.254.x.x. That means it never got a real address from the router, so the problem is the network, not the website.'],
-  m1s1v1: ['Without a gateway a PC can talk only to devices in the same room. The gateway lets it reach the internet and other buildings.', 'The printer in your room works, but Google does not open. The local network is fine; the gateway (router) side is the problem.'],
-  m1c0v0: ['Knowing the gateway is the router tells you which device to check when the internet is down.', 'A café\'s Wi-Fi stops working. The staff restart the router (the gateway) and the internet comes back for everyone.'],
-  m2s0v0: ['<b>ping</b> is the fastest way to test if another device answers you. Network technicians use it every day.', 'Before calling the internet company, you ping your router. If it replies, your PC and cable are fine and the problem is further out.'],
-  m2s0v1: ['“Lost = 0” means every test message came back. The connection to that device is healthy.', 'Your online game lags. You ping the router and see 0% loss, so the problem is not your home network; maybe the game server is busy.'],
-  m2s1v0: ['“Request timed out” means no answer came back. Now you know where to look: the cable, Wi-Fi or the router.', 'A lab PC cannot reach the internet. Ping times out, you find the network cable unplugged at the back, plug it in, and the replies come back.'],
-  m2s1v1: ['Test step by step, nearest first. The gateway is the first step out of the PC, so ping it first.', 'If the gateway replies but websites do not open, you know the PC side is fine. You report “the router\'s internet line is down” instead of guessing.'],
-  m2c0v0: ['A reply proves the two devices can talk. That is real proof, not a guess.', 'The teacher asks “Is the lab network up?” You ping the gateway, see “Reply from 192.168.1.1”, and answer “Yes, it answers.”'],
-  m3s0v0: ['<b>dir</b> shows what is in a folder, even on computers with no File Explorer (like servers).', 'On a school server with only a command window, you type <b>dir</b> to see if the backup files are really there.'],
-  m3s0v1: ['dir + a folder name looks inside without opening it. It is quick when you check many folders.', 'Your group says “I saved it in Projects!” You type <b>dir Projects</b> and see in 2 seconds whether the file is really there.'],
-  m3s1v0: ['<b>dir /w</b> shows many names on one screen, so long lists are easier to scan.', 'A folder has 200 photos. The normal list scrolls away; <b>dir /w</b> puts them in columns so you can find the one you need.'],
-  m3s1v1: ['Knowing which commands are safe stops you from being afraid of them and from making mistakes. dir only looks; it never deletes.', 'You can safely run dir on your teacher\'s PC to find a file, because it changes nothing.'],
-  m3c0v0: ['“Directory” is the word used in commands, servers and job manuals. It just means folder.', 'A job guide says “Save the report in the Reports directory.” You know it means the Reports folder.'],
-  m4s0v0: ['“It is broken” cannot be fixed. Good questions turn a complaint into a problem you can test.', 'A customer says “my laptop is broken.” You ask: what were you doing, when did it start, what did the message say? It was only a full disk.'],
-  m4s0v1: ['The exact error message can be searched online and tells experts exactly what failed.', 'You copy the exact error “0x80070005” into a search and find the fix in minutes. “It said some error” would find nothing.'],
-  m4s1v0: ['A problem is fixed only when the same steps work again. Otherwise it may come back tomorrow.', 'You fixed printing, so you repeat the exact print the teacher tried that failed. It works, so you can close the ticket with proof.'],
-  m4s1v1: ['Records show everything that was tried, so the next person does not repeat it or miss a clue.', 'The problem comes back next month. Your notes say what you changed and undid, so the next technician fixes it in 10 minutes.'],
-  m4c0v0: ['A test you can repeat lets you prove the problem and prove the fix.', 'The user says “it crashes when I open big Excel files.” You open a big file, see the crash yourself, and later check the fix the same way.'],
-  m5s0v0: ['Results written every week show slow changes you would never notice in one day.', 'Your notes show the free space dropping 5 GB every week. You clean the drive before it is full and stops the class.'],
-  m5s0v1: ['When each check has one named person, nothing is forgotten. “Everyone” often means “no one”.', 'In an office, Mai checks printers and Tom checks updates every Friday. Nobody thinks someone else did it.'],
-  m5s1v0: ['Updates close security holes. Missing updates are one of the most common ways computers get attacked.', 'A school that skipped updates was hit by a virus that a free update would have blocked.'],
-  m5s1v1: ['Printers, mice and headsets break quietly. Finding it on Friday is better than in the middle of an exam.', 'You test the lab printer each week and find a paper jam before the teacher needs to print 30 tests.'],
-  m5c0v0: ['A full drive stops updates, saving and even Windows itself. Checking free space prevents that.', 'A lab PC with 0 GB free cannot save a student\'s project. The weekly check catches it when there are still 10 GB.'],
-  m6c0v0: ['Safe commands like dir let you look around a computer without any risk of losing data.', 'On your first IT job you are nervous to touch a server. You use dir to look first, then decide what to do.']
+m0s0v0: ['The computer waits for you. It does nothing until you press <b>Enter</b>.', 'It is like sending a chat message: you type it, but your friend gets it only when you press Send.'],
+  m0s0v1: ['The computer only understands the exact word. One wrong letter and it does not know what you mean.', 'It is like typing a wrong website name: the page does not open until you fix the spelling.'],
+  m0s1v0: ['A command is a short typed order to the computer. Some jobs are faster by typing than by clicking.', 'It is like telling a smart speaker “Play music” instead of looking for the song yourself.'],
+  m0s1v1: ['Every Windows computer has Command Prompt. You can always find it by typing <b>cmd</b> in search.', 'If someone helps you on the phone, they may say “Open cmd”. Now you know how.'],
+  m0c0v0: ['Nothing happens until you press Enter, so you still have time to fix a mistake.', 'Like a text message: you can fix a typo before you press Send.'],
+  m1s0v0: ['The <b>router</b> is the Wi-Fi box at home or school. It connects your computer to the internet.', 'When the internet stops at home, your family restarts the Wi-Fi box. That box is the router.'],
+  m1s0v1: ['Adding <b>/all</b> shows more information than normal. Sometimes you need more information to find a problem.', 'It is like “show more” on a phone: you see extra details when you need them.'],
+  m1s1v0: ['<b>ipconfig</b> shows if your computer is connected to the network. It is a quick first check when the internet does not work.', 'The internet does not work in the lab. Before calling the teacher, you check if your computer is even connected.'],
+  m1s1v1: ['Your computer reaches the internet through the router (the Wi-Fi box).', 'Like a house with one front door: everything goes out through it. The router is the front door to the internet.'],
+  m1c0v0: ['When the internet is down, the router is often the thing to check.', 'At home the Wi-Fi stops. Someone turns the Wi-Fi box off and on again, and it works.'],
+  m2s0v0: ['<b>ping</b> asks another device: “Are you there?” If it answers, the connection works.', 'It is like calling a friend\'s name in the house. If they answer, you know they are there.'],
+  m2s0v1: ['All messages came back, so the connection is good.', 'You called your friend 4 times and they answered 4 times. Everything is fine.'],
+  m2s1v0: ['No answer means something is wrong: maybe a cable, the Wi-Fi or the Wi-Fi box.', 'You call your friend and nobody answers. You go and check: maybe the door is closed.'],
+  m2s1v1: ['Check the closest thing first. The Wi-Fi box is the closest step to the internet.', 'If your phone has no internet, you first check your own Wi-Fi before blaming the whole internet.'],
+  m2c0v0: ['A reply means the two devices can talk to each other.', 'Your friend answered your call, so you know the line works.'],
+  m3s0v0: ['<b>dir</b> shows the list of files and folders, like opening a drawer to see what is inside.', 'You look into your school bag to see which books are inside.'],
+  m3s0v1: ['You can look inside one folder by adding its name.', 'Like opening only the “Math” drawer instead of the whole cupboard.'],
+  m3s1v0: ['<b>/w</b> shows the list in columns, so more names fit on the screen.', 'Like seeing many small photos at once on your phone instead of one big photo.'],
+  m3s1v1: ['dir only looks. It never deletes anything, so it is safe to use.', 'Looking into a box does not throw anything away.'],
+  m3c0v0: ['“Directory” is just another word for folder.', 'Some people say “sofa” and some say “couch”. Same thing, different word.'],
+  m4s0v0: ['“It is broken” does not tell you the problem. Ask what happened and what the message said.', 'A doctor asks “Where does it hurt? Since when?” before giving medicine.'],
+  m4s0v1: ['The exact message helps people find the fix.', 'You copy the exact error into Google and find the answer quickly.'],
+  m4s1v0: ['A problem is fixed only when the thing that failed now works.', 'Your bike chain was broken. You fix it, then ride the bike to check it really works.'],
+  m4s1v1: ['Write down everything you tried, so the next person knows.', 'A doctor writes notes, so the next doctor knows what medicine you already took.'],
+  m4c0v0: ['Good details let you try the problem again yourself and see it.', 'Your friend says “the game crashes when I open level 3.” You open level 3 and see it too.'],
+  m5s0v0: ['Writing results every week shows if things are getting better or worse.', 'Writing your test scores every week shows if you are improving.'],
+  m5s0v1: ['When one person is in charge of a job, it does not get forgotten.', 'At home one person feeds the dog. If “everyone” does it, nobody does it.'],
+  m5s1v0: ['Updates fix problems and keep the computer safe.', 'Your phone asks to update apps. Updates fix bugs and keep you safe.'],
+  m5s1v1: ['Testing printers and mice early finds problems before people need them.', 'You check your pen works before the exam, not during the exam.'],
+  m5c0v0: ['A full computer cannot save new work. Checking space early avoids trouble.', 'If your phone is full, you cannot take new photos.'],
+  m6c0v0: ['Safe commands only look and never delete, so you can use them without fear.', 'Looking in your bag cannot lose your books.']
 };
 
 </script>

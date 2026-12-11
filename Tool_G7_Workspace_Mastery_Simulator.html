@@ -330,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111656',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111703',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -521,39 +521,39 @@ window.SIM = {
   ]
 };
 
-// Real-life box after each correct answer — [why you need this, real-life example]
+// Real-life box after each correct answer — basic words only (students know no tech terms). [why you need this, real-life example]
 window.SIM.life = {
-  m0s0v0: ['Lock keeps your work open but hides it. Nobody can read or change your work while you are away.', 'In an office, workers lock their PC before going for coffee so nobody can read their emails.'],
-  m0s0v1: ['Sign out closes your session, so the next person cannot use your account.', 'You forget to sign out in the lab. The next student could open your Google account and send messages as you.'],
-  m0s1v0: ['Your account is your identity. What happens in it is your responsibility.', 'If a classmate posts something bad from your account, everyone thinks you did it.'],
-  m0s1v1: ['A PIN or password is like the key to your house. Never share it, even with friends.', 'A “best friend” used a shared password to read private messages after a fight.'],
-  m0c0v0: ['Your session starts when you sign in. From then on, the PC knows it is you.', 'At an internet café you sign in, and everything you do now is linked to your account.'],
-  m1s0v0: ['Minimize hides a window but keeps it running, like music playing in the background.', 'You minimize Spotify and keep listening while you do homework in Word.'],
-  m1s0v1: ['Restore Down makes a full-screen window smaller, so you can see other things.', 'You restore down the browser to see the teacher\'s instructions next to it.'],
-  m1s1v0: ['Minimized windows wait on the taskbar. Click the icon to bring them back.', 'Your essay “disappeared”. It was only minimized; one click on the taskbar brings it back.'],
-  m1s1v1: ['Save before closing, or your work is lost.', 'You close Word without saving and lose a whole page. Saving first takes one second.'],
-  m1c0v0: ['Moving windows helps you arrange your screen the way you like.', 'You drag the calculator to the side so you can see your math worksheet.'],
-  m2s0v0: ['Snap Assist helps you fill the other half of the screen fast.', 'You snap Word left and Snap Assist offers Edge for the right. Research and writing side by side.'],
-  m2s0v1: ['Two windows side by side means no more switching back and forth.', 'You read the instructions on the left and write your answers on the right.'],
-  m2s1v0: ['Task View shows all your windows at once.', 'With many tabs and apps open, Task View helps you find the one you need fast.'],
-  m2s1v1: ['Task View is faster than closing windows to find the one you need.', 'In an online class, you find the meeting window in Task View in 2 seconds.'],
-  m2c0v0: ['Snap Assist saves time when you work with two apps.', 'Office workers snap email and the calendar side by side every day.'],
-  m3s0v0: ['A shortcut is only a link. Deleting it does not delete the app.', 'You delete a game shortcut by mistake. The game is still installed; open it from Start.'],
-  m3s0v1: ['The app is the real program. Shortcuts just point to it.', 'Knowing this stops you from re-installing an app that was never gone.'],
-  m3s1v0: ['Start search finds any app, even with no shortcut.', 'The Paint icon is gone from the desktop. You type “Paint” in Start and keep working.'],
-  m3s1v1: ['Installed apps shows every program really installed on the PC.', 'A teacher asks if the lab has Scratch. You check Installed apps and answer for sure.'],
-  m3c0v0: ['The ↗ arrow tells you it is safe to delete that icon: it is only a link.', 'You clean a messy desktop by removing shortcuts; the apps stay installed.'],
-  m4s0v0: ['Random “free installers” often hide viruses or adware. Use the official or school source.', 'A student installs a “free game” from a random site and the PC fills with pop-up ads.'],
-  m4s0v1: ['Installers often add extra toolbars or apps. Untick what you do not need.', 'You leave the box ticked and your browser home page changes to an ad page.'],
-  m4s1v0: ['The admin prompt protects the whole PC. Only the teacher (admin) should approve installs.', 'At work, IT approves software installs, so nobody adds unsafe apps to company PCs.'],
-  m4s1v1: ['A surprise admin prompt can be malware asking for power. Say No and tell the teacher.', 'A pop-up asks for admin rights while you watch videos. You click No and the teacher removes a bad browser add-on.'],
-  m4c0v0: ['Admin changes affect every user. That is why they need permission.', 'If one student could change everything, the next class might find a broken PC.'],
-  m5s0v0: ['Save, close, sign out: your work is safe and your account is closed.', 'At the end of the class you save your story, close Notepad and sign out. Next week it is still there.'],
-  m5s0v1: ['Signing out leaves a clean PC for the next student.', 'The next class sits down and sees the sign-in screen, not your open files.'],
-  m5s1v0: ['Lock only pauses. Sign out ends everything.', 'You lock for a short break and come back to find everything just as you left it.'],
-  m5s1v1: ['Sign out closes all your apps. Save first.', 'You sign out without saving and your drawing in Paint is lost.'],
-  m5c0v0: ['This order protects your work and your account every time.', 'In offices, workers save, close and sign out every evening, so nothing is lost or seen by others.'],
-  m6c0v0: ['Lock is perfect for short breaks: your apps stay open and safe.', 'You lock your PC before getting water, and nobody can touch your work.']
+m0s0v0: ['Lock hides your screen but keeps your work open. Nobody can touch it while you are away.', 'You lock your phone when you put it on the table, so nobody can read your messages.'],
+  m0s0v1: ['Sign out closes your account, so the next person cannot use it.', 'You log out of your Facebook or game account on a friend\'s phone before giving it back.'],
+  m0s1v0: ['Your account is yours. What happens in it looks like you did it.', 'If someone posts a bad message from your account, everyone thinks it was you.'],
+  m0s1v1: ['A PIN or password is like a key to your house. Do not share it.', 'You would not give your house key to a classmate “just in case”.'],
+  m0c0v0: ['When you sign in, the computer knows it is you.', 'Like saying your name when the teacher calls the roll.'],
+  m1s0v0: ['Minimize hides a window but keeps it running.', 'You hide the music app but the song keeps playing.'],
+  m1s0v1: ['Restore Down makes a big window smaller.', 'You make a video smaller so you can see your chat next to it.'],
+  m1s1v0: ['A minimized window waits on the taskbar. Click it to bring it back.', 'Like putting a book on the shelf: you can take it back any time.'],
+  m1s1v1: ['Save before closing, or your work is lost.', 'Save your game before you turn it off.'],
+  m1c0v0: ['Drag the top bar to move a window.', 'Like sliding a paper to another place on your desk.'],
+  m2s0v0: ['Snap Assist helps you put two windows side by side quickly.', 'Like putting two books open next to each other on your desk.'],
+  m2s0v1: ['Two windows side by side: read on one, write on the other.', 'You read the instructions and write the answers at the same time.'],
+  m2s1v0: ['Task View shows all your open windows at once.', 'Like spreading all your papers on the table to find the one you need.'],
+  m2s1v1: ['Task View helps you find a lost window fast.', 'You find your calculator among many windows in one click.'],
+  m2c0v0: ['Snap Assist shows your other apps to fill the empty half.', 'Like a friend handing you the next book you need.'],
+  m3s0v0: ['A shortcut is only a link. Deleting it does not delete the app.', 'If you lose a photo of your house, your house is still there.'],
+  m3s0v1: ['The app is the real program. A shortcut only points to it.', 'A sign that says “Library →” is not the library itself.'],
+  m3s1v0: ['You can always find an app by typing its name in Start.', 'You can always search for a contact on your phone by name.'],
+  m3s1v1: ['Installed apps shows every app on the computer.', 'Like the list of all apps in your phone settings.'],
+  m3c0v0: ['The small arrow means it is only a shortcut.', 'It is a signpost, not the real place.'],
+  m4s0v0: ['Get apps only from safe, official places. Random sites can have viruses.', 'You buy medicine at the pharmacy, not from a stranger.'],
+  m4s0v1: ['Installers sometimes add extra things you do not want. Untick them.', 'A shop asks “add a bag for 5,000?” You say no if you do not need it.'],
+  m4s1v0: ['Only the teacher (admin) can say yes to big changes.', 'You ask a parent before buying something online.'],
+  m4s1v1: ['A surprise permission pop-up can be a trick. Click No and tell the teacher.', 'A stranger asks to come in. You keep the door closed and tell an adult.'],
+  m4c0v0: ['Big changes affect everyone who uses the computer.', 'Changing the class rules affects every student, so the teacher decides.'],
+  m5s0v0: ['Save, close, sign out: your work is safe and your account is closed.', 'You put your things away and lock your locker before going home.'],
+  m5s0v1: ['Signing out leaves a clean computer for the next student.', 'You leave your desk clean for the next class.'],
+  m5s1v0: ['Lock only pauses. Sign out ends everything.', 'Pausing a video is not the same as closing it.'],
+  m5s1v1: ['Sign out closes all your apps. Save first.', 'When the shop closes, everyone must leave. Finish first.'],
+  m5c0v0: ['This order keeps your work and your account safe every time.', 'Pack your bag, tidy your desk, then leave.'],
+  m6c0v0: ['Lock is best for a short break. Your apps stay open.', 'You lock your phone when you go to drink water.']
 };
 
 </script>

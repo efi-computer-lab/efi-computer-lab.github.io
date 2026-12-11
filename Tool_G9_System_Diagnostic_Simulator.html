@@ -330,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111656',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111703',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -520,39 +520,39 @@ window.SIM = {
   ]
 };
 
-// Real-life box after each correct answer — [why you need this, real-life example]
+// Real-life box after each correct answer — basic words only (students know no tech terms). [why you need this, real-life example]
 window.SIM.life = {
-  m0s0v0: ['A slow PC and a frozen app need different fixes. Naming the problem right is the first step to fixing it.', 'Your laptop is slow at everything. That is not one app; you check what uses Memory or CPU instead of closing random apps.'],
-  m0s0v1: ['When only one app is stuck, you can close just that app and keep everything else.', 'A game freezes but Discord still works. You close only the game and keep chatting with your friends.'],
-  m0s1v0: ['Switching apps is a 2-second test that tells you where the problem is.', 'Edge does not respond. You click Notepad and it works, so only Edge is frozen, not the whole PC.'],
-  m0s1v1: ['End task closes the app at once. Anything not saved is gone. Save often!', 'A student ends a frozen Word and loses 2 pages. Her friend saved every few minutes and lost only one line.'],
-  m0c0v0: ['End task never saves for you. Knowing this makes you save before trouble comes.', 'Before a long school project, you turn on AutoSave, so a frozen app cannot take your work.'],
-  m1s0v0: ['The part near 100% is the bottleneck: the one slowing everything down.', 'Memory is at 94% with 30 Chrome tabs open. Closing tabs makes the PC fast again.'],
-  m1s0v1: ['If CPU is at 97%, something is working the processor very hard.', 'Your laptop fan is loud and video calls lag. CPU 97%: a background update is running. When it ends, the PC is fine.'],
-  m1s1v0: ['Sorting by Memory shows which app uses the most, so you close the right one.', 'You sort by Memory and see one browser using 3 GB. Closing old tabs frees it.'],
-  m1s1v1: ['Look first, change later. Facts stop you from making useless changes.', 'Instead of reinstalling Windows, you check Task Manager and find one app using 90% CPU. Closing it was enough.'],
-  m1c0v0: ['The Performance tab is where you see CPU, Memory and Disk graphs live.', 'Your phone game streams lag. You open Performance on the PC and see the Disk at 100% from a download.'],
-  m2s0v0: ['The simplest fix is often a loose cable. Check it before anything else.', 'A teacher calls IT because the mouse is dead. It was unplugged by the cleaner. Checking the cable takes 5 seconds.'],
-  m2s0v1: ['A yellow ⚠ tells you the device\'s driver has a problem, so you know where to start.', 'After an update the webcam stops. Device Manager shows ⚠ on the camera; updating its driver fixes it.'],
-  m2s1v0: ['Device Manager lists every part Windows knows: mouse, keyboard, sound, camera, network.', 'Your laptop sound is gone. Device Manager shows the sound card, so you can check if it is working.'],
-  m2s1v1: ['Half-plugged cables are very common. Push it in and test before you change settings.', 'Headphones crackle in class. The plug was half out; pushing it in fixed it.'],
-  m2c0v0: ['⚠ = driver problem. That one symbol saves a lot of guessing.', 'A new printer shows ⚠ in Device Manager, so you install its driver instead of buying a new cable.'],
-  m3s0v0: ['A stuck job in the print queue blocks every job behind it.', 'The office printer prints nothing. One stuck 200-page file was blocking everyone. Cancelling it made all the others print.'],
-  m3s0v1: ['Cancelling the one stuck job lets the rest of the queue print.', 'Thirty students print; nothing comes out. The first job says “Error”. You cancel it and 29 pages come out.'],
-  m3s1v0: ['A test page is proof that the printer really prints.', 'After a fix, you print a test page before telling the teacher “it works”. No more surprises during exams.'],
-  m3s1v1: ['No warning does not mean it works. Problems can hide in the queue, the paper or the toner.', 'Device Manager looks fine but the printer has no paper. Only a real test shows it.'],
-  m3c0v0: ['The print queue is where you see, pause and cancel print jobs.', 'At home your print does not come out. You open the queue and see it is still waiting behind an old job.'],
-  m4s0v0: ['Scaling makes text and icons bigger, so everyone can read the screen.', 'Your grandparent cannot read the laptop. You set Scale to 125% and now they can.'],
-  m4s0v1: ['No sound is often the wrong output device or the volume, not broken speakers.', 'In class, speakers are silent because sound goes to a headset in the drawer. Choosing Speakers fixes it.'],
-  m4s1v0: ['Power settings control when the PC sleeps. The right time saves energy without bothering you.', 'During a long video lesson the PC keeps sleeping. You change “sleep after” to 30 minutes.'],
-  m4s1v1: ['The output device decides where sound goes: headphones or speakers.', 'For a class presentation you switch the output to Speakers so everyone can hear.'],
-  m4c0v0: ['Many “broken screen” problems are just display settings.', 'A new monitor looks blurry. Setting the recommended resolution makes it sharp.'],
-  m5s0v0: ['If you change many things at once, you never learn what really fixed it.', 'Next time the same problem happens you do not know which of 3 changes to repeat.'],
-  m5s0v1: ['Undo a change that did not help, so you do not leave a mess of changed settings.', 'You changed the sound format and it did not help. You set it back, then try the next idea.'],
-  m5s1v0: ['Test right after each change, so you know at once if it worked.', 'You switch the output to Speakers and play a sound right away. It works, so you stop there.'],
-  m5s1v1: ['One change → test → decide is how real technicians work. It is slow but always clear.', 'IT staff in big companies write: change, test result, decision. Anyone can follow it later.'],
-  m5c0v0: ['Knowing exactly what fixed the problem means you can fix it fast next time.', 'The sound breaks again next month. You remember “it was the output device” and fix it in 10 seconds.'],
-  m6c0v0: ['The part near 100% is the bottleneck. Fix that part first.', 'A PC with Memory at 95% gets faster after closing big apps, or after adding more RAM.']
+m0s0v0: ['When everything is slow, the whole computer is tired, not just one app.', 'When everything at home feels slow, maybe too many people are using the Wi-Fi.'],
+  m0s0v1: ['When only one app is stuck, you can close just that app.', 'One game freezes on your phone, but your messages still work. Only the game is the problem.'],
+  m0s1v0: ['Switch to another app. If it works, only the first app is stuck.', 'One light does not turn on. You try another light: it works, so only the first bulb is broken.'],
+  m0s1v1: ['Closing a stuck app loses work you did not save. Save often!', 'If you close a game before saving, you start the level again.'],
+  m0c0v0: ['End task does not save for you. Save your work often.', 'Always save your homework every few minutes, just in case.'],
+  m1s0v0: ['The part near 100% is the one slowing everything down.', 'In a group project, if one person has too much work, everyone waits for them.'],
+  m1s0v1: ['If CPU is very high, the computer\'s brain is too busy.', 'If you try to do 5 homework subjects at once, you become slow at all of them.'],
+  m1s1v0: ['Sorting shows which app uses the most, so you close the right one.', 'Sorting your phone apps by battery use shows which app drains it.'],
+  m1s1v1: ['Look first, then change. Then you fix the right thing.', 'A mechanic checks the car first before changing parts.'],
+  m1c0v0: ['The Performance tab shows how busy each part is.', 'Like a fuel gauge in a car: you see how much is used.'],
+  m2s0v0: ['The easiest fix is often a loose cable. Check it first.', 'The TV does not turn on. First you check: is it plugged in?'],
+  m2s0v1: ['The yellow ⚠ shows which device has a problem.', 'A warning light in a car shows which part needs help.'],
+  m2s1v0: ['Device Manager lists every part the computer knows: mouse, keyboard, sound.', 'Like a class list: you can see every student who is there.'],
+  m2s1v1: ['A half-plugged cable can stop sound. Push it in and test.', 'A charger that is half in does not charge your phone.'],
+  m2c0v0: ['⚠ means the device has a problem.', 'A ⚠ sign on the road tells you to be careful.'],
+  m3s0v0: ['One stuck print can block all the others behind it.', 'One slow car on a one-lane road blocks all the cars behind it.'],
+  m3s0v1: ['Cancel the stuck print so the others can go.', 'Move the broken car, and the traffic moves again.'],
+  m3s1v0: ['A test page proves the printer really prints.', 'You test a pen on paper before the exam.'],
+  m3s1v1: ['No warning does not mean it works. Test it.', 'A bike can look fine but have a flat tyre. Ride it to know.'],
+  m3c0v0: ['The print queue is the waiting line for printing.', 'Like a line at the school canteen: everyone waits their turn.'],
+  m4s0v0: ['You can make words bigger so they are easy to read.', 'Zooming in on your phone makes small text easy to read.'],
+  m4s0v1: ['No sound is often the wrong speaker choice or low volume.', 'Your music plays in your headphones, not the speaker, because they are still connected.'],
+  m4s1v0: ['You can choose when the computer goes to sleep.', 'You set your phone screen to turn off after 1 minute or 5 minutes.'],
+  m4s1v1: ['You choose where the sound comes out: headphones or speakers.', 'On your phone you choose a Bluetooth speaker or the phone speaker.'],
+  m4c0v0: ['Text too small? Change the display size settings.', 'You change the font size on your phone to read better.'],
+  m5s0v0: ['If you change many things at once, you do not know which one fixed it.', 'If you take three medicines at once, you do not know which one helped.'],
+  m5s0v1: ['If a change did not help, undo it, then try the next idea.', 'You tried a new key in the lock. It did not work, so you try the next key.'],
+  m5s1v0: ['Test right after each change.', 'After tightening a bike seat, you sit on it to check.'],
+  m5s1v1: ['Change one thing, test it, then decide. It is slow but clear.', 'When cooking, you add a little salt and taste before adding more.'],
+  m5c0v0: ['Then you know exactly what fixed it, and can do it again next time.', 'You know exactly which key opens the door, so next time it is quick.'],
+  m6c0v0: ['The part near 100% is the problem. Fix that part first.', 'A full backpack is heavy. Take things out of it first.']
 };
 
 </script>
