@@ -330,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111724',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111731',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -519,39 +519,39 @@ window.SIM = {
   ]
 };
 
-// Real-life box after each correct answer — basic words only (students know no tech terms). [why you need this, real-life example]
+// Real-life box after each correct answer — basic words; why the topic matters + a COMPUTER real-life example. [why, example]
 window.SIM.life = {
-m0s0v0: ['Knowing your computer\'s parts helps you know what apps and games it can run.', 'You do not waste money on a game your computer cannot play.'],
-  m0s0v1: ['The processor decides how fast the computer thinks. It matters when choosing a computer.', 'Your family buys a laptop that is fast enough for school work.'],
-  m0s1v0: ['Knowing the computer type helps you download the right version of apps.', 'Your app installs the first time, without errors.'],
-  m0s1v1: ['Enough memory lets you open many apps without the computer slowing down.', 'You can do research and write at the same time.'],
-  m0c0v0: ['Knowing where to find your computer\'s information helps when buying apps or asking for help.', 'You can tell the IT helper what your computer has.'],
-  m1s0v0: ['Knowing your free space helps you plan before saving or installing big things.', 'You know if your new game will fit before downloading it.'],
-  m1s0v1: ['Keeping track of space stops your computer from getting full.', 'A full computer cannot save your homework.'],
-  m1s1v0: ['Making space before installing avoids failed installs.', 'You delete old videos first, then install the app.'],
-  m1s1v1: ['Checking space first means you install without problems.', 'The update installs smoothly because there is enough room.'],
-  m1c0v0: ['Managing space keeps the computer working and able to update.', 'A computer with free space stays fast and safe.'],
-  m2s0v0: ['Deleting files safely protects you from losing important work forever.', 'You never lose your project because you check before you delete.'],
-  m2s0v1: ['Checking before emptying the bin protects your important files.', 'You find your report in the bin before it is gone forever.'],
-  m2s1v0: ['The Recycle Bin gives you a second chance to save deleted files.', 'You get back your homework that you deleted by mistake.'],
-  m2s1v1: ['Seeing what uses space helps you keep your computer clean.', 'You find and remove what fills your computer.'],
-  m2c0v0: ['Knowing deletion is final makes you careful with important files.', 'You keep copies of your best work.'],
-  m3s0v0: ['We use Windows Update to protect our computer: updates stop viruses from getting in and fix problems that make it lag. Never stop an update in the middle.', 'A computer that lost power during an update would not start. One that finished its update stayed safe from new viruses.'],
-  m3s0v1: ['Windows Update keeps your computer safe and working well.', 'Updated computers are protected from many viruses.'],
-  m3s1v0: ['Reporting update problems clearly helps get them fixed, so the computer stays protected.', 'IT fixes the failed update fast, and the computer is safe again.'],
-  m3s1v1: ['Checking update history shows if your computer is really protected.', 'You find a failed security update and get it fixed.'],
-  m3c0v0: ['Updates protect your computer. Let them finish so nothing breaks.', 'Your phone also says “do not turn off” during updates.'],
-  m4s0v0: ['Bluetooth lets you use devices without cables, like wireless headphones.', 'You listen to music with wireless earbuds without tangled wires.'],
-  m4s0v1: ['Knowing wired from wireless saves time when connecting devices.', 'You plug in a USB mouse and work right away.'],
-  m4s1v0: ['Connecting wireless devices lets you use speakers, headphones and keyboards freely.', 'You play music from your phone on a wireless speaker.'],
-  m4s1v1: ['Knowing pairing mode helps you connect any wireless device.', 'Earbuds, speakers and game controllers all connect the same way.'],
-  m4c0v0: ['Understanding pairing solves most wireless connection problems.', 'You connect your earbuds without help.'],
-  m5s0v0: ['Choosing the right printer makes sure your work prints where you are.', 'Your homework prints in your room, not upstairs.'],
-  m5s0v1: ['Testing the printer proves it is ready when you need it.', 'You can print your project on time.'],
-  m5s1v0: ['Checking printers before important days avoids problems.', 'Exam papers print without surprises.'],
-  m5s1v1: ['The print line shows what is waiting, so you can fix stuck prints.', 'You see why your page has not printed yet.'],
-  m5c0v0: ['Real tests show that devices really work.', 'You trust the printer because you tested it.'],
-  m6c0v0: ['Knowing free space helps you keep any device working well.', 'Your tablet always has room for school apps.']
+  m0s0v0: ["Knowing your computer's parts helps you know what apps and games it can run.","You do not waste money on a game your computer cannot play."],
+  m0s0v1: ["The processor decides how fast the computer thinks. It matters when choosing a computer.","Your family buys a laptop that is fast enough for school work."],
+  m0s1v0: ["Knowing the computer type helps you download the right version of apps.","Your app installs the first time, without errors."],
+  m0s1v1: ["Enough memory lets you open many apps without the computer slowing down.","With enough RAM, you can have a website and Word open together on the computer without it slowing down."],
+  m0c0v0: ["Knowing where to find your computer's information helps when buying apps or asking for help.","You can tell the IT helper what your computer has."],
+  m1s0v0: ["Knowing your free space helps you plan before saving or installing big things.","You know if your new game will fit before downloading it."],
+  m1s0v1: ["Keeping track of space stops your computer from getting full.","A full computer cannot save your homework."],
+  m1s1v0: ["Making space before installing avoids failed installs.","You delete old videos first, then install the app."],
+  m1s1v1: ["Checking space first means you install without problems.","The update installs smoothly because there is enough room."],
+  m1c0v0: ["Managing space keeps the computer working and able to update.","A computer with free space stays fast and safe."],
+  m2s0v0: ["Deleting files safely protects you from losing important work forever.","Before emptying the computer's Recycle Bin, you check it and find your project inside."],
+  m2s0v1: ["Checking before emptying the bin protects your important files.","You open the Recycle Bin on the computer and find your report before it is deleted forever."],
+  m2s1v0: ["The Recycle Bin gives you a second chance to save deleted files.","You deleted your homework file by mistake. You open the Recycle Bin, click Restore, and it is back."],
+  m2s1v1: ["Seeing what uses space helps you keep your computer clean.","You find and remove what fills your computer."],
+  m2c0v0: ["Knowing deletion is final makes you careful with important files.","You keep a copy of your best work on a USB drive, because emptied Recycle Bin files cannot come back."],
+  m3s0v0: ["We use Windows Update to protect our computer: updates stop viruses from getting in and fix problems that make it lag. Never stop an update in the middle.","A computer that lost power during an update would not start. One that finished its update stayed safe from new viruses."],
+  m3s0v1: ["Windows Update keeps your computer safe and working well.","Updated computers are protected from many viruses."],
+  m3s1v0: ["Reporting update problems clearly helps get them fixed, so the computer stays protected.","IT fixes the failed update fast, and the computer is safe again."],
+  m3s1v1: ["Checking update history shows if your computer is really protected.","You find a failed security update and get it fixed."],
+  m3c0v0: ["Updates protect your computer. Let them finish so nothing breaks.","The computer shows \"Working on updates. Don't turn off your computer.\" You wait until it finishes, and the computer starts normally."],
+  m4s0v0: ["Bluetooth lets you use devices without cables, like wireless headphones.","You listen to music with wireless earbuds without tangled wires."],
+  m4s0v1: ["Knowing wired from wireless saves time when connecting devices.","You plug in a USB mouse and work right away."],
+  m4s1v0: ["Connecting wireless devices lets you use speakers, headphones and keyboards freely.","You pair a Bluetooth speaker with the lab computer, and the whole class hears the video."],
+  m4s1v1: ["Knowing pairing mode helps you connect any wireless device.","Earbuds, speakers and game controllers all connect the same way."],
+  m4c0v0: ["Understanding pairing solves most wireless connection problems.","You connect your earbuds without help."],
+  m5s0v0: ["Choosing the right printer makes sure your work prints where you are.","Your homework prints in your room, not upstairs."],
+  m5s0v1: ["Testing the printer proves it is ready when you need it.","You can print your project on time."],
+  m5s1v0: ["Checking printers before important days avoids problems.","Exam papers print without surprises."],
+  m5s1v1: ["The print line shows what is waiting, so you can fix stuck prints.","You see why your page has not printed yet."],
+  m5c0v0: ["Real tests show that devices really work.","You trust the printer because you tested it."],
+  m6c0v0: ["Knowing free space helps you keep any device working well.","A 128 GB laptop with 100 GB used has 28 GB free, enough for the new school app."]
 };
 
 </script>

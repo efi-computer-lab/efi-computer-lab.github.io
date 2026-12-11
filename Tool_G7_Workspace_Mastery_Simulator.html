@@ -330,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111724',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111731',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -521,39 +521,39 @@ window.SIM = {
   ]
 };
 
-// Real-life box after each correct answer — basic words only (students know no tech terms). [why you need this, real-life example]
+// Real-life box after each correct answer — basic words; why the topic matters + a COMPUTER real-life example. [why, example]
 window.SIM.life = {
-m0s0v0: ['Locking your computer protects your work and private information when you step away.', 'Nobody can read your messages or change your work while you are at the toilet.'],
-  m0s0v1: ['Signing out protects your accounts, so nobody else can use them.', 'The next student cannot open your email or post as you.'],
-  m0s1v0: ['Using your own account keeps your work and privacy safe.', 'If someone does something bad on your account, people will blame you.'],
-  m0s1v1: ['Keeping your password private protects your accounts from being stolen.', 'Many students lose their game or social media accounts because they shared their password.'],
-  m0c0v0: ['Your session links everything you do to your name, so be responsible.', 'Everything you do after signing in counts as you.'],
-  m1s0v0: ['Window buttons help you organize your screen and work faster.', 'You keep music playing while doing homework.'],
-  m1s0v1: ['Resizing windows lets you see more than one thing at once.', 'You see the instructions and your work together.'],
-  m1s1v0: ['Knowing where windows go helps you never “lose” your work.', 'You find your hidden essay in one click.'],
-  m1s1v1: ['Saving before closing protects your work.', 'You never lose your homework by closing too fast.'],
-  m1c0v0: ['Moving windows lets you arrange your screen your way.', 'Your screen is tidy and easy to use.'],
-  m2s0v0: ['Putting two windows side by side helps you work faster.', 'Office workers read and write at the same time every day.'],
-  m2s0v1: ['Side-by-side windows save time when doing research.', 'You read a website and write notes without switching back and forth.'],
-  m2s1v0: ['Seeing all your windows helps you stay organized.', 'You find the window you need fast, even with many open.'],
-  m2s1v1: ['Finding windows fast saves time in class.', 'You open your calculator in one click during a test.'],
-  m2c0v0: ['These tools help you multitask like a professional.', 'Many jobs need two apps open together.'],
-  m3s0v0: ['Knowing shortcuts are only links stops you from panicking when they disappear.', 'You know your app is still there and keep working.'],
-  m3s0v1: ['Understanding apps and shortcuts helps you keep your desktop tidy without losing apps.', 'You clean your desktop safely.'],
-  m3s1v0: ['Searching lets you find any app quickly.', 'You open any app in seconds without looking everywhere.'],
-  m3s1v1: ['Knowing what is installed helps you know what your computer can do.', 'You check if the computer has the app your teacher needs.'],
-  m3c0v0: ['Knowing shortcuts lets you organize your desktop safely.', 'You remove extra icons without breaking anything.'],
-  m4s0v0: ['Installing apps only from safe places protects your computer from viruses.', 'Many viruses come from “free” downloads on random websites.'],
-  m4s0v1: ['Reading install steps carefully stops unwanted extra programs.', 'Your browser does not get filled with ads.'],
-  m4s1v0: ['Asking the admin before big changes keeps the school computers safe.', 'Only safe apps get installed in the lab.'],
-  m4s1v1: ['Saying No to surprise permission pop-ups stops viruses from taking control.', 'A virus cannot install itself because you clicked No.'],
-  m4c0v0: ['Permission pop-ups protect the computer from harmful changes.', 'The computer stays safe for every student.'],
-  m5s0v0: ['Ending your session properly protects your work and your privacy.', 'Your work is saved and nobody can use your account.'],
-  m5s0v1: ['Leaving a clean computer helps the next student start fast.', 'The next class can sign in right away.'],
-  m5s1v0: ['Knowing Lock from Sign out helps you choose the safest option.', 'You lock for short breaks and sign out when you leave.'],
-  m5s1v1: ['Saving before signing out protects your work.', 'Your work is safe for next time.'],
-  m5c0v0: ['Good habits at the end of class keep your work and account safe.', 'Every office worker does this every day.'],
-  m6c0v0: ['Locking for short breaks keeps your work open and safe.', 'You come back and continue right away.']
+  m0s0v0: ["Locking your computer protects your work and private information when you step away.","You lock the lab computer before going to the toilet. Nobody can read your work or messages while you are away."],
+  m0s0v1: ["Signing out protects your accounts, so nobody else can use them.","You sign out of the lab computer. The next student cannot open your email or post as you."],
+  m0s1v0: ["Using your own account keeps your work and privacy safe.","If someone does something bad on your account, people will blame you."],
+  m0s1v1: ["Keeping your password private protects your accounts from being stolen.","Many students lose their game or social media accounts because they shared their password."],
+  m0c0v0: ["Your session links everything you do to your name, so be responsible.","Everything you do after signing in counts as you."],
+  m1s0v0: ["Window buttons help you organize your screen and work faster.","You minimize the music app on the computer. The song keeps playing while you do homework in Word."],
+  m1s0v1: ["Resizing windows lets you see more than one thing at once.","You make the browser window smaller, so you see the instructions and your Word document together."],
+  m1s1v0: ["Knowing where windows go helps you never “lose” your work.","You find your hidden essay in one click."],
+  m1s1v1: ["Saving before closing protects your work.","You click Save in Word before clicking ✕, so your homework is not lost."],
+  m1c0v0: ["Moving windows lets you arrange your screen your way.","Your screen is tidy and easy to use."],
+  m2s0v0: ["Putting two windows side by side helps you work faster.","On the computer you snap a website to the left and Word to the right, and write notes while you read."],
+  m2s0v1: ["Side-by-side windows save time when doing research.","You read a website and write notes without switching back and forth."],
+  m2s1v0: ["Seeing all your windows helps you stay organized.","You have 8 windows open on the computer. Task View shows them all and you click the one you need."],
+  m2s1v1: ["Finding windows fast saves time in class.","During a test you open Task View and find the Calculator window in one click."],
+  m2c0v0: ["These tools help you multitask like a professional.","Office workers snap email and a document side by side on their computers every day."],
+  m3s0v0: ["Knowing shortcuts are only links stops you from panicking when they disappear.","You know your app is still there and keep working."],
+  m3s0v1: ["Understanding apps and shortcuts helps you keep your desktop tidy without losing apps.","You delete extra shortcuts from the desktop. All the apps still work from Start."],
+  m3s1v0: ["Searching lets you find any app quickly.","The Paint shortcut is gone from the desktop. You type Paint in Start and it opens."],
+  m3s1v1: ["Knowing what is installed helps you know what your computer can do.","You check if the computer has the app your teacher needs."],
+  m3c0v0: ["Knowing shortcuts lets you organize your desktop safely.","You remove extra icons without breaking anything."],
+  m4s0v0: ["Installing apps only from safe places protects your computer from viruses.","Many viruses come from “free” downloads on random websites."],
+  m4s0v1: ["Reading install steps carefully stops unwanted extra programs.","You untick the extra toolbar during an install, so your browser does not get filled with ads."],
+  m4s1v0: ["Asking the admin before big changes keeps the school computers safe.","Only safe apps get installed in the lab."],
+  m4s1v1: ["Saying No to surprise permission pop-ups stops viruses from taking control.","A virus cannot install itself because you clicked No."],
+  m4c0v0: ["Permission pop-ups protect the computer from harmful changes.","The computer stays safe for every student."],
+  m5s0v0: ["Ending your session properly protects your work and your privacy.","Your work is saved and nobody can use your account."],
+  m5s0v1: ["Leaving a clean computer helps the next student start fast.","The next class can sign in right away."],
+  m5s1v0: ["Knowing Lock from Sign out helps you choose the safest option.","You lock for short breaks and sign out when you leave."],
+  m5s1v1: ["Saving before signing out protects your work.","You save your Notepad story before signing out, so it is safe on the computer for next time."],
+  m5c0v0: ["Good habits at the end of class keep your work and account safe.","Office workers save, close their apps and sign out of their computers every evening."],
+  m6c0v0: ["Locking for short breaks keeps your work open and safe.","You lock the computer for a short break. When you come back, your apps are still open."]
 };
 
 </script>

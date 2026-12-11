@@ -330,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111724',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111731',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -494,39 +494,39 @@ window.SIM = {
   ]
 };
 
-// Real-life box after each correct answer — basic words only (students know no tech terms). [why you need this, real-life example]
+// Real-life box after each correct answer — basic words; why the topic matters + a COMPUTER real-life example. [why, example]
 window.SIM.life = {
-m0s0v0: ['Commands let you control a computer by typing. IT workers use them every day because they are fast and work even when windows and menus do not.', 'When a school computer has a problem, the IT person often opens Command Prompt and types a few commands to find the problem in seconds.'],
-  m0s0v1: ['Typing commands correctly is an important skill: the computer does exactly what you type, nothing more.', 'In many jobs (IT, programming, engineering) people type commands. Careful typing saves time and avoids mistakes.'],
-  m0s1v0: ['Commands give you more power over the computer than clicking. Many repair and network tools only work by typing.', 'When the internet stops, IT staff do not guess. They type a command to see what is wrong.'],
-  m0s1v1: ['Command Prompt is on every Windows computer, at school, at home and at work. Knowing how to open it is a basic IT skill.', 'If a helper on the phone says “open Command Prompt”, you can do it yourself and get your problem fixed faster.'],
-  m0c0v0: ['Pressing Enter gives you control: you can check your command before the computer runs it.', 'Like checking a message before you press Send, so you do not send a mistake.'],
-  m1s0v0: ['Knowing your network helps you fix internet problems yourself. The router is the box that connects all computers to the internet.', 'When the internet is down at home, you know to check the Wi-Fi box first, and often a restart fixes it.'],
-  m1s0v1: ['Network information helps you find out WHY the internet is not working, instead of only waiting for help.', 'You can tell the IT teacher “my computer is not getting a connection” instead of only “the internet is broken”. They fix it faster.'],
-  m1s1v0: ['Checking your network settings is the first step when the internet does not work. It shows if your computer is connected at all.', 'Before calling for help, you check your connection. Many times the problem is just one computer, not the whole school.'],
-  m1s1v1: ['Every computer needs the router to reach the internet. If the router has a problem, nobody can go online.', 'When the router at school is broken, all classrooms lose internet at the same time.'],
-  m1c0v0: ['Knowing what the router does helps you understand why the whole internet stops when it has a problem.', 'At home, everyone\'s phone and laptop lose internet at once when the Wi-Fi box turns off.'],
-  m2s0v0: ['Testing the connection tells you if the network works, so you know where the problem is.', 'Your online class will not load. A quick test shows your connection is fine, so the problem is the website, not you.'],
-  m2s0v1: ['A good test result means your connection is healthy, so you can look for the problem somewhere else.', 'Your game lags, but the test is perfect. Now you know your home internet is not the problem.'],
-  m2s1v0: ['A failed test shows the connection is broken, so you check cables and Wi-Fi first.', 'A lab computer has no internet. The test fails, and you find the network cable unplugged.'],
-  m2s1v1: ['Checking step by step, starting near you, finds problems faster.', 'If your lamp does not work, you check the plug first, before blaming the whole building.'],
-  m2c0v0: ['Connection tests give you proof, not guesses.', 'You can tell your teacher “the network works” and show the result.'],
-  m3s0v0: ['Knowing how files are stored in folders helps you find your work fast and keep it organized.', 'Students who keep projects in clear folders never lose their homework before a deadline.'],
-  m3s0v1: ['Looking inside folders helps you check your work is saved in the right place.', 'Before a presentation, you check the Projects folder to make sure your file is really there.'],
-  m3s1v0: ['Seeing many files at once helps you find things quickly in big folders.', 'A folder with hundreds of photos is easier to search when you see many names at once.'],
-  m3s1v1: ['Knowing which tools are safe helps you work without fear of losing files.', 'You can look through folders on any computer without deleting anything by mistake.'],
-  m3c0v0: ['Folders keep files organized, like drawers keep your things tidy.', 'An office with organized folders finds a document in seconds, not hours.'],
-  m4s0v0: ['Solving problems step by step is a skill for any job: first understand the problem, then fix it.', 'A doctor asks questions before giving medicine. An IT helper does the same before fixing a computer.'],
-  m4s0v1: ['Exact error messages help people find the right fix quickly.', 'You search the exact message online and find the solution in minutes.'],
-  m4s1v0: ['Testing after fixing makes sure the problem is really gone and will not come back.', 'A mechanic test-drives the car after repairing it.'],
-  m4s1v1: ['Writing down what you did helps you and others fix the same problem faster next time.', 'Doctors keep notes so the next doctor knows what was already tried.'],
-  m4c0v0: ['Good information from people helps you solve their problem faster.', 'The clearer your friend explains the problem, the faster you can help.'],
-  m5s0v0: ['Regular checks keep computers working well and catch problems early.', 'Like a car check-up every few months: small problems are fixed before they become big.'],
-  m5s0v1: ['When everyone knows their job, the computer lab stays healthy.', 'In a team, each person has a task, so nothing is forgotten.'],
-  m5s1v0: ['Updates protect computers from viruses and fix problems that make them slow.', 'A school that keeps its computers updated is much safer from viruses.'],
-  m5s1v1: ['Checking printers and devices early avoids surprises when people need them.', 'You find a printer problem on Friday, not on exam day.'],
-  m5c0v0: ['Computers need free space to save work and install updates.', 'A full computer cannot save students\' projects, so checking space prevents lost work.'],
-  m6c0v0: ['Knowing safe commands lets you check computers without breaking anything.', 'New IT workers use safe commands to look first, then decide what to fix.']
+  m0s0v0: ["Commands let you control a computer by typing. IT workers use them every day because they are fast and work even when windows and menus do not.","When a school computer has a problem, the IT person often opens Command Prompt and types a few commands to find the problem in seconds."],
+  m0s0v1: ["Typing commands correctly is an important skill: the computer does exactly what you type, nothing more.","In many jobs (IT, programming, engineering) people type commands. Careful typing saves time and avoids mistakes."],
+  m0s1v0: ["Commands give you more power over the computer than clicking. Many repair and network tools only work by typing.","When the internet stops, IT staff do not guess. They type a command to see what is wrong."],
+  m0s1v1: ["Command Prompt is on every Windows computer, at school, at home and at work. Knowing how to open it is a basic IT skill.","If a computer helper on the phone says \"open Command Prompt\", you can do it yourself and get your problem fixed faster."],
+  m0c0v0: ["Pressing Enter gives you control: you can check your command before the computer runs it.","You type a long command, see a mistake before pressing Enter, and fix it. Nothing ran yet, so nothing went wrong."],
+  m1s0v0: ["Knowing your network helps you fix internet problems yourself. The router is the box that connects all computers to the internet.","When the internet is down at home, you know to check the Wi-Fi box first, and often a restart fixes it."],
+  m1s0v1: ["Network information helps you find out WHY the internet is not working, instead of only waiting for help.","You can tell the IT teacher “my computer is not getting a connection” instead of only “the internet is broken”. They fix it faster."],
+  m1s1v0: ["Checking your network settings is the first step when the internet does not work. It shows if your computer is connected at all.","Before calling for help, you check your connection. Many times the problem is just one computer, not the whole school."],
+  m1s1v1: ["Every computer needs the router to reach the internet. If the router has a problem, nobody can go online.","When the router at school is broken, all classrooms lose internet at the same time."],
+  m1c0v0: ["Knowing what the router does helps you understand why the whole internet stops when it has a problem.","At home, everyone's phone and laptop lose internet at once when the Wi-Fi box turns off."],
+  m2s0v0: ["Testing the connection tells you if the network works, so you know where the problem is.","Your online class will not load. A quick test shows your connection is fine, so the problem is the website, not you."],
+  m2s0v1: ["A good test result means your connection is healthy, so you can look for the problem somewhere else.","Your game lags, but the test is perfect. Now you know your home internet is not the problem."],
+  m2s1v0: ["A failed test shows the connection is broken, so you check cables and Wi-Fi first.","A lab computer has no internet. The test fails, and you find the network cable unplugged."],
+  m2s1v1: ["Checking step by step, starting near you, finds problems faster.","A lab computer has no internet. You test the router first; it answers, so the problem is only that computer's settings."],
+  m2c0v0: ["Connection tests give you proof, not guesses.","You run ping, see the replies, and tell your teacher \"the lab network works\" with proof on the screen."],
+  m3s0v0: ["Knowing how files are stored in folders helps you find your work fast and keep it organized.","Students who keep projects in clear folders never lose their homework before a deadline."],
+  m3s0v1: ["Looking inside folders helps you check your work is saved in the right place.","Before a presentation, you check the Projects folder to make sure your file is really there."],
+  m3s1v0: ["Seeing many files at once helps you find things quickly in big folders.","A folder with hundreds of photos is easier to search when you see many names at once."],
+  m3s1v1: ["Knowing which tools are safe helps you work without fear of losing files.","You can look through folders on any computer without deleting anything by mistake."],
+  m3c0v0: ["Folders keep files organized, like drawers keep your things tidy.","An office with organized folders finds a document in seconds, not hours."],
+  m4s0v0: ["Solving problems step by step is a skill for any job: first understand the problem, then fix it.","A student says \"my computer is broken.\" You ask what they clicked and what the message said. It was only a full disk."],
+  m4s0v1: ["Exact error messages help people find the right fix quickly.","You search the exact message online and find the solution in minutes."],
+  m4s1v0: ["Testing after fixing makes sure the problem is really gone and will not come back.","You fixed the printer, so you print the same page that failed before. It prints, so the problem is really solved."],
+  m4s1v1: ["Writing down what you did helps you and others fix the same problem faster next time.","You write down every change you made to a lab computer, so next time the IT person fixes it faster."],
+  m4c0v0: ["Good information from people helps you solve their problem faster.","A student says \"Word closes when I open my big file.\" You open the same file and see the problem yourself."],
+  m5s0v0: ["Regular checks keep computers working well and catch problems early.","Your weekly notes show a lab computer losing free space every week, so you clean it before it becomes full."],
+  m5s0v1: ["When everyone knows their job, the computer lab stays healthy.","One person checks the lab printers and another checks updates every Friday, so no computer is forgotten."],
+  m5s1v0: ["Updates protect computers from viruses and fix problems that make them slow.","A school that keeps its computers updated is much safer from viruses."],
+  m5s1v1: ["Checking printers and devices early avoids surprises when people need them.","You find a printer problem on Friday, not on exam day."],
+  m5c0v0: ["Computers need free space to save work and install updates.","A full computer cannot save students' projects, so checking space prevents lost work."],
+  m6c0v0: ["Knowing safe commands lets you check computers without breaking anything.","New IT workers use safe commands to look first, then decide what to fix."]
 };
 
 </script>

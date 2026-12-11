@@ -330,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111724',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111731',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -603,53 +603,53 @@ window.SIM = {
   ]
 };
 
-// Real-life box after each correct answer — basic words only (students know no tech terms). [why you need this, real-life example]
+// Real-life box after each correct answer — basic words; why the topic matters + a COMPUTER real-life example. [why, example]
 window.SIM.life = {
-m0s0v0: ['Knowing the parts of a computer helps you fix simple problems yourself.', 'You turn on the screen yourself instead of waiting for the teacher.'],
-  m0s0v1: ['Each part has its own job and its own power button.', 'You know which button to press when something is off.'],
-  m0s1v0: ['Using the right part for each job makes you a better computer user.', 'You listen quietly with headphones and do not disturb others.'],
-  m0s1v1: ['The keyboard is how you write on a computer.', 'You type stories, messages and homework.'],
-  m0c0v0: ['The CPU is the brain that makes the computer work.', 'A faster brain means a faster computer.'],
-  m1s0v0: ['Turning on a computer the right way helps it work well.', 'Your computer starts without problems.'],
-  m1s0v1: ['Signing in opens your own space on the computer.', 'Your files and settings are ready for you.'],
-  m1s1v0: ['Being patient while the computer starts avoids problems.', 'The computer starts properly when you wait.'],
-  m1s1v1: ['Knowing what screen messages mean helps you fix problems.', 'You turn on the computer when the screen says “No signal”.'],
-  m1c0v0: ['Windows lets you use all the apps on your computer.', 'You can draw, write and learn with apps.'],
-  m2s0v0: ['The taskbar helps you find important things quickly.', 'You see the time without looking for a clock.'],
-  m2s0v1: ['Start opens every app on your computer.', 'You find Paint, games and learning apps.'],
-  m2s1v0: ['Changing volume quickly helps in class.', 'You turn down a loud video at once.'],
-  m2s1v1: ['The taskbar shows the date for your work.', 'You write the right date on your homework.'],
-  m2c0v0: ['The taskbar is your home base on the computer.', 'You use it every day at school and at home.'],
-  m3s0v0: ['Search helps you find any app fast.', 'You open the app you need in seconds.'],
-  m3s0v1: ['Knowing how to search makes you faster on any computer.', 'Any computer, any app: just type its name.'],
-  m3s1v0: ['Closing apps you finished keeps the computer tidy and fast.', 'Your computer works faster with fewer apps open.'],
-  m3s1v1: ['The taskbar opens your favorite apps in one click.', 'You start working faster.'],
-  m3c0v0: ['Apps help you do different jobs on the computer.', 'Calculator for math, Paint for art.'],
-  m4s0v0: ['Good screen settings help you read easily.', 'Bigger text is easier on your eyes.'],
-  m4s0v1: ['The right settings make the screen clear.', 'A sharp screen does not hurt your eyes.'],
-  m4s1v0: ['Brightness helps you see the screen well.', 'You can see the screen even in a bright room.'],
-  m4s1v1: ['Lower brightness protects your eyes at night.', 'Your eyes do not hurt before bed.'],
-  m4c0v0: ['Knowing where display settings are helps you fix the screen yourself.', 'You make the screen comfortable for you.'],
-  m5s0v0: ['Sound settings help you fix “no sound” yourself.', 'You hear your video without asking for help.'],
-  m5s0v1: ['Choosing where sound goes lets you listen privately.', 'Only you hear the video in your headphones.'],
-  m5s1v0: ['The right volume helps you hear clearly.', 'You can hear the lesson video well.'],
-  m5s1v1: ['Checking the plug fixes many sound problems.', 'Your headphones work again.'],
-  m5c0v0: ['Checking simple things first fixes most problems fast.', 'You fix the sound in seconds.'],
-  m6s0v0: ['Sleep saves electricity and keeps your work ready.', 'Your work is waiting for you after lunch.'],
-  m6s0v1: ['Restarting fixes many small computer problems.', 'A slow computer is fast again after a restart.'],
-  m6s1v0: ['Shutting down saves electricity and helps the computer rest.', 'The school saves money on electricity.'],
-  m6s1v1: ['Shutting down for long breaks saves energy.', 'Computers are off for the weekend, saving power.'],
-  m6c0v0: ['Knowing the power options helps you use the computer correctly.', 'You choose the right option every time.'],
-  m7s0v0: ['Saving before shutting down protects your work.', 'Your story is still there next week.'],
-  m7s0v1: ['Shutting down properly keeps the computer healthy.', 'The computer starts normally next time.'],
-  m7s1v0: ['Closing apps before shutting down keeps your files safe.', 'Nothing is lost or broken.'],
-  m7s1v1: ['Turning off the screen saves electricity.', 'The school saves energy every day.'],
-  m7c0v0: ['Proper shutdown protects your files and the computer.', 'The computer works well for many years.'],
-  m8s0v0: ['Knowing simple fixes lets you help your classmates.', 'You become the class computer helper.'],
-  m8s0v1: ['Simple sound fixes help everyone in class.', 'Your friend can hear the lesson again.'],
-  m8s1v0: ['Search helps anyone find any app.', 'You teach your friend a useful skill.'],
-  m8s1v1: ['Sleep is best for short breaks.', 'Your friend\'s work stays ready.'],
-  m8c0v0: ['Good habits keep your work safe and save energy.', 'Do this every day at school and at home.']
+  m0s0v0: ["Knowing the parts of a computer helps you fix simple problems yourself.","You turn on the screen yourself instead of waiting for the teacher."],
+  m0s0v1: ["Each part has its own job and its own power button.","In the lab, the screen is black but the computer light is green. You press the screen button and your desktop appears."],
+  m0s1v0: ["Using the right part for each job makes you a better computer user.","You listen quietly with headphones and do not disturb others."],
+  m0s1v1: ["The keyboard is how you write on a computer.","You type stories, messages and homework."],
+  m0c0v0: ["The CPU is the brain that makes the computer work.","A faster brain means a faster computer."],
+  m1s0v0: ["Turning on a computer the right way helps it work well.","Your computer starts without problems."],
+  m1s0v1: ["Signing in opens your own space on the computer.","Your files and settings are ready for you."],
+  m1s1v0: ["Being patient while the computer starts avoids problems.","The computer starts properly when you wait."],
+  m1s1v1: ["Knowing what screen messages mean helps you fix problems.","You turn on the computer when the screen says “No signal”."],
+  m1c0v0: ["Windows lets you use all the apps on your computer.","You can draw, write and learn with apps."],
+  m2s0v0: ["The taskbar helps you find important things quickly.","In the computer lab you check the clock on the taskbar to know how many minutes are left in the lesson."],
+  m2s0v1: ["Start opens every app on your computer.","You find Paint, games and learning apps."],
+  m2s1v0: ["Changing volume quickly helps in class.","You turn down a loud video at once."],
+  m2s1v1: ["The taskbar shows the date for your work.","You type today's date on your Word homework by looking at the taskbar."],
+  m2c0v0: ["The taskbar is your home base on the computer.","On every Windows computer, at school and at home, you open apps from the taskbar."],
+  m3s0v0: ["Search helps you find any app fast.","Your teacher says \"Open Paint\". You type Paint in Start and it opens in 2 seconds."],
+  m3s0v1: ["Knowing how to search makes you faster on any computer.","Any computer, any app: just type its name."],
+  m3s1v0: ["Closing apps you finished keeps the computer tidy and fast.","A lab computer with 10 open apps is slow. After closing the apps you finished, it is fast again."],
+  m3s1v1: ["The taskbar opens your favorite apps in one click.","You click the Edge icon on the taskbar and the browser opens at once."],
+  m3c0v0: ["Apps help you do different jobs on the computer.","On the lab computer you use Calculator for math homework and Paint to draw a poster."],
+  m4s0v0: ["Good screen settings help you read easily.","Text on a lab computer is too small. You change Scale and now everyone can read it."],
+  m4s0v1: ["The right settings make the screen clear.","A sharp screen does not hurt your eyes."],
+  m4s1v0: ["Brightness helps you see the screen well.","You can see the screen even in a bright room."],
+  m4s1v1: ["Lower brightness protects your eyes at night.","At night you lower the computer screen brightness so your eyes do not hurt."],
+  m4c0v0: ["Knowing where display settings are helps you fix the screen yourself.","You make the screen comfortable for you."],
+  m5s0v0: ["Sound settings help you fix “no sound” yourself.","You hear your video without asking for help."],
+  m5s0v1: ["Choosing where sound goes lets you listen privately.","Only you hear the video in your headphones."],
+  m5s1v0: ["The right volume helps you hear clearly.","You can hear the lesson video well."],
+  m5s1v1: ["Checking the plug fixes many sound problems.","Your headphones work again."],
+  m5c0v0: ["Checking simple things first fixes most problems fast.","You fix the sound in seconds."],
+  m6s0v0: ["Sleep saves electricity and keeps your work ready.","You put the computer to Sleep before lunch. After lunch your document is still open."],
+  m6s0v1: ["Restarting fixes many small computer problems.","A slow computer is fast again after a restart."],
+  m6s1v0: ["Shutting down saves electricity and helps the computer rest.","When all lab computers are shut down after school, the school uses less electricity."],
+  m6s1v1: ["Shutting down for long breaks saves energy.","Computers are off for the weekend, saving power."],
+  m6c0v0: ["Knowing the power options helps you use the computer correctly.","At the end of the day you click Start › Power › Shut down, and the computer turns fully off."],
+  m7s0v0: ["Saving before shutting down protects your work.","You save your story in Word before shutting down. Next week it is still on the computer."],
+  m7s0v1: ["Shutting down properly keeps the computer healthy.","The computer starts normally next time."],
+  m7s1v0: ["Closing apps before shutting down keeps your files safe.","You close Paint and Notepad properly, so no file on the computer is broken."],
+  m7s1v1: ["Turning off the screen saves electricity.","You turn off the monitor after shutting down the computer, so it does not waste electricity."],
+  m7c0v0: ["Proper shutdown protects your files and the computer.","The computer works well for many years."],
+  m8s0v0: ["Knowing simple fixes lets you help your classmates.","You become the class computer helper."],
+  m8s0v1: ["Simple sound fixes help everyone in class.","Your classmate's video has no sound. You click the speaker icon, unmute it, and they can hear the lesson."],
+  m8s1v0: ["Search helps anyone find any app.","Your classmate cannot find Calculator. You show them how to type it in Start."],
+  m8s1v1: ["Sleep is best for short breaks.","Your classmate puts the computer to Sleep for the break, and their work is still open after."],
+  m8c0v0: ["Good habits keep your work safe and save energy.","Every day after class: save your work, close apps, shut down the computer, turn off the monitor."]
 };
 
 </script>
