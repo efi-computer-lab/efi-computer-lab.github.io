@@ -330,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111724',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111731',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -520,39 +520,39 @@ window.SIM = {
   ]
 };
 
-// Real-life box after each correct answer — basic words only (students know no tech terms). [why you need this, real-life example]
+// Real-life box after each correct answer — basic words; why the topic matters + a COMPUTER real-life example. [why, example]
 window.SIM.life = {
-m0s0v0: ['Knowing the difference between a slow computer and a stuck app helps you fix the right thing fast.', 'You stop restarting the whole computer when only one app was the problem.'],
-  m0s0v1: ['Closing only the stuck app lets you keep your other work.', 'Your game freezes, but your homework in Word stays open and safe.'],
-  m0s1v0: ['A quick test tells you where the problem is, so you do not waste time.', 'You fix the problem in 10 seconds instead of waiting for the teacher.'],
-  m0s1v1: ['Saving often protects your work when an app freezes.', 'Students who save often never lose a whole project.'],
-  m0c0v0: ['Saving your work regularly is the best protection against freezes.', 'If the power goes out, your saved work is still there.'],
-  m1s0v0: ['Finding what slows the computer helps you make it fast again.', 'You close the app using too much memory and the computer becomes fast.'],
-  m1s0v1: ['Knowing when the computer\'s brain is too busy helps you understand why it is slow.', 'You wait for a big update to finish instead of restarting again and again.'],
-  m1s1v0: ['Finding the heavy app lets you close the right one.', 'You close one big app instead of all your work.'],
-  m1s1v1: ['Checking first saves you from making useless changes.', 'You do not reinstall Windows when only one app was the problem.'],
-  m1c0v0: ['Task Manager shows how the computer is working, so you can solve problems yourself.', 'Many slow-computer problems are solved by students in a few clicks.'],
-  m2s0v0: ['Many device problems are just loose cables. Checking first saves lots of time.', 'A “broken” mouse was only unplugged.'],
-  m2s0v1: ['Device Manager shows which device has a problem, so you know what to fix.', 'You find the broken camera driver and fix it before an online class.'],
-  m2s1v0: ['Knowing where to see all devices helps you solve hardware problems.', 'You check your headphones, mouse and keyboard all in one place.'],
-  m2s1v1: ['Checking connections first fixes many problems without any tools.', 'Pushing the plug in fixes the sound.'],
-  m2c0v0: ['Warning signs help you find problems fast.', 'You see the ⚠ and know exactly which device to fix.'],
-  m3s0v0: ['Printers can stop because of one stuck job. Clearing it saves everyone\'s printing.', 'The whole class can print again after one stuck job is cancelled.'],
-  m3s0v1: ['Fixing the print line helps everybody, not just you.', 'Thirty pages print right after you cancel the stuck one.'],
-  m3s1v0: ['Testing the printer proves it works before people need it.', 'The teacher can print the exam without a surprise.'],
-  m3s1v1: ['Always test. Things can look fine but still not work.', 'A bike looks OK but has a flat tyre.'],
-  m3c0v0: ['Knowing the print line helps you fix printing problems yourself.', 'You fix your home printer without calling anyone.'],
-  m4s0v0: ['Display settings help everyone read the screen comfortably.', 'Your grandparents can read the computer after you make the text bigger.'],
-  m4s0v1: ['Sound settings fix many “no sound” problems without any repair.', 'The class video plays out loud after you choose the right speakers.'],
-  m4s1v0: ['Power settings save electricity and stop the computer sleeping too soon.', 'The computer stays awake during a long video lesson.'],
-  m4s1v1: ['Choosing the right sound device lets the right people hear.', 'Everyone hears your presentation through the speakers.'],
-  m4c0v0: ['Good settings make the computer easy and comfortable to use.', 'Right text size helps you read without hurting your eyes.'],
-  m5s0v0: ['Changing one thing at a time helps you learn what really fixes problems.', 'Next time, you know the exact fix right away.'],
-  m5s0v1: ['Undoing failed changes keeps the computer clean and working.', 'Nothing strange is left behind for the next user.'],
-  m5s1v0: ['Testing right away shows if your fix worked.', 'You know in seconds if the sound is back.'],
-  m5s1v1: ['Careful step-by-step fixing is how real technicians work.', 'IT workers follow these steps every day.'],
-  m5c0v0: ['Knowing exactly what fixed a problem makes you faster next time.', 'You fix the same problem in 10 seconds next month.'],
-  m6c0v0: ['Finding the busiest part helps you fix slow computers.', 'You close heavy apps and the computer is fast again.']
+  m0s0v0: ["Knowing the difference between a slow computer and a stuck app helps you fix the right thing fast.","You stop restarting the whole computer when only one app was the problem."],
+  m0s0v1: ["Closing only the stuck app lets you keep your other work.","A game freezes on the computer, but your Word homework in another window is still working and safe."],
+  m0s1v0: ["A quick test tells you where the problem is, so you do not waste time.","An app freezes. You click another app; it works, so you close only the frozen app in Task Manager."],
+  m0s1v1: ["Saving often protects your work when an app freezes.","Students who click Save every few minutes never lose a whole project when an app freezes."],
+  m0c0v0: ["Saving your work regularly is the best protection against freezes.","If the computer suddenly turns off, the work you saved is still there when it starts again."],
+  m1s0v0: ["Finding what slows the computer helps you make it fast again.","You close the app using too much memory and the computer becomes fast."],
+  m1s0v1: ["Knowing when the computer's brain is too busy helps you understand why it is slow.","You wait for a big update to finish instead of restarting again and again."],
+  m1s1v0: ["Finding the heavy app lets you close the right one.","You close one big app instead of all your work."],
+  m1s1v1: ["Checking first saves you from making useless changes.","You do not reinstall Windows when only one app was the problem."],
+  m1c0v0: ["Task Manager shows how the computer is working, so you can solve problems yourself.","Many slow-computer problems are solved by students in a few clicks."],
+  m2s0v0: ["Many device problems are just loose cables. Checking first saves lots of time.","A “broken” mouse was only unplugged."],
+  m2s0v1: ["Device Manager shows which device has a problem, so you know what to fix.","You find the broken camera driver and fix it before an online class."],
+  m2s1v0: ["Knowing where to see all devices helps you solve hardware problems.","In Device Manager you see the mouse, keyboard and sound devices of the computer all in one list."],
+  m2s1v1: ["Checking connections first fixes many problems without any tools.","Pushing the plug in fixes the sound."],
+  m2c0v0: ["Warning signs help you find problems fast.","You see the ⚠ and know exactly which device to fix."],
+  m3s0v0: ["Printers can stop because of one stuck job. Clearing it saves everyone's printing.","The whole class can print again after one stuck job is cancelled."],
+  m3s0v1: ["Fixing the print line helps everybody, not just you.","Thirty pages print right after you cancel the stuck one."],
+  m3s1v0: ["Testing the printer proves it works before people need it.","The teacher can print the exam without a surprise."],
+  m3s1v1: ["Always test. Things can look fine but still not work.","Device Manager shows no warning, but the printer is out of paper. Only a test page shows the problem."],
+  m3c0v0: ["Knowing the print line helps you fix printing problems yourself.","You fix your home printer without calling anyone."],
+  m4s0v0: ["Display settings help everyone read the screen comfortably.","Your grandparents can read the computer after you make the text bigger."],
+  m4s0v1: ["Sound settings fix many “no sound” problems without any repair.","The class video plays out loud after you choose the right speakers."],
+  m4s1v0: ["Power settings save electricity and stop the computer sleeping too soon.","The computer stays awake during a long video lesson."],
+  m4s1v1: ["Choosing the right sound device lets the right people hear.","Everyone hears your presentation through the speakers."],
+  m4c0v0: ["Good settings make the computer easy and comfortable to use.","You set the right text size on the computer, so you can read your work without hurting your eyes."],
+  m5s0v0: ["Changing one thing at a time helps you learn what really fixes problems.","You changed one sound setting and the sound came back. Next time you know the exact fix."],
+  m5s0v1: ["Undoing failed changes keeps the computer clean and working.","You undo the settings that did not help, so the next student gets a normal computer."],
+  m5s1v0: ["Testing right away shows if your fix worked.","You know in seconds if the sound is back."],
+  m5s1v1: ["Careful step-by-step fixing is how real technicians work.","IT workers fix school computers this way: one change, test, then decide."],
+  m5c0v0: ["Knowing exactly what fixed a problem makes you faster next time.","The same sound problem happens next month. You remember the fix and solve it in 10 seconds."],
+  m6c0v0: ["Finding the busiest part helps you fix slow computers.","You close heavy apps and the computer is fast again."]
 };
 
 </script>

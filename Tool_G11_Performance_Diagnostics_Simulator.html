@@ -330,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111724',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111731',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -537,44 +537,44 @@ window.SIM = {
   ]
 };
 
-// Real-life box after each correct answer — basic words only (students know no tech terms). [why you need this, real-life example]
+// Real-life box after each correct answer — basic words; why the topic matters + a COMPUTER real-life example. [why, example]
 window.SIM.life = {
-m0s0v0: ['Watching how hard the computer works helps you find out why it is slow, instead of guessing.', 'People can stop buying new computers they do not need when they find the real reason for slowness.'],
-  m0s0v1: ['Understanding normal short jumps stops you from worrying about things that are fine.', 'Your heart beats fast for a moment on the stairs; that is normal, not sickness. Computers are the same.'],
-  m0s1v0: ['Measuring time shows if your fix really made things better for the people using the computer.', 'A school proves its computers now start in 20 seconds instead of 2 minutes: students lose less class time.'],
-  m0s1v1: ['A computer can be slow for different reasons. Finding the right one saves money and time.', 'A family buys a new part, but the computer is still slow, because they fixed the wrong thing.'],
-  m0c0v0: ['Checking at the right moment gives you true information.', 'A doctor checks your fever while you are sick, not after.'],
-  m1s0v0: ['Finding the part that slows the computer helps you fix it the right way.', 'A video club learns their computers are slow when exporting videos, so they get stronger computers only for that room.'],
-  m1s0v1: ['Checking every part makes sure you find the real problem.', 'A slow computer had a tired, old disk. Changing it made the computer fast again.'],
-  m1s1v0: ['Finding the app that uses the most power lets you close it and speed up the computer.', 'Your laptop gets hot and loud. You find one app using too much power and close it.'],
-  m1s1v1: ['Matching the slowness with the graph gives you proof of the cause.', 'You prove that the computer slows down only when one app runs.'],
-  m1c0v0: ['Proof helps you make the right decision, not a guess.', 'Schools spend money wisely when they have proof of what is really slow.'],
-  m2s0v0: ['Too many apps starting with the computer make it slow to start. Fixing this saves time every day.', 'A teacher\'s computer started in 3 minutes. After removing extra startup apps, it starts in 30 seconds.'],
-  m2s0v1: ['Turning off extra startup apps makes the computer faster, but safety apps must stay on.', 'Your computer is faster in the morning, and still protected from viruses.'],
-  m2s1v0: ['Knowing which apps slow startup helps you remove the worst ones first.', 'Your family computer gets ready much faster after you turn off one heavy app.'],
-  m2s1v1: ['Knowing where startup apps are lets you control your computer.', 'A strange app keeps opening every day. You turn it off yourself.'],
-  m2c0v0: ['Testing after a change proves it really helped.', 'You check that the computer now starts faster.'],
-  m3s0v0: ['Knowing free space helps you plan before installing apps or updates.', 'You know your computer has room for a new game before you start downloading.'],
-  m3s0v1: ['Seeing what fills the computer helps you clean the right things.', 'You find old videos taking lots of space and move them to a USB stick.'],
-  m3s1v0: ['Cleaning safely means freeing space without losing important work.', 'A careful cleaner checks the pockets before washing clothes.'],
-  m3s1v1: ['Having a copy of important files protects you from losing them forever.', 'A company that kept copies saved all its files after a mistake.'],
-  m3c0v0: ['Removing unneeded files gives the computer space to work well and update.', 'A cleaned lab computer has room for updates, so it stays fast and safe.'],
-  m4s0v0: ['Checking who made a program protects you from fake and dangerous apps.', 'You only install apps from companies you trust, so no virus comes in.'],
-  m4s0v1: ['Fake programs can carry viruses that steal information or break the computer.', 'A fake “free game” filled a computer with ads and stole passwords.'],
-  m4s1v0: ['Getting programs from safe places protects the whole school network.', 'One student\'s fake app can spread a virus to many computers.'],
-  m4s1v1: ['Saving before a restart protects your work. Testing after shows all is fine.', 'You never lose your homework because you always save before restarting.'],
-  m4c0v0: ['Real programs come from real companies. This keeps your computer safe.', 'A real shoe has the real brand. A fake one may break fast.'],
-  m5s0v0: ['Testing devices after fixing them proves they really work for the people who need them.', 'A teacher can print exam papers because you tested the printer first.'],
-  m5s0v1: ['Device helper programs (drivers) let the computer talk to printers, mice and cameras.', 'Without the right helper program, a new printer does not work at all.'],
-  m5s1v0: ['A fixed device must do its job in real use.', 'You test a fixed mouse by moving and clicking.'],
-  m5s1v1: ['Warning signs show which device needs help, so you fix the right thing.', 'A car warning light tells you which part to check.'],
-  m5c0v0: ['Only real use proves a device works.', 'A pen that looks new is only good if it writes.'],
-  m6s0v0: ['Fair tests show if your fix really helped.', 'Athletes time the same race to see if they are really faster.'],
-  m6s0v1: ['Changing one thing at a time tells you exactly what helped.', 'If you take two medicines at once, you do not know which one worked.'],
-  m6s1v0: ['Numbers show clearly that your work made things better.', 'You can tell your teacher “it is now 30 seconds faster”.'],
-  m6s1v1: ['Undoing changes that did not help keeps the computer clean and working.', 'You take back a change that did nothing, then try a better idea.'],
-  m6c0v0: ['Fair before-and-after tests are how real professionals prove their work.', 'Companies test the same task before and after, then decide.'],
-  m7c0v0: ['Knowing what makes a computer fast helps you choose and care for computers.', 'When your family buys a laptop, you can help choose one that stays fast.']
+  m0s0v0: ["Watching how hard the computer works helps you find out why it is slow, instead of guessing.","People can stop buying new computers they do not need when they find the real reason for slowness."],
+  m0s0v1: ["Understanding normal short jumps stops you from worrying about things that are fine.","The CPU graph jumps for one second when you open an app, then goes down. That is normal for a computer."],
+  m0s1v0: ["Measuring time shows if your fix really made things better for the people using the computer.","A school proves its computers now start in 20 seconds instead of 2 minutes: students lose less class time."],
+  m0s1v1: ["A computer can be slow for different reasons. Finding the right one saves money and time.","A family buys a new part, but the computer is still slow, because they fixed the wrong thing."],
+  m0c0v0: ["Checking at the right moment gives you true information.","You open Task Manager while the computer is slow, not after, so you can see what is slowing it."],
+  m1s0v0: ["Finding the part that slows the computer helps you fix it the right way.","A video club learns their computers are slow when exporting videos, so they get stronger computers only for that room."],
+  m1s0v1: ["Checking every part makes sure you find the real problem.","A slow computer had a tired, old disk. Changing it made the computer fast again."],
+  m1s1v0: ["Finding the app that uses the most power lets you close it and speed up the computer.","Your laptop gets hot and loud. You find one app using too much power and close it."],
+  m1s1v1: ["Matching the slowness with the graph gives you proof of the cause.","You prove that the computer slows down only when one app runs."],
+  m1c0v0: ["Proof helps you make the right decision, not a guess.","The school buys new computers only for the video room, because the graphs proved only video export was slow."],
+  m2s0v0: ["Too many apps starting with the computer make it slow to start. Fixing this saves time every day.","A teacher's computer started in 3 minutes. After removing extra startup apps, it starts in 30 seconds."],
+  m2s0v1: ["Turning off extra startup apps makes the computer faster, but safety apps must stay on.","Your computer is faster in the morning, and still protected from viruses."],
+  m2s1v0: ["Knowing which apps slow startup helps you remove the worst ones first.","Your family computer gets ready much faster after you turn off one heavy app."],
+  m2s1v1: ["Knowing where startup apps are lets you control your computer.","A strange app keeps opening every day. You turn it off yourself."],
+  m2c0v0: ["Testing after a change proves it really helped.","You check that the computer now starts faster."],
+  m3s0v0: ["Knowing free space helps you plan before installing apps or updates.","You know your computer has room for a new game before you start downloading."],
+  m3s0v1: ["Seeing what fills the computer helps you clean the right things.","You find old videos taking lots of space and move them to a USB stick."],
+  m3s1v0: ["Cleaning safely means freeing space without losing important work.","Before deleting the Downloads folder on a teacher's computer, you check it does not contain the exam file."],
+  m3s1v1: ["Having a copy of important files protects you from losing them forever.","A company that kept copies saved all its files after a mistake."],
+  m3c0v0: ["Removing unneeded files gives the computer space to work well and update.","A cleaned lab computer has room for updates, so it stays fast and safe."],
+  m4s0v0: ["Checking who made a program protects you from fake and dangerous apps.","You only install apps from companies you trust, so no virus comes in."],
+  m4s0v1: ["Fake programs can carry viruses that steal information or break the computer.","A fake “free game” filled a computer with ads and stole passwords."],
+  m4s1v0: ["Getting programs from safe places protects the whole school network.","One student's fake app can spread a virus to many computers."],
+  m4s1v1: ["Saving before a restart protects your work. Testing after shows all is fine.","You save your work before the computer restarts for an install, so you never lose your homework."],
+  m4c0v0: ["Real programs come from real companies. This keeps your computer safe.","A real Zoom installer is signed by the Zoom company. A fake one has a different name and may carry a virus."],
+  m5s0v0: ["Testing devices after fixing them proves they really work for the people who need them.","A teacher can print exam papers because you tested the printer first."],
+  m5s0v1: ["Device helper programs (drivers) let the computer talk to printers, mice and cameras.","Without the right helper program, a new printer does not work at all."],
+  m5s1v0: ["A fixed device must do its job in real use.","You test a fixed mouse by moving and clicking."],
+  m5s1v1: ["Warning signs show which device needs help, so you fix the right thing.","Device Manager shows a ⚠ next to the printer, so you know the printer driver is the problem."],
+  m5c0v0: ["Only real use proves a device works.","Device Manager shows the printer is fine, but only a printed test page proves it really works."],
+  m6s0v0: ["Fair tests show if your fix really helped.","You time the same video export on the computer before and after your change, to compare fairly."],
+  m6s0v1: ["Changing one thing at a time tells you exactly what helped.","You turned off 2 startup apps and deleted temp files at once. The computer is faster, but you do not know which change helped."],
+  m6s1v0: ["Numbers show clearly that your work made things better.","The same video export took 90 s before and 60 s after. You can show your teacher the computer is now faster."],
+  m6s1v1: ["Undoing changes that did not help keeps the computer clean and working.","Turning off a computer effect did not help, so you turn it back on and test the next idea."],
+  m6c0v0: ["Fair before-and-after tests are how real professionals prove their work.","IT staff time the same computer task before and after a change, then decide if it helped."],
+  m7c0v0: ["Knowing what makes a computer fast helps you choose and care for computers.","When your family buys a laptop, you can help choose one that stays fast."]
 };
 
 </script>
