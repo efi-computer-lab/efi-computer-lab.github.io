@@ -330,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111703',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111724',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -496,37 +496,37 @@ window.SIM = {
 
 // Real-life box after each correct answer — basic words only (students know no tech terms). [why you need this, real-life example]
 window.SIM.life = {
-m0s0v0: ['The computer waits for you. It does nothing until you press <b>Enter</b>.', 'It is like sending a chat message: you type it, but your friend gets it only when you press Send.'],
-  m0s0v1: ['The computer only understands the exact word. One wrong letter and it does not know what you mean.', 'It is like typing a wrong website name: the page does not open until you fix the spelling.'],
-  m0s1v0: ['A command is a short typed order to the computer. Some jobs are faster by typing than by clicking.', 'It is like telling a smart speaker “Play music” instead of looking for the song yourself.'],
-  m0s1v1: ['Every Windows computer has Command Prompt. You can always find it by typing <b>cmd</b> in search.', 'If someone helps you on the phone, they may say “Open cmd”. Now you know how.'],
-  m0c0v0: ['Nothing happens until you press Enter, so you still have time to fix a mistake.', 'Like a text message: you can fix a typo before you press Send.'],
-  m1s0v0: ['The <b>router</b> is the Wi-Fi box at home or school. It connects your computer to the internet.', 'When the internet stops at home, your family restarts the Wi-Fi box. That box is the router.'],
-  m1s0v1: ['Adding <b>/all</b> shows more information than normal. Sometimes you need more information to find a problem.', 'It is like “show more” on a phone: you see extra details when you need them.'],
-  m1s1v0: ['<b>ipconfig</b> shows if your computer is connected to the network. It is a quick first check when the internet does not work.', 'The internet does not work in the lab. Before calling the teacher, you check if your computer is even connected.'],
-  m1s1v1: ['Your computer reaches the internet through the router (the Wi-Fi box).', 'Like a house with one front door: everything goes out through it. The router is the front door to the internet.'],
-  m1c0v0: ['When the internet is down, the router is often the thing to check.', 'At home the Wi-Fi stops. Someone turns the Wi-Fi box off and on again, and it works.'],
-  m2s0v0: ['<b>ping</b> asks another device: “Are you there?” If it answers, the connection works.', 'It is like calling a friend\'s name in the house. If they answer, you know they are there.'],
-  m2s0v1: ['All messages came back, so the connection is good.', 'You called your friend 4 times and they answered 4 times. Everything is fine.'],
-  m2s1v0: ['No answer means something is wrong: maybe a cable, the Wi-Fi or the Wi-Fi box.', 'You call your friend and nobody answers. You go and check: maybe the door is closed.'],
-  m2s1v1: ['Check the closest thing first. The Wi-Fi box is the closest step to the internet.', 'If your phone has no internet, you first check your own Wi-Fi before blaming the whole internet.'],
-  m2c0v0: ['A reply means the two devices can talk to each other.', 'Your friend answered your call, so you know the line works.'],
-  m3s0v0: ['<b>dir</b> shows the list of files and folders, like opening a drawer to see what is inside.', 'You look into your school bag to see which books are inside.'],
-  m3s0v1: ['You can look inside one folder by adding its name.', 'Like opening only the “Math” drawer instead of the whole cupboard.'],
-  m3s1v0: ['<b>/w</b> shows the list in columns, so more names fit on the screen.', 'Like seeing many small photos at once on your phone instead of one big photo.'],
-  m3s1v1: ['dir only looks. It never deletes anything, so it is safe to use.', 'Looking into a box does not throw anything away.'],
-  m3c0v0: ['“Directory” is just another word for folder.', 'Some people say “sofa” and some say “couch”. Same thing, different word.'],
-  m4s0v0: ['“It is broken” does not tell you the problem. Ask what happened and what the message said.', 'A doctor asks “Where does it hurt? Since when?” before giving medicine.'],
-  m4s0v1: ['The exact message helps people find the fix.', 'You copy the exact error into Google and find the answer quickly.'],
-  m4s1v0: ['A problem is fixed only when the thing that failed now works.', 'Your bike chain was broken. You fix it, then ride the bike to check it really works.'],
-  m4s1v1: ['Write down everything you tried, so the next person knows.', 'A doctor writes notes, so the next doctor knows what medicine you already took.'],
-  m4c0v0: ['Good details let you try the problem again yourself and see it.', 'Your friend says “the game crashes when I open level 3.” You open level 3 and see it too.'],
-  m5s0v0: ['Writing results every week shows if things are getting better or worse.', 'Writing your test scores every week shows if you are improving.'],
-  m5s0v1: ['When one person is in charge of a job, it does not get forgotten.', 'At home one person feeds the dog. If “everyone” does it, nobody does it.'],
-  m5s1v0: ['Updates fix problems and keep the computer safe.', 'Your phone asks to update apps. Updates fix bugs and keep you safe.'],
-  m5s1v1: ['Testing printers and mice early finds problems before people need them.', 'You check your pen works before the exam, not during the exam.'],
-  m5c0v0: ['A full computer cannot save new work. Checking space early avoids trouble.', 'If your phone is full, you cannot take new photos.'],
-  m6c0v0: ['Safe commands only look and never delete, so you can use them without fear.', 'Looking in your bag cannot lose your books.']
+m0s0v0: ['Commands let you control a computer by typing. IT workers use them every day because they are fast and work even when windows and menus do not.', 'When a school computer has a problem, the IT person often opens Command Prompt and types a few commands to find the problem in seconds.'],
+  m0s0v1: ['Typing commands correctly is an important skill: the computer does exactly what you type, nothing more.', 'In many jobs (IT, programming, engineering) people type commands. Careful typing saves time and avoids mistakes.'],
+  m0s1v0: ['Commands give you more power over the computer than clicking. Many repair and network tools only work by typing.', 'When the internet stops, IT staff do not guess. They type a command to see what is wrong.'],
+  m0s1v1: ['Command Prompt is on every Windows computer, at school, at home and at work. Knowing how to open it is a basic IT skill.', 'If a helper on the phone says “open Command Prompt”, you can do it yourself and get your problem fixed faster.'],
+  m0c0v0: ['Pressing Enter gives you control: you can check your command before the computer runs it.', 'Like checking a message before you press Send, so you do not send a mistake.'],
+  m1s0v0: ['Knowing your network helps you fix internet problems yourself. The router is the box that connects all computers to the internet.', 'When the internet is down at home, you know to check the Wi-Fi box first, and often a restart fixes it.'],
+  m1s0v1: ['Network information helps you find out WHY the internet is not working, instead of only waiting for help.', 'You can tell the IT teacher “my computer is not getting a connection” instead of only “the internet is broken”. They fix it faster.'],
+  m1s1v0: ['Checking your network settings is the first step when the internet does not work. It shows if your computer is connected at all.', 'Before calling for help, you check your connection. Many times the problem is just one computer, not the whole school.'],
+  m1s1v1: ['Every computer needs the router to reach the internet. If the router has a problem, nobody can go online.', 'When the router at school is broken, all classrooms lose internet at the same time.'],
+  m1c0v0: ['Knowing what the router does helps you understand why the whole internet stops when it has a problem.', 'At home, everyone\'s phone and laptop lose internet at once when the Wi-Fi box turns off.'],
+  m2s0v0: ['Testing the connection tells you if the network works, so you know where the problem is.', 'Your online class will not load. A quick test shows your connection is fine, so the problem is the website, not you.'],
+  m2s0v1: ['A good test result means your connection is healthy, so you can look for the problem somewhere else.', 'Your game lags, but the test is perfect. Now you know your home internet is not the problem.'],
+  m2s1v0: ['A failed test shows the connection is broken, so you check cables and Wi-Fi first.', 'A lab computer has no internet. The test fails, and you find the network cable unplugged.'],
+  m2s1v1: ['Checking step by step, starting near you, finds problems faster.', 'If your lamp does not work, you check the plug first, before blaming the whole building.'],
+  m2c0v0: ['Connection tests give you proof, not guesses.', 'You can tell your teacher “the network works” and show the result.'],
+  m3s0v0: ['Knowing how files are stored in folders helps you find your work fast and keep it organized.', 'Students who keep projects in clear folders never lose their homework before a deadline.'],
+  m3s0v1: ['Looking inside folders helps you check your work is saved in the right place.', 'Before a presentation, you check the Projects folder to make sure your file is really there.'],
+  m3s1v0: ['Seeing many files at once helps you find things quickly in big folders.', 'A folder with hundreds of photos is easier to search when you see many names at once.'],
+  m3s1v1: ['Knowing which tools are safe helps you work without fear of losing files.', 'You can look through folders on any computer without deleting anything by mistake.'],
+  m3c0v0: ['Folders keep files organized, like drawers keep your things tidy.', 'An office with organized folders finds a document in seconds, not hours.'],
+  m4s0v0: ['Solving problems step by step is a skill for any job: first understand the problem, then fix it.', 'A doctor asks questions before giving medicine. An IT helper does the same before fixing a computer.'],
+  m4s0v1: ['Exact error messages help people find the right fix quickly.', 'You search the exact message online and find the solution in minutes.'],
+  m4s1v0: ['Testing after fixing makes sure the problem is really gone and will not come back.', 'A mechanic test-drives the car after repairing it.'],
+  m4s1v1: ['Writing down what you did helps you and others fix the same problem faster next time.', 'Doctors keep notes so the next doctor knows what was already tried.'],
+  m4c0v0: ['Good information from people helps you solve their problem faster.', 'The clearer your friend explains the problem, the faster you can help.'],
+  m5s0v0: ['Regular checks keep computers working well and catch problems early.', 'Like a car check-up every few months: small problems are fixed before they become big.'],
+  m5s0v1: ['When everyone knows their job, the computer lab stays healthy.', 'In a team, each person has a task, so nothing is forgotten.'],
+  m5s1v0: ['Updates protect computers from viruses and fix problems that make them slow.', 'A school that keeps its computers updated is much safer from viruses.'],
+  m5s1v1: ['Checking printers and devices early avoids surprises when people need them.', 'You find a printer problem on Friday, not on exam day.'],
+  m5c0v0: ['Computers need free space to save work and install updates.', 'A full computer cannot save students\' projects, so checking space prevents lost work.'],
+  m6c0v0: ['Knowing safe commands lets you check computers without breaking anything.', 'New IT workers use safe commands to look first, then decide what to fix.']
 };
 
 </script>
@@ -1226,7 +1226,7 @@ function showAsk(){
       b.classList.add('right');
       const L = D.life && D.life['m' + S.m + (S.step === 'sit' ? 's' : 'c') + S.si + 'v' + (S.ver % vers.length)], lifeS = FAST ? .1 : 10;
       $('#aw', wrap).innerHTML = '<div class="why">💡 ' + (v.why || 'Correct!') + '</div>' +
-        (L ? '<div class="life"><div class="lh">🌍 WHY YOU NEED THIS</div><p>' + L[0] + '</p><div class="lh">📌 REAL LIFE</div><p>' + L[1] + '</p></div>' : '') +
+        (L ? '<div class="life"><div class="lh">🌍 WHY THIS IS IMPORTANT</div><p>' + L[0] + '</p><div class="lh">📌 REAL LIFE</div><p>' + L[1] + '</p></div>' : '') +
         '<div class="row" style="justify-content:flex-end;align-items:center;gap:12px;margin-top:12px">' + (L ? '<span class="rlab" id="llab">⏳ Read the real-life example… ' + Math.ceil(lifeS) + '</span>' : '') + '<button class="btn green" id="anext"' + (L ? ' disabled' : '') + '>Next ▶</button></div>';
       if (L) { let ll = Math.ceil(lifeS); const ltk = setInterval(() => { const l = $('#llab', wrap); if (!l || --ll <= 0) { clearInterval(ltk); if (l) { l.textContent = '✔ You can go on'; l.classList.add('go'); } const nb = $('#anext', wrap); if (nb) nb.disabled = false; return; } l.textContent = '⏳ Read the real-life example… ' + ll; }, FAST ? 100 : 1000); }
       $('#anext', wrap).scrollIntoView && $('#anext', wrap).scrollIntoView({ block: 'nearest' });

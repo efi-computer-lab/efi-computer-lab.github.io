@@ -330,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111703',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111724',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -504,32 +504,32 @@ window.SIM = {
 
 // Real-life box after each correct answer — basic words only (students know no tech terms). [why you need this, real-life example]
 window.SIM.life = {
-m0s0v0: ['RAM is the computer\'s working table. A bigger table lets it do more things at once.', 'On a big desk you can open many books at once. On a tiny desk you must keep closing them.'],
-  m0s0v1: ['Drive space is where apps and files are kept. If it is full, nothing new fits.', 'Your phone says “storage full” and you cannot download a new game.'],
-  m0s1v0: ['If a computer is too weak for an app, the app runs badly or not at all. Check first.', 'A small car cannot pull a big truck. Check before you try.'],
-  m0s1v1: ['Apps also need the right type of computer. Check before installing.', 'A charger must fit your phone. You check the type before you buy.'],
-  m0c0v0: ['Empty storage does not make the working table (RAM) bigger.', 'A big cupboard does not give you a bigger desk to work on.'],
-  m1s0v0: ['A surprise pop-up asking for permission can be a trick. Say No and tell the teacher.', 'A stranger knocks and asks to come in. You do not open the door; you tell an adult.'],
-  m1s0v1: ['A normal account cannot change important things, so mistakes do less harm.', 'Students cannot change the school rules. Only the principal can.'],
-  m1s1v0: ['Only the admin (the teacher or IT) installs apps for everyone.', 'Only the parents decide what new things come into the house.'],
-  m1s1v1: ['Account settings show who is allowed to do what.', 'A list shows who has keys to which rooms in the school.'],
-  m1c0v0: ['Normal users change only their own things, so the computer stays OK for others.', 'You can decorate your own notebook, but not the class whiteboard.'],
-  m2s0v0: ['Read means people can look, but not change or delete.', 'Students can read the notice board, but they cannot change it.'],
-  m2s0v1: ['People who must edit need permission to change files.', 'Only the group members can write in their group\'s poster.'],
-  m2s1v0: ['Give people only what they need. Less access means fewer accidents.', 'A visitor gets a key to the meeting room only, not to the whole school.'],
-  m2s1v1: ['Folder Properties › Security is where you choose who can look and who can change.', 'Like deciding who gets a key to your room.'],
-  m2c0v0: ['If people only need to read, give only Read.', 'Library visitors can read the books, but not write in them.'],
-  m3s0v0: ['Updates fix problems and close holes that bad people can use.', 'You fix a broken window so nobody can climb in.'],
-  m3s0v1: ['Restart for updates when nobody is working, so nobody loses work.', 'Cleaners clean the classroom after school, not during the lesson.'],
-  m3s1v0: ['A restart closes everything. Save first.', 'Before the power is turned off for repairs, you save your game.'],
-  m3s1v1: ['After the restart, try a simple task to check all is OK.', 'After fixing the TV, you switch it on to check it works.'],
-  m3c0v0: ['Good timing means updates help instead of stopping the class.', 'Your phone updates at night while you sleep.'],
-  m4s0v0: ['Real-time protection watches all the time, like a guard at the door.', 'A security guard checks everyone who comes in, all day long.'],
-  m4s0v1: ['A quick scan checks the usual places when you ask.', 'Like checking under the bed and in the closet when you hear a noise.'],
-  m4s1v0: ['A quarantined file is locked away so it cannot do harm. Leave it there.', 'A sick animal is kept apart so the others do not get sick.'],
-  m4s1v1: ['If an app asks you to turn off protection, do not trust it.', 'Someone asks you to unlock the door “just for a minute”. Say no.'],
-  m4c0v0: ['Protection works only when it is on.', 'A seat belt protects you only when you wear it.'],
-  m5c0v0: ['Real-time protection is always on and always watching.', 'A smoke alarm works all the time, even when you sleep.']
+m0s0v0: ['Enough RAM lets you use many apps at once without the computer getting slow.', 'Students can have the browser, Word and music open together without lag.'],
+  m0s0v1: ['Enough storage lets you install apps and save your work.', 'Without free space, you cannot save your project or install updates.'],
+  m0s1v0: ['Checking if a computer is strong enough saves time and money before installing.', 'A school avoids buying an app that would not run on its old computers.'],
+  m0s1v1: ['Checking the computer type and Windows version avoids failed installs.', 'You download the right version the first time, not the wrong one.'],
+  m0c0v0: ['Knowing RAM and storage are different helps you choose the right upgrade.', 'A slow computer gets faster with more RAM, not with a bigger hard drive.'],
+  m1s0v0: ['Saying No to surprise permission pop-ups protects the computer from viruses and hackers.', 'Many viruses get in because someone clicked Yes without thinking.'],
+  m1s0v1: ['Using normal accounts keeps the computer safe: mistakes and viruses cannot change everything.', 'In companies, workers use normal accounts so one bad click cannot break the whole computer.'],
+  m1s1v0: ['Letting only admins install apps keeps every lab computer safe and the same.', 'The school stays safe because only IT staff decide what is installed.'],
+  m1s1v1: ['Knowing who has power on a computer helps keep it safe.', 'A school finds a guest with too much power and fixes it before trouble.'],
+  m1c0v0: ['Limiting what normal users can do keeps shared computers working for everyone.', 'The next class finds the computer working normally.'],
+  m2s0v0: ['Giving “read only” access protects important files from being changed or deleted.', 'The teacher\'s notes stay safe, even if a student clicks Delete by mistake.'],
+  m2s0v1: ['Giving edit access only to the right people protects their work.', 'Only your group can change your project; others cannot ruin it.'],
+  m2s1v0: ['Giving people only what they need keeps files and computers safe.', 'If a hacker gets into a student account, they still cannot change teacher files.'],
+  m2s1v1: ['Controlling access to folders protects private and important information.', 'Exam answers stay hidden from students until the teacher shares them.'],
+  m2c0v0: ['Less access means fewer accidents and less damage.', 'A visitor gets a key to one room, not the whole building.'],
+  m3s0v0: ['We use Windows Update to protect our computers: updates close security holes so viruses cannot get in, and fix bugs so the computer does not lag.', 'Updated computers are safe from many viruses. Computers that skip updates are the easiest for hackers to attack.'],
+  m3s0v1: ['Planning updates at the right time keeps computers safe without stopping lessons.', 'The school updates computers at lunch, so no class is interrupted.'],
+  m3s1v0: ['Saving before updates protects your work from being lost.', 'Students who saved lost nothing when the computer restarted.'],
+  m3s1v1: ['Checking after updates makes sure the computer is ready for the next class.', 'You find and fix a problem before students arrive.'],
+  m3c0v0: ['Good update timing keeps computers safe AND lessons running.', 'Your phone updates at night so it does not stop you during the day.'],
+  m4s0v0: ['Antivirus protection that is always on blocks viruses before they can harm your computer.', 'A virus on a friend\'s USB stick is stopped before it opens.'],
+  m4s0v1: ['Scanning checks your computer for hidden viruses.', 'After a strange download, a scan finds and removes the bad file.'],
+  m4s1v0: ['Locking away dangerous files keeps your computer and your files safe.', 'The virus is kept away, so it cannot spread to other files or computers.'],
+  m4s1v1: ['Never turn off protection. Viruses often ask you to do this.', 'Fake game “hacks” tell you to turn off protection, then install a virus.'],
+  m4c0v0: ['Protection must stay on all the time to keep you safe.', 'A seat belt only protects you when you wear it.'],
+  m5c0v0: ['Many layers of protection keep computers safe from viruses and hackers.', 'Updates + antivirus + careful clicking keep the school computers safe.']
 };
 
 </script>
@@ -1229,7 +1229,7 @@ function showAsk(){
       b.classList.add('right');
       const L = D.life && D.life['m' + S.m + (S.step === 'sit' ? 's' : 'c') + S.si + 'v' + (S.ver % vers.length)], lifeS = FAST ? .1 : 10;
       $('#aw', wrap).innerHTML = '<div class="why">💡 ' + (v.why || 'Correct!') + '</div>' +
-        (L ? '<div class="life"><div class="lh">🌍 WHY YOU NEED THIS</div><p>' + L[0] + '</p><div class="lh">📌 REAL LIFE</div><p>' + L[1] + '</p></div>' : '') +
+        (L ? '<div class="life"><div class="lh">🌍 WHY THIS IS IMPORTANT</div><p>' + L[0] + '</p><div class="lh">📌 REAL LIFE</div><p>' + L[1] + '</p></div>' : '') +
         '<div class="row" style="justify-content:flex-end;align-items:center;gap:12px;margin-top:12px">' + (L ? '<span class="rlab" id="llab">⏳ Read the real-life example… ' + Math.ceil(lifeS) + '</span>' : '') + '<button class="btn green" id="anext"' + (L ? ' disabled' : '') + '>Next ▶</button></div>';
       if (L) { let ll = Math.ceil(lifeS); const ltk = setInterval(() => { const l = $('#llab', wrap); if (!l || --ll <= 0) { clearInterval(ltk); if (l) { l.textContent = '✔ You can go on'; l.classList.add('go'); } const nb = $('#anext', wrap); if (nb) nb.disabled = false; return; } l.textContent = '⏳ Read the real-life example… ' + ll; }, FAST ? 100 : 1000); }
       $('#anext', wrap).scrollIntoView && $('#anext', wrap).scrollIntoView({ block: 'nearest' });

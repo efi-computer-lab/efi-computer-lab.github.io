@@ -330,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111703',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111724',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -539,42 +539,42 @@ window.SIM = {
 
 // Real-life box after each correct answer — basic words only (students know no tech terms). [why you need this, real-life example]
 window.SIM.life = {
-m0s0v0: ['The graphs show how hard the computer is working right now.', 'Like a speedometer in a car: it shows how fast you are going right now.'],
-  m0s0v1: ['A short jump is normal. Only a high line that stays up is a real problem.', 'Your heart beats faster for a moment when you run up the stairs. That is normal.'],
-  m0s1v0: ['People care about time: how long they wait. Time shows if it got better.', 'Your game took 60 seconds to load; now it takes 20. Everyone can see it is better.'],
-  m0s1v1: ['A slow computer can have different causes. Do not guess only one.', 'A slow bus can be traffic, a flat tyre or a red light. You look before you decide.'],
-  m0c0v0: ['You see the problem only while it is happening.', 'A doctor checks your fever while you are sick, not after you are well.'],
-  m1s0v0: ['Watch the computer while the slow thing happens. Then you know the cause.', 'You hear a strange noise only when the car turns. So you listen while it turns.'],
-  m1s0v1: ['If one part is calm, the problem is in another part. Check them all.', 'Your phone is slow, but the battery is fine. So you check if the storage is full.'],
-  m1s1v0: ['Sorting the list shows which app works the computer the hardest.', 'Sorting your class by height shows the tallest student at once.'],
-  m1s1v1: ['If the line goes up exactly when it gets slow, you found the cause.', 'Every time you open the window it gets cold. So the open window is the cause.'],
-  m1c0v0: ['Look at the right moment: when the problem happens.', 'You check the noise when it happens, not when it is quiet.'],
-  m2s0v0: ['Startup apps open when you sign in. So you test by signing in again.', 'You moved your alarm to a new time. You test it the next morning when it should ring.'],
-  m2s0v1: ['Turn off apps you do not need at startup, but keep the safety app on.', 'You stop the radio and the TV turning on every morning, but keep the door lock.'],
-  m2s1v0: ['Some apps make the computer slow to start. This shows which ones.', 'A heavy bag makes you walk slowly. You take out the heaviest book first.'],
-  m2s1v1: ['Task Manager › Startup apps shows the apps that open by themselves.', 'A strange app opens every morning. Now you know where to turn it off.'],
-  m2c0v0: ['After a change, test it to see if it really helped.', 'You fix your bike, then ride it to check.'],
-  m3s0v0: ['Free space = total − used. You need free space to save new things.', 'Your phone has 64 GB, 50 GB is used. 14 GB is left for photos.'],
-  m3s0v1: ['Storage settings show what fills up the computer.', 'Your phone storage page shows that videos take the most space.'],
-  m3s1v0: ['The Downloads folder may have important files. Check before deleting.', 'Before throwing away old papers, you check that your homework is not in the pile.'],
-  m3s1v1: ['Check that you have a copy before you empty the bin. After that, it is gone.', 'Before throwing away the trash, you check your keys are not in it.'],
-  m3c0v0: ['Temporary files are left-over files the computer does not need. Removing them is safe.', 'Like throwing away empty snack wrappers: nobody needs them.'],
-  m4s0v0: ['The signer shows who made the program, like a name on a package.', 'You check the sender\'s name on a package before you open it.'],
-  m4s0v1: ['If the name is wrong, the program may be fake and dangerous.', 'A “bank” message from a strange name is probably a scam.'],
-  m4s1v0: ['Get programs only from safe, official places.', 'You buy medicine at the pharmacy, not from a stranger on the street.'],
-  m4s1v1: ['A restart closes everything. Save first, then check it works.', 'Before turning off the oven, you take out the food.'],
-  m4c0v0: ['The name should match the real company.', 'A real Nike shoe has the Nike name. A fake one may say “Nlke”.'],
-  m5s0v0: ['A good-looking icon is not proof. Print a real page to be sure.', 'A pen looks new, but you only know it works when you write with it.'],
-  m5s0v1: ['“Update driver” lets the computer find the right helper program for the device.', 'Like downloading the newest version of an app when the old one stops working.'],
-  m5s1v0: ['The device must do its job: the mouse must move and click.', 'You test a fixed remote control by changing the TV channel.'],
-  m5s1v1: ['The ⚠ sign shows which device has a problem.', 'A warning light in a car shows which part needs checking.'],
-  m5c0v0: ['Only a real test proves it works.', 'A car that looks clean may still not start. You turn the key to know.'],
-  m6s0v0: ['To compare, do the same task before and after.', 'You time the same 100 m race before and after training. A different race is not fair.'],
-  m6s0v1: ['Change one thing at a time, so you know what helped.', 'If you take two medicines at once, you do not know which one made you better.'],
-  m6s1v0: ['Same task, less time: the change helped.', 'You ran 100 m in 20 seconds, now in 16. You really got faster.'],
-  m6s1v1: ['If a change did not help, undo it and try something else.', 'A new shoe did not help you run faster, so you try a different idea.'],
-  m6c0v0: ['A fair test uses the same task every time.', 'Teachers give the same test to everyone to compare fairly.'],
-  m7c0v0: ['The computer\'s speed depends on its main parts working together.', 'A team is only fast if every player is fast enough.']
+m0s0v0: ['Watching how hard the computer works helps you find out why it is slow, instead of guessing.', 'People can stop buying new computers they do not need when they find the real reason for slowness.'],
+  m0s0v1: ['Understanding normal short jumps stops you from worrying about things that are fine.', 'Your heart beats fast for a moment on the stairs; that is normal, not sickness. Computers are the same.'],
+  m0s1v0: ['Measuring time shows if your fix really made things better for the people using the computer.', 'A school proves its computers now start in 20 seconds instead of 2 minutes: students lose less class time.'],
+  m0s1v1: ['A computer can be slow for different reasons. Finding the right one saves money and time.', 'A family buys a new part, but the computer is still slow, because they fixed the wrong thing.'],
+  m0c0v0: ['Checking at the right moment gives you true information.', 'A doctor checks your fever while you are sick, not after.'],
+  m1s0v0: ['Finding the part that slows the computer helps you fix it the right way.', 'A video club learns their computers are slow when exporting videos, so they get stronger computers only for that room.'],
+  m1s0v1: ['Checking every part makes sure you find the real problem.', 'A slow computer had a tired, old disk. Changing it made the computer fast again.'],
+  m1s1v0: ['Finding the app that uses the most power lets you close it and speed up the computer.', 'Your laptop gets hot and loud. You find one app using too much power and close it.'],
+  m1s1v1: ['Matching the slowness with the graph gives you proof of the cause.', 'You prove that the computer slows down only when one app runs.'],
+  m1c0v0: ['Proof helps you make the right decision, not a guess.', 'Schools spend money wisely when they have proof of what is really slow.'],
+  m2s0v0: ['Too many apps starting with the computer make it slow to start. Fixing this saves time every day.', 'A teacher\'s computer started in 3 minutes. After removing extra startup apps, it starts in 30 seconds.'],
+  m2s0v1: ['Turning off extra startup apps makes the computer faster, but safety apps must stay on.', 'Your computer is faster in the morning, and still protected from viruses.'],
+  m2s1v0: ['Knowing which apps slow startup helps you remove the worst ones first.', 'Your family computer gets ready much faster after you turn off one heavy app.'],
+  m2s1v1: ['Knowing where startup apps are lets you control your computer.', 'A strange app keeps opening every day. You turn it off yourself.'],
+  m2c0v0: ['Testing after a change proves it really helped.', 'You check that the computer now starts faster.'],
+  m3s0v0: ['Knowing free space helps you plan before installing apps or updates.', 'You know your computer has room for a new game before you start downloading.'],
+  m3s0v1: ['Seeing what fills the computer helps you clean the right things.', 'You find old videos taking lots of space and move them to a USB stick.'],
+  m3s1v0: ['Cleaning safely means freeing space without losing important work.', 'A careful cleaner checks the pockets before washing clothes.'],
+  m3s1v1: ['Having a copy of important files protects you from losing them forever.', 'A company that kept copies saved all its files after a mistake.'],
+  m3c0v0: ['Removing unneeded files gives the computer space to work well and update.', 'A cleaned lab computer has room for updates, so it stays fast and safe.'],
+  m4s0v0: ['Checking who made a program protects you from fake and dangerous apps.', 'You only install apps from companies you trust, so no virus comes in.'],
+  m4s0v1: ['Fake programs can carry viruses that steal information or break the computer.', 'A fake “free game” filled a computer with ads and stole passwords.'],
+  m4s1v0: ['Getting programs from safe places protects the whole school network.', 'One student\'s fake app can spread a virus to many computers.'],
+  m4s1v1: ['Saving before a restart protects your work. Testing after shows all is fine.', 'You never lose your homework because you always save before restarting.'],
+  m4c0v0: ['Real programs come from real companies. This keeps your computer safe.', 'A real shoe has the real brand. A fake one may break fast.'],
+  m5s0v0: ['Testing devices after fixing them proves they really work for the people who need them.', 'A teacher can print exam papers because you tested the printer first.'],
+  m5s0v1: ['Device helper programs (drivers) let the computer talk to printers, mice and cameras.', 'Without the right helper program, a new printer does not work at all.'],
+  m5s1v0: ['A fixed device must do its job in real use.', 'You test a fixed mouse by moving and clicking.'],
+  m5s1v1: ['Warning signs show which device needs help, so you fix the right thing.', 'A car warning light tells you which part to check.'],
+  m5c0v0: ['Only real use proves a device works.', 'A pen that looks new is only good if it writes.'],
+  m6s0v0: ['Fair tests show if your fix really helped.', 'Athletes time the same race to see if they are really faster.'],
+  m6s0v1: ['Changing one thing at a time tells you exactly what helped.', 'If you take two medicines at once, you do not know which one worked.'],
+  m6s1v0: ['Numbers show clearly that your work made things better.', 'You can tell your teacher “it is now 30 seconds faster”.'],
+  m6s1v1: ['Undoing changes that did not help keeps the computer clean and working.', 'You take back a change that did nothing, then try a better idea.'],
+  m6c0v0: ['Fair before-and-after tests are how real professionals prove their work.', 'Companies test the same task before and after, then decide.'],
+  m7c0v0: ['Knowing what makes a computer fast helps you choose and care for computers.', 'When your family buys a laptop, you can help choose one that stays fast.']
 };
 
 </script>
@@ -1274,7 +1274,7 @@ function showAsk(){
       b.classList.add('right');
       const L = D.life && D.life['m' + S.m + (S.step === 'sit' ? 's' : 'c') + S.si + 'v' + (S.ver % vers.length)], lifeS = FAST ? .1 : 10;
       $('#aw', wrap).innerHTML = '<div class="why">💡 ' + (v.why || 'Correct!') + '</div>' +
-        (L ? '<div class="life"><div class="lh">🌍 WHY YOU NEED THIS</div><p>' + L[0] + '</p><div class="lh">📌 REAL LIFE</div><p>' + L[1] + '</p></div>' : '') +
+        (L ? '<div class="life"><div class="lh">🌍 WHY THIS IS IMPORTANT</div><p>' + L[0] + '</p><div class="lh">📌 REAL LIFE</div><p>' + L[1] + '</p></div>' : '') +
         '<div class="row" style="justify-content:flex-end;align-items:center;gap:12px;margin-top:12px">' + (L ? '<span class="rlab" id="llab">⏳ Read the real-life example… ' + Math.ceil(lifeS) + '</span>' : '') + '<button class="btn green" id="anext"' + (L ? ' disabled' : '') + '>Next ▶</button></div>';
       if (L) { let ll = Math.ceil(lifeS); const ltk = setInterval(() => { const l = $('#llab', wrap); if (!l || --ll <= 0) { clearInterval(ltk); if (l) { l.textContent = '✔ You can go on'; l.classList.add('go'); } const nb = $('#anext', wrap); if (nb) nb.disabled = false; return; } l.textContent = '⏳ Read the real-life example… ' + ll; }, FAST ? 100 : 1000); }
       $('#anext', wrap).scrollIntoView && $('#anext', wrap).scrollIntoView({ block: 'nearest' });

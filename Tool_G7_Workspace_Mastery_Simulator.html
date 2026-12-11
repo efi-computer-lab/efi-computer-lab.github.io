@@ -330,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111703',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111724',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -523,37 +523,37 @@ window.SIM = {
 
 // Real-life box after each correct answer — basic words only (students know no tech terms). [why you need this, real-life example]
 window.SIM.life = {
-m0s0v0: ['Lock hides your screen but keeps your work open. Nobody can touch it while you are away.', 'You lock your phone when you put it on the table, so nobody can read your messages.'],
-  m0s0v1: ['Sign out closes your account, so the next person cannot use it.', 'You log out of your Facebook or game account on a friend\'s phone before giving it back.'],
-  m0s1v0: ['Your account is yours. What happens in it looks like you did it.', 'If someone posts a bad message from your account, everyone thinks it was you.'],
-  m0s1v1: ['A PIN or password is like a key to your house. Do not share it.', 'You would not give your house key to a classmate “just in case”.'],
-  m0c0v0: ['When you sign in, the computer knows it is you.', 'Like saying your name when the teacher calls the roll.'],
-  m1s0v0: ['Minimize hides a window but keeps it running.', 'You hide the music app but the song keeps playing.'],
-  m1s0v1: ['Restore Down makes a big window smaller.', 'You make a video smaller so you can see your chat next to it.'],
-  m1s1v0: ['A minimized window waits on the taskbar. Click it to bring it back.', 'Like putting a book on the shelf: you can take it back any time.'],
-  m1s1v1: ['Save before closing, or your work is lost.', 'Save your game before you turn it off.'],
-  m1c0v0: ['Drag the top bar to move a window.', 'Like sliding a paper to another place on your desk.'],
-  m2s0v0: ['Snap Assist helps you put two windows side by side quickly.', 'Like putting two books open next to each other on your desk.'],
-  m2s0v1: ['Two windows side by side: read on one, write on the other.', 'You read the instructions and write the answers at the same time.'],
-  m2s1v0: ['Task View shows all your open windows at once.', 'Like spreading all your papers on the table to find the one you need.'],
-  m2s1v1: ['Task View helps you find a lost window fast.', 'You find your calculator among many windows in one click.'],
-  m2c0v0: ['Snap Assist shows your other apps to fill the empty half.', 'Like a friend handing you the next book you need.'],
-  m3s0v0: ['A shortcut is only a link. Deleting it does not delete the app.', 'If you lose a photo of your house, your house is still there.'],
-  m3s0v1: ['The app is the real program. A shortcut only points to it.', 'A sign that says “Library →” is not the library itself.'],
-  m3s1v0: ['You can always find an app by typing its name in Start.', 'You can always search for a contact on your phone by name.'],
-  m3s1v1: ['Installed apps shows every app on the computer.', 'Like the list of all apps in your phone settings.'],
-  m3c0v0: ['The small arrow means it is only a shortcut.', 'It is a signpost, not the real place.'],
-  m4s0v0: ['Get apps only from safe, official places. Random sites can have viruses.', 'You buy medicine at the pharmacy, not from a stranger.'],
-  m4s0v1: ['Installers sometimes add extra things you do not want. Untick them.', 'A shop asks “add a bag for 5,000?” You say no if you do not need it.'],
-  m4s1v0: ['Only the teacher (admin) can say yes to big changes.', 'You ask a parent before buying something online.'],
-  m4s1v1: ['A surprise permission pop-up can be a trick. Click No and tell the teacher.', 'A stranger asks to come in. You keep the door closed and tell an adult.'],
-  m4c0v0: ['Big changes affect everyone who uses the computer.', 'Changing the class rules affects every student, so the teacher decides.'],
-  m5s0v0: ['Save, close, sign out: your work is safe and your account is closed.', 'You put your things away and lock your locker before going home.'],
-  m5s0v1: ['Signing out leaves a clean computer for the next student.', 'You leave your desk clean for the next class.'],
-  m5s1v0: ['Lock only pauses. Sign out ends everything.', 'Pausing a video is not the same as closing it.'],
-  m5s1v1: ['Sign out closes all your apps. Save first.', 'When the shop closes, everyone must leave. Finish first.'],
-  m5c0v0: ['This order keeps your work and your account safe every time.', 'Pack your bag, tidy your desk, then leave.'],
-  m6c0v0: ['Lock is best for a short break. Your apps stay open.', 'You lock your phone when you go to drink water.']
+m0s0v0: ['Locking your computer protects your work and private information when you step away.', 'Nobody can read your messages or change your work while you are at the toilet.'],
+  m0s0v1: ['Signing out protects your accounts, so nobody else can use them.', 'The next student cannot open your email or post as you.'],
+  m0s1v0: ['Using your own account keeps your work and privacy safe.', 'If someone does something bad on your account, people will blame you.'],
+  m0s1v1: ['Keeping your password private protects your accounts from being stolen.', 'Many students lose their game or social media accounts because they shared their password.'],
+  m0c0v0: ['Your session links everything you do to your name, so be responsible.', 'Everything you do after signing in counts as you.'],
+  m1s0v0: ['Window buttons help you organize your screen and work faster.', 'You keep music playing while doing homework.'],
+  m1s0v1: ['Resizing windows lets you see more than one thing at once.', 'You see the instructions and your work together.'],
+  m1s1v0: ['Knowing where windows go helps you never “lose” your work.', 'You find your hidden essay in one click.'],
+  m1s1v1: ['Saving before closing protects your work.', 'You never lose your homework by closing too fast.'],
+  m1c0v0: ['Moving windows lets you arrange your screen your way.', 'Your screen is tidy and easy to use.'],
+  m2s0v0: ['Putting two windows side by side helps you work faster.', 'Office workers read and write at the same time every day.'],
+  m2s0v1: ['Side-by-side windows save time when doing research.', 'You read a website and write notes without switching back and forth.'],
+  m2s1v0: ['Seeing all your windows helps you stay organized.', 'You find the window you need fast, even with many open.'],
+  m2s1v1: ['Finding windows fast saves time in class.', 'You open your calculator in one click during a test.'],
+  m2c0v0: ['These tools help you multitask like a professional.', 'Many jobs need two apps open together.'],
+  m3s0v0: ['Knowing shortcuts are only links stops you from panicking when they disappear.', 'You know your app is still there and keep working.'],
+  m3s0v1: ['Understanding apps and shortcuts helps you keep your desktop tidy without losing apps.', 'You clean your desktop safely.'],
+  m3s1v0: ['Searching lets you find any app quickly.', 'You open any app in seconds without looking everywhere.'],
+  m3s1v1: ['Knowing what is installed helps you know what your computer can do.', 'You check if the computer has the app your teacher needs.'],
+  m3c0v0: ['Knowing shortcuts lets you organize your desktop safely.', 'You remove extra icons without breaking anything.'],
+  m4s0v0: ['Installing apps only from safe places protects your computer from viruses.', 'Many viruses come from “free” downloads on random websites.'],
+  m4s0v1: ['Reading install steps carefully stops unwanted extra programs.', 'Your browser does not get filled with ads.'],
+  m4s1v0: ['Asking the admin before big changes keeps the school computers safe.', 'Only safe apps get installed in the lab.'],
+  m4s1v1: ['Saying No to surprise permission pop-ups stops viruses from taking control.', 'A virus cannot install itself because you clicked No.'],
+  m4c0v0: ['Permission pop-ups protect the computer from harmful changes.', 'The computer stays safe for every student.'],
+  m5s0v0: ['Ending your session properly protects your work and your privacy.', 'Your work is saved and nobody can use your account.'],
+  m5s0v1: ['Leaving a clean computer helps the next student start fast.', 'The next class can sign in right away.'],
+  m5s1v0: ['Knowing Lock from Sign out helps you choose the safest option.', 'You lock for short breaks and sign out when you leave.'],
+  m5s1v1: ['Saving before signing out protects your work.', 'Your work is safe for next time.'],
+  m5c0v0: ['Good habits at the end of class keep your work and account safe.', 'Every office worker does this every day.'],
+  m6c0v0: ['Locking for short breaks keeps your work open and safe.', 'You come back and continue right away.']
 };
 
 </script>
@@ -1253,7 +1253,7 @@ function showAsk(){
       b.classList.add('right');
       const L = D.life && D.life['m' + S.m + (S.step === 'sit' ? 's' : 'c') + S.si + 'v' + (S.ver % vers.length)], lifeS = FAST ? .1 : 10;
       $('#aw', wrap).innerHTML = '<div class="why">💡 ' + (v.why || 'Correct!') + '</div>' +
-        (L ? '<div class="life"><div class="lh">🌍 WHY YOU NEED THIS</div><p>' + L[0] + '</p><div class="lh">📌 REAL LIFE</div><p>' + L[1] + '</p></div>' : '') +
+        (L ? '<div class="life"><div class="lh">🌍 WHY THIS IS IMPORTANT</div><p>' + L[0] + '</p><div class="lh">📌 REAL LIFE</div><p>' + L[1] + '</p></div>' : '') +
         '<div class="row" style="justify-content:flex-end;align-items:center;gap:12px;margin-top:12px">' + (L ? '<span class="rlab" id="llab">⏳ Read the real-life example… ' + Math.ceil(lifeS) + '</span>' : '') + '<button class="btn green" id="anext"' + (L ? ' disabled' : '') + '>Next ▶</button></div>';
       if (L) { let ll = Math.ceil(lifeS); const ltk = setInterval(() => { const l = $('#llab', wrap); if (!l || --ll <= 0) { clearInterval(ltk); if (l) { l.textContent = '✔ You can go on'; l.classList.add('go'); } const nb = $('#anext', wrap); if (nb) nb.disabled = false; return; } l.textContent = '⏳ Read the real-life example… ' + ll; }, FAST ? 100 : 1000); }
       $('#anext', wrap).scrollIntoView && $('#anext', wrap).scrollIntoView({ block: 'nearest' });

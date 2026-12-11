@@ -330,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111703',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111724',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -521,37 +521,37 @@ window.SIM = {
 
 // Real-life box after each correct answer — basic words only (students know no tech terms). [why you need this, real-life example]
 window.SIM.life = {
-m0s0v0: ['Settings › About shows what your computer has inside, so you know if a game or app will work.', 'Before buying a game, you check if your computer is strong enough.'],
-  m0s0v1: ['The processor is the brain of the computer. A faster brain = a faster computer.', 'When people buy a computer, they ask how fast the processor is.'],
-  m0s1v0: ['Some apps work only on certain computers. System type tells you which kind you have.', 'A phone charger must fit your phone. You check before you buy.'],
-  m0s1v1: ['RAM is memory the computer uses while apps are open. More RAM = more apps at once.', 'A bigger desk lets you open more books at the same time.'],
-  m0c0v0: ['About is where you find all the computer\'s information in one place.', 'Like a label on clothes that tells you the size.'],
-  m1s0v0: ['Free space = total − used. You need free space for new things.', 'Your phone has 64 GB and 50 GB is used. You have 14 GB left for photos.'],
-  m1s0v1: ['Do the subtraction to know how much space is left.', 'A box holds 20 books and has 15. Room for 5 more.'],
-  m1s1v0: ['If it does not fit, you must make space first.', 'Your bag is full, so you take out old papers before adding a new book.'],
-  m1s1v1: ['If the free space is bigger than what you need, it fits.', 'You have 30 minutes and the show is 20 minutes. You have time to watch it.'],
-  m1c0v0: ['Free = total − used. It works for computers, phones and tablets.', 'A bus has 40 seats and 30 people. 10 seats are free.'],
-  m2s0v0: ['When you empty the Recycle Bin, the files are gone forever.', 'When the garbage truck takes the trash, you cannot get it back.'],
-  m2s0v1: ['Look inside the bin before you empty it.', 'Check the trash for your keys before you throw it out.'],
-  m2s1v0: ['The Recycle Bin keeps deleted files for a while. Restore brings them back.', 'You threw your homework in the bin by mistake and take it out again.'],
-  m2s1v1: ['Storage settings show what is using your space.', 'Your phone shows that videos use the most space.'],
-  m2c0v0: ['After emptying the bin, Restore is not possible.', 'Once the trash is gone, it is gone.'],
-  m3s0v0: ['Turning off power during an update can break the computer.', 'If you take a cake out of the oven too early, it is ruined.'],
-  m3s0v1: ['Windows Update is where you get updates for the computer.', 'Like the app store page where your phone apps get updated.'],
-  m3s1v0: ['Writing down the name and code helps the teacher find the fix.', 'You tell the doctor exactly where it hurts, so they can help faster.'],
-  m3s1v1: ['Update history shows which updates worked and which failed.', 'Like a report card that shows which tests you passed.'],
-  m3c0v0: ['Keep the computer on until the update finishes.', 'Your phone says “don\'t turn off” during an update. You wait.'],
-  m4s0v0: ['A Bluetooth device shows up only when it is in pairing mode.', 'New earbuds do not show on your phone until you press their button and the light blinks.'],
-  m4s0v1: ['A device with a cable works when you plug it in. No pairing needed.', 'A wired mouse works as soon as you plug it in.'],
-  m4s1v0: ['Wireless devices must be connected (paired) once before they work.', 'You connect a Bluetooth speaker to your phone once, then it plays music.'],
-  m4s1v1: ['Hold the button until the light blinks. Now it can be found.', 'Most earbuds and speakers work this way.'],
-  m4c0v0: ['Pairing mode lets other devices find it.', 'Like raising your hand so the teacher can see you.'],
-  m5s0v0: ['Check the printer name so your print goes to the right printer.', 'You check the name on a letter so it goes to the right house.'],
-  m5s0v1: ['A test page proves the printer works.', 'You test a new pen by writing a little.'],
-  m5s1v0: ['Printing a test page is the best proof.', 'You check that the lights work by switching them on.'],
-  m5s1v1: ['The print queue is the waiting line for printing.', 'Like the line at the canteen: everyone waits their turn.'],
-  m5c0v0: ['A real printed page is proof nobody can argue with.', 'Seeing is believing.'],
-  m6c0v0: ['Total − used = free. You use this whenever you save or download big things.', 'A 128 GB tablet with 100 GB used has 28 GB left.']
+m0s0v0: ['Knowing your computer\'s parts helps you know what apps and games it can run.', 'You do not waste money on a game your computer cannot play.'],
+  m0s0v1: ['The processor decides how fast the computer thinks. It matters when choosing a computer.', 'Your family buys a laptop that is fast enough for school work.'],
+  m0s1v0: ['Knowing the computer type helps you download the right version of apps.', 'Your app installs the first time, without errors.'],
+  m0s1v1: ['Enough memory lets you open many apps without the computer slowing down.', 'You can do research and write at the same time.'],
+  m0c0v0: ['Knowing where to find your computer\'s information helps when buying apps or asking for help.', 'You can tell the IT helper what your computer has.'],
+  m1s0v0: ['Knowing your free space helps you plan before saving or installing big things.', 'You know if your new game will fit before downloading it.'],
+  m1s0v1: ['Keeping track of space stops your computer from getting full.', 'A full computer cannot save your homework.'],
+  m1s1v0: ['Making space before installing avoids failed installs.', 'You delete old videos first, then install the app.'],
+  m1s1v1: ['Checking space first means you install without problems.', 'The update installs smoothly because there is enough room.'],
+  m1c0v0: ['Managing space keeps the computer working and able to update.', 'A computer with free space stays fast and safe.'],
+  m2s0v0: ['Deleting files safely protects you from losing important work forever.', 'You never lose your project because you check before you delete.'],
+  m2s0v1: ['Checking before emptying the bin protects your important files.', 'You find your report in the bin before it is gone forever.'],
+  m2s1v0: ['The Recycle Bin gives you a second chance to save deleted files.', 'You get back your homework that you deleted by mistake.'],
+  m2s1v1: ['Seeing what uses space helps you keep your computer clean.', 'You find and remove what fills your computer.'],
+  m2c0v0: ['Knowing deletion is final makes you careful with important files.', 'You keep copies of your best work.'],
+  m3s0v0: ['We use Windows Update to protect our computer: updates stop viruses from getting in and fix problems that make it lag. Never stop an update in the middle.', 'A computer that lost power during an update would not start. One that finished its update stayed safe from new viruses.'],
+  m3s0v1: ['Windows Update keeps your computer safe and working well.', 'Updated computers are protected from many viruses.'],
+  m3s1v0: ['Reporting update problems clearly helps get them fixed, so the computer stays protected.', 'IT fixes the failed update fast, and the computer is safe again.'],
+  m3s1v1: ['Checking update history shows if your computer is really protected.', 'You find a failed security update and get it fixed.'],
+  m3c0v0: ['Updates protect your computer. Let them finish so nothing breaks.', 'Your phone also says “do not turn off” during updates.'],
+  m4s0v0: ['Bluetooth lets you use devices without cables, like wireless headphones.', 'You listen to music with wireless earbuds without tangled wires.'],
+  m4s0v1: ['Knowing wired from wireless saves time when connecting devices.', 'You plug in a USB mouse and work right away.'],
+  m4s1v0: ['Connecting wireless devices lets you use speakers, headphones and keyboards freely.', 'You play music from your phone on a wireless speaker.'],
+  m4s1v1: ['Knowing pairing mode helps you connect any wireless device.', 'Earbuds, speakers and game controllers all connect the same way.'],
+  m4c0v0: ['Understanding pairing solves most wireless connection problems.', 'You connect your earbuds without help.'],
+  m5s0v0: ['Choosing the right printer makes sure your work prints where you are.', 'Your homework prints in your room, not upstairs.'],
+  m5s0v1: ['Testing the printer proves it is ready when you need it.', 'You can print your project on time.'],
+  m5s1v0: ['Checking printers before important days avoids problems.', 'Exam papers print without surprises.'],
+  m5s1v1: ['The print line shows what is waiting, so you can fix stuck prints.', 'You see why your page has not printed yet.'],
+  m5c0v0: ['Real tests show that devices really work.', 'You trust the printer because you tested it.'],
+  m6c0v0: ['Knowing free space helps you keep any device working well.', 'Your tablet always has room for school apps.']
 };
 
 </script>
@@ -1251,7 +1251,7 @@ function showAsk(){
       b.classList.add('right');
       const L = D.life && D.life['m' + S.m + (S.step === 'sit' ? 's' : 'c') + S.si + 'v' + (S.ver % vers.length)], lifeS = FAST ? .1 : 10;
       $('#aw', wrap).innerHTML = '<div class="why">💡 ' + (v.why || 'Correct!') + '</div>' +
-        (L ? '<div class="life"><div class="lh">🌍 WHY YOU NEED THIS</div><p>' + L[0] + '</p><div class="lh">📌 REAL LIFE</div><p>' + L[1] + '</p></div>' : '') +
+        (L ? '<div class="life"><div class="lh">🌍 WHY THIS IS IMPORTANT</div><p>' + L[0] + '</p><div class="lh">📌 REAL LIFE</div><p>' + L[1] + '</p></div>' : '') +
         '<div class="row" style="justify-content:flex-end;align-items:center;gap:12px;margin-top:12px">' + (L ? '<span class="rlab" id="llab">⏳ Read the real-life example… ' + Math.ceil(lifeS) + '</span>' : '') + '<button class="btn green" id="anext"' + (L ? ' disabled' : '') + '>Next ▶</button></div>';
       if (L) { let ll = Math.ceil(lifeS); const ltk = setInterval(() => { const l = $('#llab', wrap); if (!l || --ll <= 0) { clearInterval(ltk); if (l) { l.textContent = '✔ You can go on'; l.classList.add('go'); } const nb = $('#anext', wrap); if (nb) nb.disabled = false; return; } l.textContent = '⏳ Read the real-life example… ' + ll; }, FAST ? 100 : 1000); }
       $('#anext', wrap).scrollIntoView && $('#anext', wrap).scrollIntoView({ block: 'nearest' });
