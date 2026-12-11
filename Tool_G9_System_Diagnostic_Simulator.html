@@ -330,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111703',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111724',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -522,37 +522,37 @@ window.SIM = {
 
 // Real-life box after each correct answer — basic words only (students know no tech terms). [why you need this, real-life example]
 window.SIM.life = {
-m0s0v0: ['When everything is slow, the whole computer is tired, not just one app.', 'When everything at home feels slow, maybe too many people are using the Wi-Fi.'],
-  m0s0v1: ['When only one app is stuck, you can close just that app.', 'One game freezes on your phone, but your messages still work. Only the game is the problem.'],
-  m0s1v0: ['Switch to another app. If it works, only the first app is stuck.', 'One light does not turn on. You try another light: it works, so only the first bulb is broken.'],
-  m0s1v1: ['Closing a stuck app loses work you did not save. Save often!', 'If you close a game before saving, you start the level again.'],
-  m0c0v0: ['End task does not save for you. Save your work often.', 'Always save your homework every few minutes, just in case.'],
-  m1s0v0: ['The part near 100% is the one slowing everything down.', 'In a group project, if one person has too much work, everyone waits for them.'],
-  m1s0v1: ['If CPU is very high, the computer\'s brain is too busy.', 'If you try to do 5 homework subjects at once, you become slow at all of them.'],
-  m1s1v0: ['Sorting shows which app uses the most, so you close the right one.', 'Sorting your phone apps by battery use shows which app drains it.'],
-  m1s1v1: ['Look first, then change. Then you fix the right thing.', 'A mechanic checks the car first before changing parts.'],
-  m1c0v0: ['The Performance tab shows how busy each part is.', 'Like a fuel gauge in a car: you see how much is used.'],
-  m2s0v0: ['The easiest fix is often a loose cable. Check it first.', 'The TV does not turn on. First you check: is it plugged in?'],
-  m2s0v1: ['The yellow ⚠ shows which device has a problem.', 'A warning light in a car shows which part needs help.'],
-  m2s1v0: ['Device Manager lists every part the computer knows: mouse, keyboard, sound.', 'Like a class list: you can see every student who is there.'],
-  m2s1v1: ['A half-plugged cable can stop sound. Push it in and test.', 'A charger that is half in does not charge your phone.'],
-  m2c0v0: ['⚠ means the device has a problem.', 'A ⚠ sign on the road tells you to be careful.'],
-  m3s0v0: ['One stuck print can block all the others behind it.', 'One slow car on a one-lane road blocks all the cars behind it.'],
-  m3s0v1: ['Cancel the stuck print so the others can go.', 'Move the broken car, and the traffic moves again.'],
-  m3s1v0: ['A test page proves the printer really prints.', 'You test a pen on paper before the exam.'],
-  m3s1v1: ['No warning does not mean it works. Test it.', 'A bike can look fine but have a flat tyre. Ride it to know.'],
-  m3c0v0: ['The print queue is the waiting line for printing.', 'Like a line at the school canteen: everyone waits their turn.'],
-  m4s0v0: ['You can make words bigger so they are easy to read.', 'Zooming in on your phone makes small text easy to read.'],
-  m4s0v1: ['No sound is often the wrong speaker choice or low volume.', 'Your music plays in your headphones, not the speaker, because they are still connected.'],
-  m4s1v0: ['You can choose when the computer goes to sleep.', 'You set your phone screen to turn off after 1 minute or 5 minutes.'],
-  m4s1v1: ['You choose where the sound comes out: headphones or speakers.', 'On your phone you choose a Bluetooth speaker or the phone speaker.'],
-  m4c0v0: ['Text too small? Change the display size settings.', 'You change the font size on your phone to read better.'],
-  m5s0v0: ['If you change many things at once, you do not know which one fixed it.', 'If you take three medicines at once, you do not know which one helped.'],
-  m5s0v1: ['If a change did not help, undo it, then try the next idea.', 'You tried a new key in the lock. It did not work, so you try the next key.'],
-  m5s1v0: ['Test right after each change.', 'After tightening a bike seat, you sit on it to check.'],
-  m5s1v1: ['Change one thing, test it, then decide. It is slow but clear.', 'When cooking, you add a little salt and taste before adding more.'],
-  m5c0v0: ['Then you know exactly what fixed it, and can do it again next time.', 'You know exactly which key opens the door, so next time it is quick.'],
-  m6c0v0: ['The part near 100% is the problem. Fix that part first.', 'A full backpack is heavy. Take things out of it first.']
+m0s0v0: ['Knowing the difference between a slow computer and a stuck app helps you fix the right thing fast.', 'You stop restarting the whole computer when only one app was the problem.'],
+  m0s0v1: ['Closing only the stuck app lets you keep your other work.', 'Your game freezes, but your homework in Word stays open and safe.'],
+  m0s1v0: ['A quick test tells you where the problem is, so you do not waste time.', 'You fix the problem in 10 seconds instead of waiting for the teacher.'],
+  m0s1v1: ['Saving often protects your work when an app freezes.', 'Students who save often never lose a whole project.'],
+  m0c0v0: ['Saving your work regularly is the best protection against freezes.', 'If the power goes out, your saved work is still there.'],
+  m1s0v0: ['Finding what slows the computer helps you make it fast again.', 'You close the app using too much memory and the computer becomes fast.'],
+  m1s0v1: ['Knowing when the computer\'s brain is too busy helps you understand why it is slow.', 'You wait for a big update to finish instead of restarting again and again.'],
+  m1s1v0: ['Finding the heavy app lets you close the right one.', 'You close one big app instead of all your work.'],
+  m1s1v1: ['Checking first saves you from making useless changes.', 'You do not reinstall Windows when only one app was the problem.'],
+  m1c0v0: ['Task Manager shows how the computer is working, so you can solve problems yourself.', 'Many slow-computer problems are solved by students in a few clicks.'],
+  m2s0v0: ['Many device problems are just loose cables. Checking first saves lots of time.', 'A “broken” mouse was only unplugged.'],
+  m2s0v1: ['Device Manager shows which device has a problem, so you know what to fix.', 'You find the broken camera driver and fix it before an online class.'],
+  m2s1v0: ['Knowing where to see all devices helps you solve hardware problems.', 'You check your headphones, mouse and keyboard all in one place.'],
+  m2s1v1: ['Checking connections first fixes many problems without any tools.', 'Pushing the plug in fixes the sound.'],
+  m2c0v0: ['Warning signs help you find problems fast.', 'You see the ⚠ and know exactly which device to fix.'],
+  m3s0v0: ['Printers can stop because of one stuck job. Clearing it saves everyone\'s printing.', 'The whole class can print again after one stuck job is cancelled.'],
+  m3s0v1: ['Fixing the print line helps everybody, not just you.', 'Thirty pages print right after you cancel the stuck one.'],
+  m3s1v0: ['Testing the printer proves it works before people need it.', 'The teacher can print the exam without a surprise.'],
+  m3s1v1: ['Always test. Things can look fine but still not work.', 'A bike looks OK but has a flat tyre.'],
+  m3c0v0: ['Knowing the print line helps you fix printing problems yourself.', 'You fix your home printer without calling anyone.'],
+  m4s0v0: ['Display settings help everyone read the screen comfortably.', 'Your grandparents can read the computer after you make the text bigger.'],
+  m4s0v1: ['Sound settings fix many “no sound” problems without any repair.', 'The class video plays out loud after you choose the right speakers.'],
+  m4s1v0: ['Power settings save electricity and stop the computer sleeping too soon.', 'The computer stays awake during a long video lesson.'],
+  m4s1v1: ['Choosing the right sound device lets the right people hear.', 'Everyone hears your presentation through the speakers.'],
+  m4c0v0: ['Good settings make the computer easy and comfortable to use.', 'Right text size helps you read without hurting your eyes.'],
+  m5s0v0: ['Changing one thing at a time helps you learn what really fixes problems.', 'Next time, you know the exact fix right away.'],
+  m5s0v1: ['Undoing failed changes keeps the computer clean and working.', 'Nothing strange is left behind for the next user.'],
+  m5s1v0: ['Testing right away shows if your fix worked.', 'You know in seconds if the sound is back.'],
+  m5s1v1: ['Careful step-by-step fixing is how real technicians work.', 'IT workers follow these steps every day.'],
+  m5c0v0: ['Knowing exactly what fixed a problem makes you faster next time.', 'You fix the same problem in 10 seconds next month.'],
+  m6c0v0: ['Finding the busiest part helps you fix slow computers.', 'You close heavy apps and the computer is fast again.']
 };
 
 </script>
@@ -1252,7 +1252,7 @@ function showAsk(){
       b.classList.add('right');
       const L = D.life && D.life['m' + S.m + (S.step === 'sit' ? 's' : 'c') + S.si + 'v' + (S.ver % vers.length)], lifeS = FAST ? .1 : 10;
       $('#aw', wrap).innerHTML = '<div class="why">💡 ' + (v.why || 'Correct!') + '</div>' +
-        (L ? '<div class="life"><div class="lh">🌍 WHY YOU NEED THIS</div><p>' + L[0] + '</p><div class="lh">📌 REAL LIFE</div><p>' + L[1] + '</p></div>' : '') +
+        (L ? '<div class="life"><div class="lh">🌍 WHY THIS IS IMPORTANT</div><p>' + L[0] + '</p><div class="lh">📌 REAL LIFE</div><p>' + L[1] + '</p></div>' : '') +
         '<div class="row" style="justify-content:flex-end;align-items:center;gap:12px;margin-top:12px">' + (L ? '<span class="rlab" id="llab">⏳ Read the real-life example… ' + Math.ceil(lifeS) + '</span>' : '') + '<button class="btn green" id="anext"' + (L ? ' disabled' : '') + '>Next ▶</button></div>';
       if (L) { let ll = Math.ceil(lifeS); const ltk = setInterval(() => { const l = $('#llab', wrap); if (!l || --ll <= 0) { clearInterval(ltk); if (l) { l.textContent = '✔ You can go on'; l.classList.add('go'); } const nb = $('#anext', wrap); if (nb) nb.disabled = false; return; } l.textContent = '⏳ Read the real-life example… ' + ll; }, FAST ? 100 : 1000); }
       $('#anext', wrap).scrollIntoView && $('#anext', wrap).scrollIntoView({ block: 'nearest' });

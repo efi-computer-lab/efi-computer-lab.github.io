@@ -330,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111703',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111724',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -605,51 +605,51 @@ window.SIM = {
 
 // Real-life box after each correct answer — basic words only (students know no tech terms). [why you need this, real-life example]
 window.SIM.life = {
-m0s0v0: ['The screen has its own power button. A dark screen does not mean the computer is off.', 'At home the TV box can be on while the TV is off. You press the TV button.'],
-  m0s0v1: ['The computer and the screen turn on separately. Check each light.', 'You press the screen button and the picture comes.'],
-  m0s1v0: ['Headphones let you listen without bothering others.', 'On a bus you use headphones so other people are not bothered.'],
-  m0s1v1: ['The keyboard is for typing words and numbers.', 'You type your name, messages and homework with it.'],
-  m0c0v0: ['The CPU is the brain. It does the thinking.', 'Like your brain helps you think, the CPU helps the computer.'],
-  m1s0v0: ['Computers need a little time to turn on. Be patient.', 'A TV also needs a few seconds before the picture comes.'],
-  m1s0v1: ['The lock screen waits for you to sign in.', 'Your phone also shows the clock first, then you unlock it.'],
-  m1s1v0: ['The spinning circle means: please wait.', 'Like a loading circle on a video. Wait and it starts.'],
-  m1s1v1: ['“No signal” means the screen is on but the computer is off.', 'Turn on the computer and the picture comes.'],
-  m1c0v0: ['Windows runs the computer and opens apps.', 'Your phone also has something that runs it, like Android.'],
-  m2s0v0: ['The clock is always at the bottom right.', 'No phone? Look at the screen to see the time.'],
-  m2s0v1: ['Start is where all your apps are.', 'Like the home screen on a phone.'],
-  m2s1v0: ['The sound icon changes the volume quickly.', 'Like the volume buttons on a phone.'],
-  m2s1v1: ['The clock also shows today\'s date.', 'You need the date for your homework.'],
-  m2c0v0: ['The taskbar is the bar at the bottom. You use it every day.', 'Like the row of apps at the bottom of a phone.'],
-  m3s0v0: ['Search finds any app, even if you cannot see it.', 'Like searching for a friend\'s name in your contacts.'],
-  m3s0v1: ['Typing the name is the fastest way to find an app.', 'Type “Notepad” and it opens.'],
-  m3s1v0: ['The X button closes the app.', 'Like closing a book when you finish.'],
-  m3s1v1: ['Click an icon on the taskbar to open the app fast.', 'Like tapping an app on your phone.'],
-  m3c0v0: ['An app is a program that does a job.', 'Calculator does math, Paint lets you draw.'],
-  m4s0v0: ['Scale makes words and pictures bigger.', 'Like zooming in on a photo on your phone.'],
-  m4s0v1: ['The right setting makes the screen sharp, not blurry.', 'Like cleaning your glasses.'],
-  m4s1v0: ['Brighter screen = easier to see.', 'Near a sunny window, you make the screen brighter.'],
-  m4s1v1: ['A darker screen at night is better for your eyes.', 'Your phone screen at night is softer for your eyes.'],
-  m4c0v0: ['All screen settings are in one place: Settings › System › Display.', 'Like one remote control for the TV picture.'],
-  m5s0v0: ['The ✕ on the speaker means the sound is off.', 'Like the silent button on a phone.'],
-  m5s0v1: ['Choose where the sound comes out: speakers or headphones.', 'Music goes to your earphones, not the room.'],
-  m5s1v0: ['Turn the volume up when it is too quiet.', 'Like turning up the TV.'],
-  m5s1v1: ['A loose plug can stop the sound.', 'Push the plug in all the way.'],
-  m5c0v0: ['Check mute and volume first. It is the most common problem.', 'Most “no sound” problems are just mute.'],
-  m6s0v0: ['Sleep saves power and keeps your work open.', 'Like a short nap: you wake up and continue.'],
-  m6s0v1: ['Restart fixes small problems.', 'Like turning a phone off and on when it is slow.'],
-  m6s1v0: ['Shut down turns the computer fully off and saves electricity.', 'Like turning off the lights when you leave a room.'],
-  m6s1v1: ['Shut down when nobody will use it for a long time.', 'The school turns everything off for the weekend.'],
-  m6c0v0: ['Only Shut down turns it fully off.', 'Like turning off a TV at the wall.'],
-  m7s0v0: ['Save first, or your work is lost.', 'Save your game before you stop playing.'],
-  m7s0v1: ['Pulling the plug can break the computer. Wait.', 'Wait until the bus stops before getting off.'],
-  m7s1v0: ['Save and close your apps before shutting down.', 'Put your things away before leaving.'],
-  m7s1v1: ['Turn off the screen too. It still uses electricity.', 'Turn off the lamp when you leave.'],
-  m7c0v0: ['Holding the power button can lose your work.', 'Use Start › Power › Shut down instead.'],
-  m8s0v0: ['A black screen with the fan running is usually the screen.', 'You help your friend by pressing the screen button.'],
-  m8s0v1: ['The ✕ means no sound. Unmute to hear.', 'You help your friend turn the sound back on.'],
-  m8s1v0: ['Search in Start finds any app.', 'You show your friend how to search.'],
-  m8s1v1: ['Sleep is best for short breaks.', 'Your friend\'s work stays safe during the break.'],
-  m8c0v0: ['This order keeps your work safe and saves energy.', 'Do it every day at school and at home.']
+m0s0v0: ['Knowing the parts of a computer helps you fix simple problems yourself.', 'You turn on the screen yourself instead of waiting for the teacher.'],
+  m0s0v1: ['Each part has its own job and its own power button.', 'You know which button to press when something is off.'],
+  m0s1v0: ['Using the right part for each job makes you a better computer user.', 'You listen quietly with headphones and do not disturb others.'],
+  m0s1v1: ['The keyboard is how you write on a computer.', 'You type stories, messages and homework.'],
+  m0c0v0: ['The CPU is the brain that makes the computer work.', 'A faster brain means a faster computer.'],
+  m1s0v0: ['Turning on a computer the right way helps it work well.', 'Your computer starts without problems.'],
+  m1s0v1: ['Signing in opens your own space on the computer.', 'Your files and settings are ready for you.'],
+  m1s1v0: ['Being patient while the computer starts avoids problems.', 'The computer starts properly when you wait.'],
+  m1s1v1: ['Knowing what screen messages mean helps you fix problems.', 'You turn on the computer when the screen says “No signal”.'],
+  m1c0v0: ['Windows lets you use all the apps on your computer.', 'You can draw, write and learn with apps.'],
+  m2s0v0: ['The taskbar helps you find important things quickly.', 'You see the time without looking for a clock.'],
+  m2s0v1: ['Start opens every app on your computer.', 'You find Paint, games and learning apps.'],
+  m2s1v0: ['Changing volume quickly helps in class.', 'You turn down a loud video at once.'],
+  m2s1v1: ['The taskbar shows the date for your work.', 'You write the right date on your homework.'],
+  m2c0v0: ['The taskbar is your home base on the computer.', 'You use it every day at school and at home.'],
+  m3s0v0: ['Search helps you find any app fast.', 'You open the app you need in seconds.'],
+  m3s0v1: ['Knowing how to search makes you faster on any computer.', 'Any computer, any app: just type its name.'],
+  m3s1v0: ['Closing apps you finished keeps the computer tidy and fast.', 'Your computer works faster with fewer apps open.'],
+  m3s1v1: ['The taskbar opens your favorite apps in one click.', 'You start working faster.'],
+  m3c0v0: ['Apps help you do different jobs on the computer.', 'Calculator for math, Paint for art.'],
+  m4s0v0: ['Good screen settings help you read easily.', 'Bigger text is easier on your eyes.'],
+  m4s0v1: ['The right settings make the screen clear.', 'A sharp screen does not hurt your eyes.'],
+  m4s1v0: ['Brightness helps you see the screen well.', 'You can see the screen even in a bright room.'],
+  m4s1v1: ['Lower brightness protects your eyes at night.', 'Your eyes do not hurt before bed.'],
+  m4c0v0: ['Knowing where display settings are helps you fix the screen yourself.', 'You make the screen comfortable for you.'],
+  m5s0v0: ['Sound settings help you fix “no sound” yourself.', 'You hear your video without asking for help.'],
+  m5s0v1: ['Choosing where sound goes lets you listen privately.', 'Only you hear the video in your headphones.'],
+  m5s1v0: ['The right volume helps you hear clearly.', 'You can hear the lesson video well.'],
+  m5s1v1: ['Checking the plug fixes many sound problems.', 'Your headphones work again.'],
+  m5c0v0: ['Checking simple things first fixes most problems fast.', 'You fix the sound in seconds.'],
+  m6s0v0: ['Sleep saves electricity and keeps your work ready.', 'Your work is waiting for you after lunch.'],
+  m6s0v1: ['Restarting fixes many small computer problems.', 'A slow computer is fast again after a restart.'],
+  m6s1v0: ['Shutting down saves electricity and helps the computer rest.', 'The school saves money on electricity.'],
+  m6s1v1: ['Shutting down for long breaks saves energy.', 'Computers are off for the weekend, saving power.'],
+  m6c0v0: ['Knowing the power options helps you use the computer correctly.', 'You choose the right option every time.'],
+  m7s0v0: ['Saving before shutting down protects your work.', 'Your story is still there next week.'],
+  m7s0v1: ['Shutting down properly keeps the computer healthy.', 'The computer starts normally next time.'],
+  m7s1v0: ['Closing apps before shutting down keeps your files safe.', 'Nothing is lost or broken.'],
+  m7s1v1: ['Turning off the screen saves electricity.', 'The school saves energy every day.'],
+  m7c0v0: ['Proper shutdown protects your files and the computer.', 'The computer works well for many years.'],
+  m8s0v0: ['Knowing simple fixes lets you help your classmates.', 'You become the class computer helper.'],
+  m8s0v1: ['Simple sound fixes help everyone in class.', 'Your friend can hear the lesson again.'],
+  m8s1v0: ['Search helps anyone find any app.', 'You teach your friend a useful skill.'],
+  m8s1v1: ['Sleep is best for short breaks.', 'Your friend\'s work stays ready.'],
+  m8c0v0: ['Good habits keep your work safe and save energy.', 'Do this every day at school and at home.']
 };
 
 </script>
@@ -1349,7 +1349,7 @@ function showAsk(){
       b.classList.add('right');
       const L = D.life && D.life['m' + S.m + (S.step === 'sit' ? 's' : 'c') + S.si + 'v' + (S.ver % vers.length)], lifeS = FAST ? .1 : 10;
       $('#aw', wrap).innerHTML = '<div class="why">💡 ' + (v.why || 'Correct!') + '</div>' +
-        (L ? '<div class="life"><div class="lh">🌍 WHY YOU NEED THIS</div><p>' + L[0] + '</p><div class="lh">📌 REAL LIFE</div><p>' + L[1] + '</p></div>' : '') +
+        (L ? '<div class="life"><div class="lh">🌍 WHY THIS IS IMPORTANT</div><p>' + L[0] + '</p><div class="lh">📌 REAL LIFE</div><p>' + L[1] + '</p></div>' : '') +
         '<div class="row" style="justify-content:flex-end;align-items:center;gap:12px;margin-top:12px">' + (L ? '<span class="rlab" id="llab">⏳ Read the real-life example… ' + Math.ceil(lifeS) + '</span>' : '') + '<button class="btn green" id="anext"' + (L ? ' disabled' : '') + '>Next ▶</button></div>';
       if (L) { let ll = Math.ceil(lifeS); const ltk = setInterval(() => { const l = $('#llab', wrap); if (!l || --ll <= 0) { clearInterval(ltk); if (l) { l.textContent = '✔ You can go on'; l.classList.add('go'); } const nb = $('#anext', wrap); if (nb) nb.disabled = false; return; } l.textContent = '⏳ Read the real-life example… ' + ll; }, FAST ? 100 : 1000); }
       $('#anext', wrap).scrollIntoView && $('#anext', wrap).scrollIntoView({ block: 'nearest' });
