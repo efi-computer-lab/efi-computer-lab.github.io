@@ -116,6 +116,8 @@ g.glow{animation:glowsvg 1s infinite}
 .rlab{font-weight:800;color:#9a6b00;margin-bottom:4px}.rlab.go{color:#13894a}
 .readc{max-height:100%;overflow:auto}.readc{width:min(900px,100%)}.readc .tips{display:grid;grid-template-columns:1fr 1fr;gap:8px}.readc .tips li{font-size:15px;padding:9px 12px}
 .why{margin-top:12px;background:#f3f6fd;border-radius:12px;padding:10px 14px;font-weight:600}
+#anext:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
+.life{margin-top:10px;background:#eafaf1;border:2px solid #9be0b8;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.45}.life .lh{font-weight:900;color:#13894a;font-size:12.5px;letter-spacing:.5px;margin:2px 0 3px}.life p{margin:0 0 8px}.life p:last-child{margin:0}
 /* screens */
 .full{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 30% 10%,#25397a,#0b1226 75%)}
 .full.dim{background:rgba(8,12,28,.82)}
@@ -328,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111454',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111656',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -599,6 +601,55 @@ window.SIM = {
           options: [{ t: 'Sleep', icon: '🌙' }, { t: 'Shut down', icon: '⏻', no: 'Shut down closes all the work.' }, { t: 'Pull the plug', icon: '🔌', no: 'Never pull the plug.' }], why: 'Sleep keeps work open for a short break.' } ] }],
       checks: [{ q: 'Which order is <b>right</b> at the end of the day?', answer: 0, options: [{ t: 'Save → close apps → Shut down → monitor off', icon: '✅' }, { t: 'Monitor off → pull the plug', icon: '🔌', no: 'Never pull the plug.' }, { t: 'Shut down → then save your work', icon: '💾', no: 'After shut down it is too late to save.' }], why: 'Save first, close, Shut down, then the monitor.' }] }
   ]
+};
+
+// Real-life box after each correct answer — [why you need this, real-life example]
+window.SIM.life = {
+  m0s0v0: ['The monitor has its own power button. A dark screen does not always mean the computer is off.', 'At home the screen is black but you hear the fan. You press the monitor button and everything is there.'],
+  m0s0v1: ['The tower and the monitor turn on separately. Check each light.', 'In the lab the tower light is green but the screen is black. One press on the monitor button fixes it.'],
+  m0s1v0: ['Headphones let you listen without disturbing others.', 'In a library or on a bus, you use headphones so other people are not bothered.'],
+  m0s1v1: ['The keyboard is for typing words and numbers.', 'You type your name, homework and messages with the keyboard every day.'],
+  m0c0v0: ['The CPU is the brain. It does all the thinking for the computer.', 'When people buy a computer, they ask how fast the CPU is, because a faster brain means a faster PC.'],
+  m1s0v0: ['Computers and monitors need a little time to turn on. Be patient.', 'At home you press the power button and wait for the screen, instead of pressing it again and again.'],
+  m1s0v1: ['The lock screen is waiting for you to sign in.', 'On a laptop or phone, you see the clock first, then sign in to start.'],
+  m1s1v0: ['The spinning circle means Windows is starting. Do not press anything; wait.', 'Pressing buttons during start-up can make it slower or cause problems.'],
+  m1s1v1: ['“No signal” means the monitor is on but the computer is not sending a picture.', 'In the lab the screen says “No signal”. You turn on the tower and the picture comes.'],
+  m1c0v0: ['Windows is the main software. It lets you open and use apps.', 'Phones have software like this too (Android or iOS). It runs the device.'],
+  m2s0v0: ['The clock on the taskbar always shows the time.', 'In class without a phone, you check the time at the bottom right of the screen.'],
+  m2s0v1: ['Start is where you find all your apps.', 'At home or at school, Start opens Paint, Calculator and games.'],
+  m2s1v0: ['The sound icon changes the volume fast.', 'A video is too loud in class. You click the sound icon and turn it down.'],
+  m2s1v1: ['The taskbar clock also shows today\'s date.', 'You need the date for your homework header and find it on the taskbar.'],
+  m2c0v0: ['The taskbar is the bar at the bottom. You use it every day.', 'Every Windows computer has a taskbar at school, at home and in offices.'],
+  m3s0v0: ['Search finds any app, even if you cannot see it.', 'You need Paint for art class. You type “Paint” in Start and open it.'],
+  m3s0v1: ['Typing the app name in Start is the fastest way to find it.', 'You type “Notepad” and it opens in 2 seconds.'],
+  m3s1v0: ['The X button closes the app when you are done.', 'You close Calculator after your math homework with the X.'],
+  m3s1v1: ['Taskbar icons open apps with one click.', 'You click the Edge icon to open the browser fast.'],
+  m3c0v0: ['Apps (programs) do jobs for you: draw, write, calculate.', 'Calculator helps with math, Paint helps with drawing.'],
+  m4s0v0: ['Scale makes words and icons bigger so you can read them.', 'Your grandparent cannot read the small text. Bigger scale helps them.'],
+  m4s0v1: ['The Recommended resolution makes the screen sharp.', 'A blurry screen hurts your eyes. The right resolution makes it clear.'],
+  m4s1v0: ['Brightness up makes a dark screen easier to see.', 'Near a sunny window you raise the brightness to see the screen.'],
+  m4s1v1: ['Lower brightness at night protects your eyes.', 'Before bed you lower the brightness so your eyes do not hurt.'],
+  m4c0v0: ['All display settings are in one place: Settings › System › Display.', 'At home you can change brightness and size in the same Display page.'],
+  m5s0v0: ['The ✕ on the speaker icon means the sound is muted (off).', 'A video has no sound. You see the ✕, unmute it, and the sound comes back.'],
+  m5s0v1: ['The computer can send sound to speakers or headphones. Pick the right one.', 'In class the sound comes from the speakers. You switch the output to Headphones so nobody else hears.'],
+  m5s1v0: ['Turn the volume up when it is too quiet.', 'A video lesson is very quiet, so you turn the volume up.'],
+  m5s1v1: ['A loose plug is a common reason for no sound.', 'You push the headphone plug in all the way and the music plays.'],
+  m5c0v0: ['Check mute and volume first. They are the most common problems.', 'Nine times out of ten, “no sound” is just mute or very low volume.'],
+  m6s0v0: ['Sleep saves power and keeps your work open for later.', 'You go to lunch. The PC sleeps, and when you come back your work is still open.'],
+  m6s0v1: ['Restart helps the computer start fresh and fixes small problems.', 'After an update, the PC is slow. Restart makes it fast again.'],
+  m6s1v0: ['Shut down turns the PC fully off. It saves electricity at the end of the day.', 'At home you shut down the PC before bed.'],
+  m6s1v1: ['Shut down is the right choice when nobody will use the PC for a long time.', 'The school turns off all PCs for the weekend to save energy.'],
+  m6c0v0: ['Shut down is the only choice that turns the PC fully off.', 'Before you travel, you shut down your laptop to save the battery.'],
+  m7s0v0: ['Save first, or your work is lost when the PC turns off.', 'You save your story before going home, so it is there next week.'],
+  m7s0v1: ['Pulling the plug can break files. Wait until it is fully off.', 'A student pulled the plug and the PC would not start next class.'],
+  m7s1v0: ['Save and close your apps before shutting down.', 'You save Paint and Notepad, then shut down. Nothing is lost.'],
+  m7s1v1: ['Turn off the monitor too. It still uses power.', 'At the end of the day you turn off the monitor to save electricity.'],
+  m7c0v0: ['Holding the power button can lose your work and break files.', 'Use Start › Power › Shut down. Hold the power button only if the PC is totally stuck.'],
+  m8s0v0: ['A black screen with the fan running is usually just the monitor.', 'You help your friend by pressing the monitor button. Now you are the class helper!'],
+  m8s0v1: ['The ✕ on the speaker means muted. Unmute to hear.', 'Your friend cannot hear the video. You click the sound icon and unmute it.'],
+  m8s1v0: ['Search in Start finds any app.', 'Your friend needs Calculator. You show them how to type it in Start.'],
+  m8s1v1: ['Sleep is best for short breaks.', 'Your friend goes for a break, and Sleep keeps their work safe and open.'],
+  m8c0v0: ['This order keeps work safe and saves energy every day.', 'Every evening: save → close → shut down → monitor off. Good habits at school and at home.']
 };
 
 </script>
@@ -1296,7 +1347,12 @@ function showAsk(){
     if (i === v.answer) {
       setItem(id, 1); S.ok++; wrongStreak = 0; fastStreak = 0; pauseLvl = 0; save(); good(); drawTop(); yay('✓ Correct answer!');
       b.classList.add('right');
-      $('#aw', wrap).innerHTML = '<div class="why">💡 ' + (v.why || 'Correct!') + '</div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn green" id="anext">Next ▶</button></div>';
+      const L = D.life && D.life['m' + S.m + (S.step === 'sit' ? 's' : 'c') + S.si + 'v' + (S.ver % vers.length)], lifeS = FAST ? .1 : 10;
+      $('#aw', wrap).innerHTML = '<div class="why">💡 ' + (v.why || 'Correct!') + '</div>' +
+        (L ? '<div class="life"><div class="lh">🌍 WHY YOU NEED THIS</div><p>' + L[0] + '</p><div class="lh">📌 REAL LIFE</div><p>' + L[1] + '</p></div>' : '') +
+        '<div class="row" style="justify-content:flex-end;align-items:center;gap:12px;margin-top:12px">' + (L ? '<span class="rlab" id="llab">⏳ Read the real-life example… ' + Math.ceil(lifeS) + '</span>' : '') + '<button class="btn green" id="anext"' + (L ? ' disabled' : '') + '>Next ▶</button></div>';
+      if (L) { let ll = Math.ceil(lifeS); const ltk = setInterval(() => { const l = $('#llab', wrap); if (!l || --ll <= 0) { clearInterval(ltk); if (l) { l.textContent = '✔ You can go on'; l.classList.add('go'); } const nb = $('#anext', wrap); if (nb) nb.disabled = false; return; } l.textContent = '⏳ Read the real-life example… ' + ll; }, FAST ? 100 : 1000); }
+      $('#anext', wrap).scrollIntoView && $('#anext', wrap).scrollIntoView({ block: 'nearest' });
       $('#anext', wrap).onclick = () => { wrap.remove(); const arr = S.step === 'sit' ? mis().sits : mis().checks; if (S.si + 1 < arr.length) { S.si++; S.ver = 0; save(); render(); } else nextPhase(); };
       return;
     }

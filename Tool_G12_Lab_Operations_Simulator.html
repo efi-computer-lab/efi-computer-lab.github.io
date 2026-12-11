@@ -116,6 +116,8 @@ g.glow{animation:glowsvg 1s infinite}
 .rlab{font-weight:800;color:#9a6b00;margin-bottom:4px}.rlab.go{color:#13894a}
 .readc{max-height:100%;overflow:auto}.readc{width:min(900px,100%)}.readc .tips{display:grid;grid-template-columns:1fr 1fr;gap:8px}.readc .tips li{font-size:15px;padding:9px 12px}
 .why{margin-top:12px;background:#f3f6fd;border-radius:12px;padding:10px 14px;font-weight:600}
+#anext:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
+.life{margin-top:10px;background:#eafaf1;border:2px solid #9be0b8;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.45}.life .lh{font-weight:900;color:#13894a;font-size:12.5px;letter-spacing:.5px;margin:2px 0 3px}.life p{margin:0 0 8px}.life p:last-child{margin:0}
 /* screens */
 .full{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 30% 10%,#25397a,#0b1226 75%)}
 .full.dim{background:rgba(8,12,28,.82)}
@@ -328,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111454',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111656',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -490,6 +492,41 @@ window.SIM = {
         steps: CMD.concat([RUN('ipconfig', '', 'Show the IPv4 address and default gateway.'), RUN('ping 192.168.1.1', '', 'Test if the gateway replies.'), RUN('dir Projects', '', 'List what is inside the Projects folder.')]) },
       checks: [{ q: 'Which command lists files without deleting anything?', answer: 0, options: [O('dir', '📁'), O('ping', '📶', 'ping tests a reply.'), O('ipconfig', '🌐', 'Network info.')], why: 'dir only lists.' }] }
   ]
+};
+
+// Real-life box after each correct answer (key: m<mission> s<situation>|c<check> v<version>) — [why you need this, real-life example]
+window.SIM.life = {
+  m0s0v0: ['Every command tool waits for <b>Enter</b>. IT staff, programmers and engineers type commands every day.', 'You type a command on a school server and wait… nothing happens for 5 minutes, because you never pressed Enter. Knowing this saves you time and panic.'],
+  m0s0v1: ['Computers do exactly what you type, letter by letter. One wrong letter and the command fails.', 'A technician types <b>ipconfg</b> on a customer\'s PC, gets “is not recognized” and thinks Windows is broken. The real problem was one missing letter.'],
+  m0s1v0: ['Commands let you check and fix a PC much faster than clicking through many windows. Many IT jobs use them.', 'At an internship, your boss says “run a command to get the PC\'s address.” If you know what a command is, you can do it in 5 seconds.'],
+  m0s1v1: ['Command Prompt is on every Windows PC: at school, at home and in every office. You can always find it with search.', 'A help-desk worker on the phone tells you: “Open cmd.” You search <b>cmd</b> and open it, and they can help you fix your internet.'],
+  m0c0v0: ['Pressing Enter is the moment the computer starts the work. Until then you can still fix a typo.', 'You type a long command, see a mistake before pressing Enter, and fix it. Nothing bad happened because it had not run yet.'],
+  m1s0v0: ['The <b>default gateway</b> is your router: the door from your PC to the internet. If the door is closed, nothing online works.', 'At home the Wi-Fi is “connected” but no websites open. You run ipconfig, find the gateway 192.168.1.1, and know which box to check and restart: the router.'],
+  m1s0v1: ['<b>ipconfig /all</b> shows the deep details: DHCP (who gave the PC its address), DNS servers and the network card\'s physical address.', 'The school IT team asks: “Is your laptop getting its address from DHCP?” You run <b>ipconfig /all</b>, read “DHCP Enabled: Yes”, and tell them in one minute.'],
+  m1s1v0: ['<b>ipconfig</b> is usually the first command a technician runs when “the internet is not working”. It shows if the PC even has an address.', 'Your PC shows an address like 169.254.x.x. That means it never got a real address from the router, so the problem is the network, not the website.'],
+  m1s1v1: ['Without a gateway a PC can talk only to devices in the same room. The gateway lets it reach the internet and other buildings.', 'The printer in your room works, but Google does not open. The local network is fine; the gateway (router) side is the problem.'],
+  m1c0v0: ['Knowing the gateway is the router tells you which device to check when the internet is down.', 'A café\'s Wi-Fi stops working. The staff restart the router (the gateway) and the internet comes back for everyone.'],
+  m2s0v0: ['<b>ping</b> is the fastest way to test if another device answers you. Network technicians use it every day.', 'Before calling the internet company, you ping your router. If it replies, your PC and cable are fine and the problem is further out.'],
+  m2s0v1: ['“Lost = 0” means every test message came back. The connection to that device is healthy.', 'Your online game lags. You ping the router and see 0% loss, so the problem is not your home network; maybe the game server is busy.'],
+  m2s1v0: ['“Request timed out” means no answer came back. Now you know where to look: the cable, Wi-Fi or the router.', 'A lab PC cannot reach the internet. Ping times out, you find the network cable unplugged at the back, plug it in, and the replies come back.'],
+  m2s1v1: ['Test step by step, nearest first. The gateway is the first step out of the PC, so ping it first.', 'If the gateway replies but websites do not open, you know the PC side is fine. You report “the router\'s internet line is down” instead of guessing.'],
+  m2c0v0: ['A reply proves the two devices can talk. That is real proof, not a guess.', 'The teacher asks “Is the lab network up?” You ping the gateway, see “Reply from 192.168.1.1”, and answer “Yes, it answers.”'],
+  m3s0v0: ['<b>dir</b> shows what is in a folder, even on computers with no File Explorer (like servers).', 'On a school server with only a command window, you type <b>dir</b> to see if the backup files are really there.'],
+  m3s0v1: ['dir + a folder name looks inside without opening it. It is quick when you check many folders.', 'Your group says “I saved it in Projects!” You type <b>dir Projects</b> and see in 2 seconds whether the file is really there.'],
+  m3s1v0: ['<b>dir /w</b> shows many names on one screen, so long lists are easier to scan.', 'A folder has 200 photos. The normal list scrolls away; <b>dir /w</b> puts them in columns so you can find the one you need.'],
+  m3s1v1: ['Knowing which commands are safe stops you from being afraid of them and from making mistakes. dir only looks; it never deletes.', 'You can safely run dir on your teacher\'s PC to find a file, because it changes nothing.'],
+  m3c0v0: ['“Directory” is the word used in commands, servers and job manuals. It just means folder.', 'A job guide says “Save the report in the Reports directory.” You know it means the Reports folder.'],
+  m4s0v0: ['“It is broken” cannot be fixed. Good questions turn a complaint into a problem you can test.', 'A customer says “my laptop is broken.” You ask: what were you doing, when did it start, what did the message say? It was only a full disk.'],
+  m4s0v1: ['The exact error message can be searched online and tells experts exactly what failed.', 'You copy the exact error “0x80070005” into a search and find the fix in minutes. “It said some error” would find nothing.'],
+  m4s1v0: ['A problem is fixed only when the same steps work again. Otherwise it may come back tomorrow.', 'You fixed printing, so you repeat the exact print the teacher tried that failed. It works, so you can close the ticket with proof.'],
+  m4s1v1: ['Records show everything that was tried, so the next person does not repeat it or miss a clue.', 'The problem comes back next month. Your notes say what you changed and undid, so the next technician fixes it in 10 minutes.'],
+  m4c0v0: ['A test you can repeat lets you prove the problem and prove the fix.', 'The user says “it crashes when I open big Excel files.” You open a big file, see the crash yourself, and later check the fix the same way.'],
+  m5s0v0: ['Results written every week show slow changes you would never notice in one day.', 'Your notes show the free space dropping 5 GB every week. You clean the drive before it is full and stops the class.'],
+  m5s0v1: ['When each check has one named person, nothing is forgotten. “Everyone” often means “no one”.', 'In an office, Mai checks printers and Tom checks updates every Friday. Nobody thinks someone else did it.'],
+  m5s1v0: ['Updates close security holes. Missing updates are one of the most common ways computers get attacked.', 'A school that skipped updates was hit by a virus that a free update would have blocked.'],
+  m5s1v1: ['Printers, mice and headsets break quietly. Finding it on Friday is better than in the middle of an exam.', 'You test the lab printer each week and find a paper jam before the teacher needs to print 30 tests.'],
+  m5c0v0: ['A full drive stops updates, saving and even Windows itself. Checking free space prevents that.', 'A lab PC with 0 GB free cannot save a student\'s project. The weekly check catches it when there are still 10 GB.'],
+  m6c0v0: ['Safe commands like dir let you look around a computer without any risk of losing data.', 'On your first IT job you are nervous to touch a server. You use dir to look first, then decide what to do.']
 };
 
 </script>
@@ -1187,7 +1224,12 @@ function showAsk(){
     if (i === v.answer) {
       setItem(id, 1); S.ok++; wrongStreak = 0; fastStreak = 0; pauseLvl = 0; save(); good(); drawTop(); yay('✓ Correct answer!');
       b.classList.add('right');
-      $('#aw', wrap).innerHTML = '<div class="why">💡 ' + (v.why || 'Correct!') + '</div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn green" id="anext">Next ▶</button></div>';
+      const L = D.life && D.life['m' + S.m + (S.step === 'sit' ? 's' : 'c') + S.si + 'v' + (S.ver % vers.length)], lifeS = FAST ? .1 : 10;
+      $('#aw', wrap).innerHTML = '<div class="why">💡 ' + (v.why || 'Correct!') + '</div>' +
+        (L ? '<div class="life"><div class="lh">🌍 WHY YOU NEED THIS</div><p>' + L[0] + '</p><div class="lh">📌 REAL LIFE</div><p>' + L[1] + '</p></div>' : '') +
+        '<div class="row" style="justify-content:flex-end;align-items:center;gap:12px;margin-top:12px">' + (L ? '<span class="rlab" id="llab">⏳ Read the real-life example… ' + Math.ceil(lifeS) + '</span>' : '') + '<button class="btn green" id="anext"' + (L ? ' disabled' : '') + '>Next ▶</button></div>';
+      if (L) { let ll = Math.ceil(lifeS); const ltk = setInterval(() => { const l = $('#llab', wrap); if (!l || --ll <= 0) { clearInterval(ltk); if (l) { l.textContent = '✔ You can go on'; l.classList.add('go'); } const nb = $('#anext', wrap); if (nb) nb.disabled = false; return; } l.textContent = '⏳ Read the real-life example… ' + ll; }, FAST ? 100 : 1000); }
+      $('#anext', wrap).scrollIntoView && $('#anext', wrap).scrollIntoView({ block: 'nearest' });
       $('#anext', wrap).onclick = () => { wrap.remove(); const arr = S.step === 'sit' ? mis().sits : mis().checks; if (S.si + 1 < arr.length) { S.si++; S.ver = 0; save(); render(); } else nextPhase(); };
       return;
     }

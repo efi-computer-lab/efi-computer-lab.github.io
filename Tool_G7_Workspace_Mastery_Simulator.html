@@ -116,6 +116,8 @@ g.glow{animation:glowsvg 1s infinite}
 .rlab{font-weight:800;color:#9a6b00;margin-bottom:4px}.rlab.go{color:#13894a}
 .readc{max-height:100%;overflow:auto}.readc{width:min(900px,100%)}.readc .tips{display:grid;grid-template-columns:1fr 1fr;gap:8px}.readc .tips li{font-size:15px;padding:9px 12px}
 .why{margin-top:12px;background:#f3f6fd;border-radius:12px;padding:10px 14px;font-weight:600}
+#anext:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
+.life{margin-top:10px;background:#eafaf1;border:2px solid #9be0b8;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.45}.life .lh{font-weight:900;color:#13894a;font-size:12.5px;letter-spacing:.5px;margin:2px 0 3px}.life p{margin:0 0 8px}.life p:last-child{margin:0}
 /* screens */
 .full{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 30% 10%,#25397a,#0b1226 75%)}
 .full.dim{background:rgba(8,12,28,.82)}
@@ -328,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111454',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111656',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -517,6 +519,41 @@ window.SIM = {
           { t: 'usr-signout', say: 'Sign out.', ask: 'End your session.', hint: 'Not Lock.', no: 'Lock only pauses.' } ] },
       checks: [{ q: 'Which one keeps your apps open while you take a short break?', answer: 0, options: [O('Lock', '🔒'), O('Sign out', '🚪', 'Sign out closes all apps.'), O('Close every app', '✕', 'Then they are not open.')], why: 'Lock pauses the session.' }] }
   ]
+};
+
+// Real-life box after each correct answer — [why you need this, real-life example]
+window.SIM.life = {
+  m0s0v0: ['Lock keeps your work open but hides it. Nobody can read or change your work while you are away.', 'In an office, workers lock their PC before going for coffee so nobody can read their emails.'],
+  m0s0v1: ['Sign out closes your session, so the next person cannot use your account.', 'You forget to sign out in the lab. The next student could open your Google account and send messages as you.'],
+  m0s1v0: ['Your account is your identity. What happens in it is your responsibility.', 'If a classmate posts something bad from your account, everyone thinks you did it.'],
+  m0s1v1: ['A PIN or password is like the key to your house. Never share it, even with friends.', 'A “best friend” used a shared password to read private messages after a fight.'],
+  m0c0v0: ['Your session starts when you sign in. From then on, the PC knows it is you.', 'At an internet café you sign in, and everything you do now is linked to your account.'],
+  m1s0v0: ['Minimize hides a window but keeps it running, like music playing in the background.', 'You minimize Spotify and keep listening while you do homework in Word.'],
+  m1s0v1: ['Restore Down makes a full-screen window smaller, so you can see other things.', 'You restore down the browser to see the teacher\'s instructions next to it.'],
+  m1s1v0: ['Minimized windows wait on the taskbar. Click the icon to bring them back.', 'Your essay “disappeared”. It was only minimized; one click on the taskbar brings it back.'],
+  m1s1v1: ['Save before closing, or your work is lost.', 'You close Word without saving and lose a whole page. Saving first takes one second.'],
+  m1c0v0: ['Moving windows helps you arrange your screen the way you like.', 'You drag the calculator to the side so you can see your math worksheet.'],
+  m2s0v0: ['Snap Assist helps you fill the other half of the screen fast.', 'You snap Word left and Snap Assist offers Edge for the right. Research and writing side by side.'],
+  m2s0v1: ['Two windows side by side means no more switching back and forth.', 'You read the instructions on the left and write your answers on the right.'],
+  m2s1v0: ['Task View shows all your windows at once.', 'With many tabs and apps open, Task View helps you find the one you need fast.'],
+  m2s1v1: ['Task View is faster than closing windows to find the one you need.', 'In an online class, you find the meeting window in Task View in 2 seconds.'],
+  m2c0v0: ['Snap Assist saves time when you work with two apps.', 'Office workers snap email and the calendar side by side every day.'],
+  m3s0v0: ['A shortcut is only a link. Deleting it does not delete the app.', 'You delete a game shortcut by mistake. The game is still installed; open it from Start.'],
+  m3s0v1: ['The app is the real program. Shortcuts just point to it.', 'Knowing this stops you from re-installing an app that was never gone.'],
+  m3s1v0: ['Start search finds any app, even with no shortcut.', 'The Paint icon is gone from the desktop. You type “Paint” in Start and keep working.'],
+  m3s1v1: ['Installed apps shows every program really installed on the PC.', 'A teacher asks if the lab has Scratch. You check Installed apps and answer for sure.'],
+  m3c0v0: ['The ↗ arrow tells you it is safe to delete that icon: it is only a link.', 'You clean a messy desktop by removing shortcuts; the apps stay installed.'],
+  m4s0v0: ['Random “free installers” often hide viruses or adware. Use the official or school source.', 'A student installs a “free game” from a random site and the PC fills with pop-up ads.'],
+  m4s0v1: ['Installers often add extra toolbars or apps. Untick what you do not need.', 'You leave the box ticked and your browser home page changes to an ad page.'],
+  m4s1v0: ['The admin prompt protects the whole PC. Only the teacher (admin) should approve installs.', 'At work, IT approves software installs, so nobody adds unsafe apps to company PCs.'],
+  m4s1v1: ['A surprise admin prompt can be malware asking for power. Say No and tell the teacher.', 'A pop-up asks for admin rights while you watch videos. You click No and the teacher removes a bad browser add-on.'],
+  m4c0v0: ['Admin changes affect every user. That is why they need permission.', 'If one student could change everything, the next class might find a broken PC.'],
+  m5s0v0: ['Save, close, sign out: your work is safe and your account is closed.', 'At the end of the class you save your story, close Notepad and sign out. Next week it is still there.'],
+  m5s0v1: ['Signing out leaves a clean PC for the next student.', 'The next class sits down and sees the sign-in screen, not your open files.'],
+  m5s1v0: ['Lock only pauses. Sign out ends everything.', 'You lock for a short break and come back to find everything just as you left it.'],
+  m5s1v1: ['Sign out closes all your apps. Save first.', 'You sign out without saving and your drawing in Paint is lost.'],
+  m5c0v0: ['This order protects your work and your account every time.', 'In offices, workers save, close and sign out every evening, so nothing is lost or seen by others.'],
+  m6c0v0: ['Lock is perfect for short breaks: your apps stay open and safe.', 'You lock your PC before getting water, and nobody can touch your work.']
 };
 
 </script>
@@ -1214,7 +1251,12 @@ function showAsk(){
     if (i === v.answer) {
       setItem(id, 1); S.ok++; wrongStreak = 0; fastStreak = 0; pauseLvl = 0; save(); good(); drawTop(); yay('✓ Correct answer!');
       b.classList.add('right');
-      $('#aw', wrap).innerHTML = '<div class="why">💡 ' + (v.why || 'Correct!') + '</div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn green" id="anext">Next ▶</button></div>';
+      const L = D.life && D.life['m' + S.m + (S.step === 'sit' ? 's' : 'c') + S.si + 'v' + (S.ver % vers.length)], lifeS = FAST ? .1 : 10;
+      $('#aw', wrap).innerHTML = '<div class="why">💡 ' + (v.why || 'Correct!') + '</div>' +
+        (L ? '<div class="life"><div class="lh">🌍 WHY YOU NEED THIS</div><p>' + L[0] + '</p><div class="lh">📌 REAL LIFE</div><p>' + L[1] + '</p></div>' : '') +
+        '<div class="row" style="justify-content:flex-end;align-items:center;gap:12px;margin-top:12px">' + (L ? '<span class="rlab" id="llab">⏳ Read the real-life example… ' + Math.ceil(lifeS) + '</span>' : '') + '<button class="btn green" id="anext"' + (L ? ' disabled' : '') + '>Next ▶</button></div>';
+      if (L) { let ll = Math.ceil(lifeS); const ltk = setInterval(() => { const l = $('#llab', wrap); if (!l || --ll <= 0) { clearInterval(ltk); if (l) { l.textContent = '✔ You can go on'; l.classList.add('go'); } const nb = $('#anext', wrap); if (nb) nb.disabled = false; return; } l.textContent = '⏳ Read the real-life example… ' + ll; }, FAST ? 100 : 1000); }
+      $('#anext', wrap).scrollIntoView && $('#anext', wrap).scrollIntoView({ block: 'nearest' });
       $('#anext', wrap).onclick = () => { wrap.remove(); const arr = S.step === 'sit' ? mis().sits : mis().checks; if (S.si + 1 < arr.length) { S.si++; S.ver = 0; save(); render(); } else nextPhase(); };
       return;
     }
