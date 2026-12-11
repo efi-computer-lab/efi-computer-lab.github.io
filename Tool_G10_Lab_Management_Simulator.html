@@ -330,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111656',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111703',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -502,34 +502,34 @@ window.SIM = {
   ]
 };
 
-// Real-life box after each correct answer — [why you need this, real-life example]
+// Real-life box after each correct answer — basic words only (students know no tech terms). [why you need this, real-life example]
 window.SIM.life = {
-  m0s0v0: ['RAM is the PC\'s working desk. More RAM means more apps can run at the same time without slowing down.', 'With 20 browser tabs, music and Word open, a 4 GB laptop crawls. An 8 GB laptop stays smooth.'],
-  m0s0v1: ['Drive space is the cupboard where apps and files are kept. An app cannot install if the cupboard is full.', 'A game download stops at 90% with “not enough space”. You need drive space, not more RAM.'],
-  m0s1v0: ['If a PC does not meet the minimum, the app may not install or will run very badly. Check before you buy or install.', 'Your school buys a design app for old 4 GB PCs. It needs 8 GB, so it freezes all lesson long. Checking first saves money.'],
-  m0s1v1: ['Apps also need the right system type (64-bit) and Windows version. Checking all of them avoids failed installs.', 'An app says “Windows 11 64-bit only”. You check Settings › About first and know it will work before you install.'],
-  m0c0v0: ['Free disk space never adds RAM. Knowing the difference helps you choose the right upgrade.', 'A slow PC has 500 GB free but only 4 GB RAM. Adding more RAM, not a bigger disk, makes it faster.'],
-  m1s0v0: ['A surprise admin pop-up can be malware asking for power over the PC. Saying No protects everyone.', 'While browsing, a pop-up asks to “make changes to your device”. You click No and tell the teacher; it was a fake “PC cleaner”.'],
-  m1s0v1: ['Standard accounts cannot install harmful software for the whole PC, so mistakes and viruses do less damage.', 'At a company, staff use standard accounts. When someone clicks a bad email link, the virus cannot take over the whole PC.'],
-  m1s1v0: ['Only administrators should install apps for everyone, so the lab stays safe and the same on every PC.', 'Students ask for a new app. The IT admin installs it once, safely, for all users.'],
-  m1s1v1: ['Checking account types shows who has too much power on a PC.', 'An office finds that a guest account is “Administrator”. They change it to Standard before someone misuses it.'],
-  m1c0v0: ['Standard users change only their own things. That keeps shared PCs working for the next person.', 'A student cannot change the lab\'s Wi-Fi settings, so the PC works for the next class.'],
-  m2s0v0: ['Read-only means people can look but not change or delete. Important files stay safe.', 'The class notes are Read-only for students, so nobody deletes the teacher\'s notes by mistake.'],
-  m2s0v1: ['People who must edit need Write. Giving it only to them keeps others from changing the work.', 'Only the project team can edit their folder, so another group cannot overwrite their presentation.'],
-  m2s1v0: ['Least privilege: give only the access a job needs. Fewer rights = fewer accidents and less damage from hackers.', 'A new office worker only needs to read price lists. With Read only, a virus on her PC cannot change them.'],
-  m2s1v1: ['Folder Properties › Security is where you control who can read or edit a folder.', 'A teacher wants students to see but not edit the exam answers after the test. IT sets it in Security.'],
-  m2c0v0: ['Giving more access than needed is a risk with no benefit.', 'If students had Write on the notes folder, one wrong drag could delete everything.'],
-  m3s0v0: ['Updates fix security holes that hackers already know about. Without them, the PC is an open door.', 'A big ransomware attack hit thousands of PCs that had skipped one free Windows update.'],
-  m3s0v1: ['Restarting between classes means no student loses work and the lesson is not stopped.', 'The IT team schedules restarts for lunch time, so nobody\'s exam is cut off.'],
-  m3s1v0: ['A restart closes every app. Unsaved work is lost.', 'A student was typing an essay when the PC restarted for an update. She had not saved: 1 hour lost.'],
-  m3s1v1: ['Testing after the update proves the PC still works for the next class.', 'After updates, you open an app and print a page. The printer fails, so you fix it before the students come.'],
-  m3c0v0: ['Good timing makes updates helpful instead of annoying.', 'Phones and laptops ask to update “overnight” for the same reason: not while you are using them.'],
-  m4s0v0: ['Real-time protection checks every file you open, like a guard at the door all the time.', 'You open a USB stick from a friend. Real-time protection blocks a virus file before it can run.'],
-  m4s0v1: ['A quick scan checks the usual hiding places when you ask, like a room inspection.', 'Your PC acts strange after a download. You run a quick scan and it finds the bad file.'],
-  m4s1v0: ['Quarantine locks the bad file away so it cannot harm the PC. Do not bring it back.', 'A scan quarantines “free_game.exe”. You leave it there and tell the teacher instead of restoring it.'],
-  m4s1v1: ['Any app that asks you to turn off protection is a big warning sign.', 'A “free game hack” says “turn off antivirus first”. That is exactly how viruses get in.'],
-  m4c0v0: ['Protection only works when it is on.', 'Your house door only keeps people out if it is locked, even when you are home.'],
-  m5c0v0: ['Knowing which protection is always on helps you trust it, and never turn it off.', 'At work your laptop is protected all day by real-time protection, while scans run once a week.']
+m0s0v0: ['RAM is the computer\'s working table. A bigger table lets it do more things at once.', 'On a big desk you can open many books at once. On a tiny desk you must keep closing them.'],
+  m0s0v1: ['Drive space is where apps and files are kept. If it is full, nothing new fits.', 'Your phone says “storage full” and you cannot download a new game.'],
+  m0s1v0: ['If a computer is too weak for an app, the app runs badly or not at all. Check first.', 'A small car cannot pull a big truck. Check before you try.'],
+  m0s1v1: ['Apps also need the right type of computer. Check before installing.', 'A charger must fit your phone. You check the type before you buy.'],
+  m0c0v0: ['Empty storage does not make the working table (RAM) bigger.', 'A big cupboard does not give you a bigger desk to work on.'],
+  m1s0v0: ['A surprise pop-up asking for permission can be a trick. Say No and tell the teacher.', 'A stranger knocks and asks to come in. You do not open the door; you tell an adult.'],
+  m1s0v1: ['A normal account cannot change important things, so mistakes do less harm.', 'Students cannot change the school rules. Only the principal can.'],
+  m1s1v0: ['Only the admin (the teacher or IT) installs apps for everyone.', 'Only the parents decide what new things come into the house.'],
+  m1s1v1: ['Account settings show who is allowed to do what.', 'A list shows who has keys to which rooms in the school.'],
+  m1c0v0: ['Normal users change only their own things, so the computer stays OK for others.', 'You can decorate your own notebook, but not the class whiteboard.'],
+  m2s0v0: ['Read means people can look, but not change or delete.', 'Students can read the notice board, but they cannot change it.'],
+  m2s0v1: ['People who must edit need permission to change files.', 'Only the group members can write in their group\'s poster.'],
+  m2s1v0: ['Give people only what they need. Less access means fewer accidents.', 'A visitor gets a key to the meeting room only, not to the whole school.'],
+  m2s1v1: ['Folder Properties › Security is where you choose who can look and who can change.', 'Like deciding who gets a key to your room.'],
+  m2c0v0: ['If people only need to read, give only Read.', 'Library visitors can read the books, but not write in them.'],
+  m3s0v0: ['Updates fix problems and close holes that bad people can use.', 'You fix a broken window so nobody can climb in.'],
+  m3s0v1: ['Restart for updates when nobody is working, so nobody loses work.', 'Cleaners clean the classroom after school, not during the lesson.'],
+  m3s1v0: ['A restart closes everything. Save first.', 'Before the power is turned off for repairs, you save your game.'],
+  m3s1v1: ['After the restart, try a simple task to check all is OK.', 'After fixing the TV, you switch it on to check it works.'],
+  m3c0v0: ['Good timing means updates help instead of stopping the class.', 'Your phone updates at night while you sleep.'],
+  m4s0v0: ['Real-time protection watches all the time, like a guard at the door.', 'A security guard checks everyone who comes in, all day long.'],
+  m4s0v1: ['A quick scan checks the usual places when you ask.', 'Like checking under the bed and in the closet when you hear a noise.'],
+  m4s1v0: ['A quarantined file is locked away so it cannot do harm. Leave it there.', 'A sick animal is kept apart so the others do not get sick.'],
+  m4s1v1: ['If an app asks you to turn off protection, do not trust it.', 'Someone asks you to unlock the door “just for a minute”. Say no.'],
+  m4c0v0: ['Protection works only when it is on.', 'A seat belt protects you only when you wear it.'],
+  m5c0v0: ['Real-time protection is always on and always watching.', 'A smoke alarm works all the time, even when you sleep.']
 };
 
 </script>

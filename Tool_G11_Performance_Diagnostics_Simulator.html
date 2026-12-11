@@ -330,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111656',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111703',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -537,44 +537,44 @@ window.SIM = {
   ]
 };
 
-// Real-life box after each correct answer (key: m<mission> s<situation>|c<check> v<version>) — [why you need this, real-life example]
+// Real-life box after each correct answer — basic words only (students know no tech terms). [why you need this, real-life example]
 window.SIM.life = {
-  m0s0v0: ['The Performance graphs show what the PC is doing right now. You see the problem instead of guessing.', 'Your laptop gets slow when you open Chrome. Performance shows Memory jumping to 95% at that moment, so now you know what to fix.'],
-  m0s0v1: ['A short spike is normal (an app opening). Only a high line that stays up while the problem happens is a real clue.', 'CPU jumps to 80% for one second when you click Start. That is normal. You repeat the slow task to see what really stays high.'],
-  m0s1v0: ['Users feel time, not percentages. Measuring “how many seconds” proves if things got better.', 'Before: opening the school app takes 40 s. After your fix: 12 s. That number is what your boss and the users care about.'],
-  m0s1v1: ['A slowdown can come from CPU, Memory or Disk. Blaming only the CPU makes people buy the wrong upgrade.', 'A family buys a faster processor, but the laptop is still slow. The real problem was a full, old disk.'],
-  m0c0v0: ['The graph only shows the problem while the problem is happening.', 'You open Task Manager after the game already froze and closed. You see nothing. Next time you watch it during the freeze.'],
-  m1s0v0: ['Watch the part you suspect while the slow task runs. That turns a guess into proof.', 'A video editor at a company says exports are slow. You watch CPU during an export, see 99%, and recommend a stronger CPU.'],
-  m1s0v1: ['If the CPU is calm, the bottleneck is somewhere else. Checking every part stops you from fixing the wrong thing.', 'CPU stays at 10% but Disk is at 100% during the slowdown. You replace the old hard disk with an SSD and the PC flies.'],
-  m1s1v0: ['Sorting Processes by CPU shows the one app that eats the most power.', 'The fan is loud and the laptop is hot. Sorting by CPU shows a hidden app using 90%. You close it and it is quiet again.'],
-  m1s1v1: ['The rise must happen exactly at the slow moment. That is how you know it is the cause.', 'Memory is always high, but the slowness only comes when you export. The CPU line rises exactly then, so the CPU is the real cause.'],
-  m1c0v0: ['Evidence is only useful at the right time. Look during the problem.', 'A customer says their PC is slow at 9 a.m. You check at 9 a.m., during the slowness, and see the backup app running.'],
-  m2s0v0: ['A fair test repeats the same event. Sign-in is when startup apps launch, so you test with sign-in.', 'You disable a startup app, restart and sign in: the desktop is ready in 15 s instead of 60 s. That is your proof.'],
-  m2s0v1: ['Turn off apps you do not need at startup. Never turn off security apps.', 'A new laptop has 10 apps starting with Windows. You disable the chat and game launchers, keep Windows Security, and sign-in gets fast.'],
-  m2s1v0: ['Startup impact tells you which app slows sign-in the most, so you fix the biggest problem first.', 'Your mom\'s PC takes 3 minutes to be ready. The Startup list shows a printer helper with “High”. You disable it and it takes 1 minute.'],
-  m2s1v1: ['Task Manager › Startup apps is where Windows shows every app that opens by itself.', 'A strange app opens every morning on your PC. You find it in Startup apps and turn it off.'],
-  m2c0v0: ['Every change needs a test. Restart and sign in to see if it really got faster.', 'You disabled an app but did not restart. The next day the user says “still slow” because you never tested it.'],
-  m3s0v0: ['Free space = total − used. You must know it before installing big apps or updates.', 'A game needs 50 GB. Your drive is 256 GB with 230 GB used. 26 GB free means it will not fit, so you clean first.'],
-  m3s0v1: ['Storage settings show what fills the disk, so you clean the right thing.', 'Storage shows “Videos 80 GB”. Old screen recordings were the problem, not the apps.'],
-  m3s1v0: ['Downloads may contain someone\'s homework or work files. Deleting without checking can lose important work.', 'A technician deletes the Downloads folder of a teacher and loses the exam she downloaded that morning.'],
-  m3s1v1: ['Check the backups first, then delete. Once the bin is empty, the files are gone for good.', 'A company empties the bin, then finds the backup did not include those files. The data is lost forever.'],
-  m3c0v0: ['Temporary files are left-overs that Windows does not need. Deleting them is safe and frees space.', 'A lab PC has 5 GB of temporary files. Removing them gives space for the Windows update without touching any student work.'],
-  m4s0v0: ['A digital signature shows who really made the installer, a bit like an ID card.', 'You check the signer of a “Zoom” installer and see “Zoom Video Communications”. You know it is the real one.'],
-  m4s0v1: ['A wrong signer can mean a fake or changed installer that hides a virus.', 'A file called “ChromeSetup.exe” is signed by “FreeStuff Ltd”. It is a fake; running it would install adware.'],
-  m4s1v0: ['Official sources give clean, real installers. Random download sites often add malware.', 'A student downloads “free Photoshop” from a random site and the PC fills with pop-up ads. The school store would have been safe.'],
-  m4s1v1: ['Restarts close every app. Save first, then test a simple task to prove all is well.', 'You install software on the teacher\'s PC, restart, then open Word and print one page to make sure everything still works.'],
-  m4c0v0: ['The signer must be the company that really makes the app. Anything else is a warning sign.', 'An installer for the school\'s grading app is signed by the right company, so the IT team approves it.'],
-  m5s0v0: ['A normal icon is not proof. Only a real test page proves the printer prints.', 'Device Manager looks fine, but nothing prints. A test page shows the paper tray is empty: the real problem.'],
-  m5s0v1: ['Update driver lets Windows find the right driver for you.', 'A new printer shows ⚠. You choose Update driver › Search automatically and it starts working.'],
-  m5s1v0: ['The device must do its real job: the mouse must move and click.', 'After updating a mouse driver, you move and click. It works, so you can tell the user it is fixed.'],
-  m5s1v1: ['⚠ in Device Manager points straight at the broken device, so you know where to start.', 'The Wi-Fi is missing. Device Manager shows ⚠ on the network adapter, so you fix that driver.'],
-  m5c0v0: ['Proof means a real test, not a nice-looking icon.', 'A technician says “It is fixed, the icon is normal.” The user tries to print and it fails. A test page would have caught it.'],
-  m6s0v0: ['A fair test uses the same task before and after. Otherwise the numbers mean nothing.', 'You time the same 2-minute video export before and after the change. 90 s → 60 s is a fair, real improvement.'],
-  m6s0v1: ['Two changes at once means you do not know which one helped, or which one broke something.', 'A PC gets faster after 3 changes. One of them also broke printing, but nobody knows which one.'],
-  m6s1v0: ['Same task, less time = the change helped. You can show the result with numbers.', 'You tell the teacher: “Exports now take 60 seconds instead of 90.” Clear numbers make your report believable.'],
-  m6s1v1: ['If a change did not help, undo it so the PC is back to normal, then try the next idea.', 'Turning off an effect did not speed up the PC, so you turn it back on and test the next change.'],
-  m6c0v0: ['Identical tests are how professionals prove a fix really worked.', 'A company measures login time on 10 PCs before and after the update. Same test, real numbers.'],
-  m7c0v0: ['CPU, RAM and Disk work together. A weak one slows down the whole PC.', 'When you buy a laptop, you compare the CPU, RAM and disk (SSD) so it stays fast for school and work.']
+m0s0v0: ['The graphs show how hard the computer is working right now.', 'Like a speedometer in a car: it shows how fast you are going right now.'],
+  m0s0v1: ['A short jump is normal. Only a high line that stays up is a real problem.', 'Your heart beats faster for a moment when you run up the stairs. That is normal.'],
+  m0s1v0: ['People care about time: how long they wait. Time shows if it got better.', 'Your game took 60 seconds to load; now it takes 20. Everyone can see it is better.'],
+  m0s1v1: ['A slow computer can have different causes. Do not guess only one.', 'A slow bus can be traffic, a flat tyre or a red light. You look before you decide.'],
+  m0c0v0: ['You see the problem only while it is happening.', 'A doctor checks your fever while you are sick, not after you are well.'],
+  m1s0v0: ['Watch the computer while the slow thing happens. Then you know the cause.', 'You hear a strange noise only when the car turns. So you listen while it turns.'],
+  m1s0v1: ['If one part is calm, the problem is in another part. Check them all.', 'Your phone is slow, but the battery is fine. So you check if the storage is full.'],
+  m1s1v0: ['Sorting the list shows which app works the computer the hardest.', 'Sorting your class by height shows the tallest student at once.'],
+  m1s1v1: ['If the line goes up exactly when it gets slow, you found the cause.', 'Every time you open the window it gets cold. So the open window is the cause.'],
+  m1c0v0: ['Look at the right moment: when the problem happens.', 'You check the noise when it happens, not when it is quiet.'],
+  m2s0v0: ['Startup apps open when you sign in. So you test by signing in again.', 'You moved your alarm to a new time. You test it the next morning when it should ring.'],
+  m2s0v1: ['Turn off apps you do not need at startup, but keep the safety app on.', 'You stop the radio and the TV turning on every morning, but keep the door lock.'],
+  m2s1v0: ['Some apps make the computer slow to start. This shows which ones.', 'A heavy bag makes you walk slowly. You take out the heaviest book first.'],
+  m2s1v1: ['Task Manager › Startup apps shows the apps that open by themselves.', 'A strange app opens every morning. Now you know where to turn it off.'],
+  m2c0v0: ['After a change, test it to see if it really helped.', 'You fix your bike, then ride it to check.'],
+  m3s0v0: ['Free space = total − used. You need free space to save new things.', 'Your phone has 64 GB, 50 GB is used. 14 GB is left for photos.'],
+  m3s0v1: ['Storage settings show what fills up the computer.', 'Your phone storage page shows that videos take the most space.'],
+  m3s1v0: ['The Downloads folder may have important files. Check before deleting.', 'Before throwing away old papers, you check that your homework is not in the pile.'],
+  m3s1v1: ['Check that you have a copy before you empty the bin. After that, it is gone.', 'Before throwing away the trash, you check your keys are not in it.'],
+  m3c0v0: ['Temporary files are left-over files the computer does not need. Removing them is safe.', 'Like throwing away empty snack wrappers: nobody needs them.'],
+  m4s0v0: ['The signer shows who made the program, like a name on a package.', 'You check the sender\'s name on a package before you open it.'],
+  m4s0v1: ['If the name is wrong, the program may be fake and dangerous.', 'A “bank” message from a strange name is probably a scam.'],
+  m4s1v0: ['Get programs only from safe, official places.', 'You buy medicine at the pharmacy, not from a stranger on the street.'],
+  m4s1v1: ['A restart closes everything. Save first, then check it works.', 'Before turning off the oven, you take out the food.'],
+  m4c0v0: ['The name should match the real company.', 'A real Nike shoe has the Nike name. A fake one may say “Nlke”.'],
+  m5s0v0: ['A good-looking icon is not proof. Print a real page to be sure.', 'A pen looks new, but you only know it works when you write with it.'],
+  m5s0v1: ['“Update driver” lets the computer find the right helper program for the device.', 'Like downloading the newest version of an app when the old one stops working.'],
+  m5s1v0: ['The device must do its job: the mouse must move and click.', 'You test a fixed remote control by changing the TV channel.'],
+  m5s1v1: ['The ⚠ sign shows which device has a problem.', 'A warning light in a car shows which part needs checking.'],
+  m5c0v0: ['Only a real test proves it works.', 'A car that looks clean may still not start. You turn the key to know.'],
+  m6s0v0: ['To compare, do the same task before and after.', 'You time the same 100 m race before and after training. A different race is not fair.'],
+  m6s0v1: ['Change one thing at a time, so you know what helped.', 'If you take two medicines at once, you do not know which one made you better.'],
+  m6s1v0: ['Same task, less time: the change helped.', 'You ran 100 m in 20 seconds, now in 16. You really got faster.'],
+  m6s1v1: ['If a change did not help, undo it and try something else.', 'A new shoe did not help you run faster, so you try a different idea.'],
+  m6c0v0: ['A fair test uses the same task every time.', 'Teachers give the same test to everyone to compare fairly.'],
+  m7c0v0: ['The computer\'s speed depends on its main parts working together.', 'A team is only fast if every player is fast enough.']
 };
 
 </script>
