@@ -116,6 +116,8 @@ g.glow{animation:glowsvg 1s infinite}
 .rlab{font-weight:800;color:#9a6b00;margin-bottom:4px}.rlab.go{color:#13894a}
 .readc{max-height:100%;overflow:auto}.readc{width:min(900px,100%)}.readc .tips{display:grid;grid-template-columns:1fr 1fr;gap:8px}.readc .tips li{font-size:15px;padding:9px 12px}
 .why{margin-top:12px;background:#f3f6fd;border-radius:12px;padding:10px 14px;font-weight:600}
+#anext:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
+.life{margin-top:10px;background:#eafaf1;border:2px solid #9be0b8;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.45}.life .lh{font-weight:900;color:#13894a;font-size:12.5px;letter-spacing:.5px;margin:2px 0 3px}.life p{margin:0 0 8px}.life p:last-child{margin:0}
 /* screens */
 .full{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 30% 10%,#25397a,#0b1226 75%)}
 .full.dim{background:rgba(8,12,28,.82)}
@@ -328,7 +330,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111454',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612111656',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -515,6 +517,41 @@ window.SIM = {
           { t: 'pr-test', say: 'Test page.', ask: 'Prove it prints.', hint: 'Test.', no: 'Print a test page.' } ] },
       checks: [{ q: 'Free space: total 128 GB, used 100 GB.', answer: 0, options: [O('28 GB', '✅'), O('228 GB', '➕', 'Subtract.'), O('100 GB', '🔁', 'That is used.')], why: '128 − 100 = 28 GB.' }] }
   ]
+};
+
+// Real-life box after each correct answer — [why you need this, real-life example]
+window.SIM.life = {
+  m0s0v0: ['Settings › About tells you what your PC has, so you know if an app or game will run.', 'Before buying a game that needs 8 GB RAM, you check About and see 16 GB. Safe to buy.'],
+  m0s0v1: ['The processor (CPU) is the brain. A stronger one makes everything faster.', 'In a laptop shop you compare the processor line to choose the faster laptop for school.'],
+  m0s1v0: ['“System type” tells you 64-bit or 32-bit. Some apps only work on 64-bit.', 'A download page asks “32-bit or 64-bit?”. You check System type and pick the right file.'],
+  m0s1v1: ['RAM is the memory apps use while they run. Too little RAM makes the PC slow.', 'Your PC slows down with many tabs open. More RAM would help.'],
+  m0c0v0: ['About is where you find all the PC\'s specs in one place.', 'A technician on the phone asks for your PC\'s specs. You open About and read them out.'],
+  m1s0v0: ['Free = Total − Used. You need it before installing apps or updates.', 'Your 128 GB phone has 100 GB used. 28 GB free, enough for the new app but not for 4K videos.'],
+  m1s0v1: ['Doing the subtraction yourself helps you plan space before trouble.', 'A 256 GB laptop with 200 GB used has 56 GB free, enough for your school projects.'],
+  m1s1v0: ['If there is not enough space, you must free the difference first.', 'A game needs 10 GB and you have 6 GB. You delete old videos (4 GB) first, then install.'],
+  m1s1v1: ['If the free space is bigger than what the app needs, it fits.', 'An update needs 20 GB and you have 28 GB. You can update without deleting anything.'],
+  m1c0v0: ['This simple formula is how you plan storage on any device: PC, phone or tablet.', 'Before a school trip, you check your phone: 64 GB total, 50 used → 14 GB for photos.'],
+  m2s0v0: ['Emptying the Recycle Bin deletes files forever. Think before you empty it.', 'A student empties the bin to “clean up” and loses the only copy of her project.'],
+  m2s0v1: ['Look inside the bin before emptying. You may need something in it.', 'You see your report in the bin before emptying it. You restore it just in time.'],
+  m2s1v0: ['The Recycle Bin is a safety net. Restore puts the file back where it was.', 'You deleted your homework by mistake. Restore brings it back in 3 seconds.'],
+  m2s1v1: ['Storage settings show what is using your space, so you clean the right things.', 'Storage shows 30 GB of videos you forgot about. You move them to a USB drive.'],
+  m2c0v0: ['After emptying, there is no Restore. That is why we check first.', 'Companies keep backups because emptied files cannot be brought back.'],
+  m3s0v0: ['Cutting power during an update can break Windows so it will not start.', 'A PC lost power while updating and showed “cannot start” the next day. It needed a technician.'],
+  m3s0v1: ['Settings › Windows Update is where you check, install and fix updates.', 'Your PC shows a security warning. You open Windows Update and install the missing update.'],
+  m3s1v0: ['The update name and error code let the teacher or IT search for the fix.', 'IT finds the fix online in 2 minutes using your error code “0x800f0922”.'],
+  m3s1v1: ['Update history shows which updates worked and which failed.', 'A technician checks Update history and sees the same update failing every day, so they fix that one.'],
+  m3c0v0: ['Keeping power on during updates protects the PC.', 'Your laptop says “Don\'t turn off your PC”. You leave it plugged in until it finishes.'],
+  m4s0v0: ['A Bluetooth device appears only in pairing mode.', 'Your new earbuds do not show on your phone. You hold the button until the light blinks, and they appear.'],
+  m4s0v1: ['Wired USB devices work by cable. Pairing is only for wireless Bluetooth.', 'A new USB keyboard works as soon as you plug it in. No pairing needed.'],
+  m4s1v0: ['Wireless Bluetooth devices must be paired once before they work.', 'A Bluetooth speaker for a party must be paired with your phone before music plays.'],
+  m4s1v1: ['Most headsets enter pairing mode when you hold the button until the light blinks.', 'Your friend\'s headset will not connect. You hold its button 5 seconds, it blinks, and pairing works.'],
+  m4c0v0: ['Knowing about pairing mode solves most “my device does not show” problems.', 'Car radios, game controllers and smartwatches all use the same pairing-mode idea.'],
+  m5s0v0: ['Printers & scanners shows the printer\'s real name, so you send work to the right one.', 'Two printers in an office. You check the name and print to “Lab Printer”, not the one upstairs.'],
+  m5s0v1: ['A test page proves the printer and the connection both work.', 'After setting up a home printer, a test page shows it is ready for your homework.'],
+  m5s1v0: ['Printing a test page is the best proof, better than “it looks fine”.', 'The teacher asks if the printer works before an exam. You print a test page: proof.'],
+  m5s1v1: ['The print queue shows what is waiting and lets you cancel stuck jobs.', 'Nothing prints. The queue shows 5 copies waiting behind a stuck job; you cancel it.'],
+  m5c0v0: ['A real printed page is proof nobody can argue with.', 'IT closes a printer problem only after a test page comes out.'],
+  m6c0v0: ['Total − used = free. You use this every time you install or download something big.', 'A 128 GB tablet with 100 GB used has 28 GB left for the new school app.']
 };
 
 </script>
@@ -1212,7 +1249,12 @@ function showAsk(){
     if (i === v.answer) {
       setItem(id, 1); S.ok++; wrongStreak = 0; fastStreak = 0; pauseLvl = 0; save(); good(); drawTop(); yay('✓ Correct answer!');
       b.classList.add('right');
-      $('#aw', wrap).innerHTML = '<div class="why">💡 ' + (v.why || 'Correct!') + '</div><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn green" id="anext">Next ▶</button></div>';
+      const L = D.life && D.life['m' + S.m + (S.step === 'sit' ? 's' : 'c') + S.si + 'v' + (S.ver % vers.length)], lifeS = FAST ? .1 : 10;
+      $('#aw', wrap).innerHTML = '<div class="why">💡 ' + (v.why || 'Correct!') + '</div>' +
+        (L ? '<div class="life"><div class="lh">🌍 WHY YOU NEED THIS</div><p>' + L[0] + '</p><div class="lh">📌 REAL LIFE</div><p>' + L[1] + '</p></div>' : '') +
+        '<div class="row" style="justify-content:flex-end;align-items:center;gap:12px;margin-top:12px">' + (L ? '<span class="rlab" id="llab">⏳ Read the real-life example… ' + Math.ceil(lifeS) + '</span>' : '') + '<button class="btn green" id="anext"' + (L ? ' disabled' : '') + '>Next ▶</button></div>';
+      if (L) { let ll = Math.ceil(lifeS); const ltk = setInterval(() => { const l = $('#llab', wrap); if (!l || --ll <= 0) { clearInterval(ltk); if (l) { l.textContent = '✔ You can go on'; l.classList.add('go'); } const nb = $('#anext', wrap); if (nb) nb.disabled = false; return; } l.textContent = '⏳ Read the real-life example… ' + ll; }, FAST ? 100 : 1000); }
+      $('#anext', wrap).scrollIntoView && $('#anext', wrap).scrollIntoView({ block: 'nearest' });
       $('#anext', wrap).onclick = () => { wrap.remove(); const arr = S.step === 'sit' ? mis().sits : mis().checks; if (S.si + 1 < arr.length) { S.si++; S.ver = 0; save(); render(); } else nextPhase(); };
       return;
     }
