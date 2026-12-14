@@ -336,7 +336,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612140933',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612140956',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -507,6 +507,10 @@ window.SIM = {
         { pic: '🚪', say: 'What happens to your open apps when you <b>sign out</b>?', answer: 0, options: [O('They all close', '✕'), O('They keep running for you', '▶', 'That is Lock.'), O('They move to the Recycle Bin', '🗑️', 'No.')], why: 'Sign out ends the session and closes the apps.' } ] }],
       checks: [{ q: 'The right order before leaving is…', answer: 0, options: [O('Save → Close → Sign out', '✔'), O('Sign out → Save', '✕', 'Too late to save after signing out.'), O('Close → Save', '✕', 'Save before closing.')], why: 'Save, close, sign out.' }] },
 
+    {"title":"Save your work","icon":"💾","intro":"Work that is <b>not saved</b> can be lost. Save <b>before</b> you close.","learn":[["📝","Your story is open in <b>Notepad</b>."],["💾","<b>File › Save</b> keeps your work."],["✕","Close only <b>after</b> saving."]],"read":[["💾","<b>Save</b> keeps your work on the drive."],["⚡","If the power goes off, <b>unsaved</b> work is lost."],["✕","When you close without saving, Windows may ask you: choose <b>Save</b>."],["🕓","Save <b>often</b>, not only at the end."]],"task":{"setup":{"app":"notepad","saved":false},"goal":"Save your story, then close Notepad.","steps":[{"t":"np-file","say":"Click <b>File</b>.","ask":"Open the file menu.","hint":"Top left.","no":"File menu."},{"t":"np-save","say":"Click <b>Save</b>.","ask":"Keep your work.","hint":"In the File menu.","no":"Save it."},{"t":"win-close","say":"Click <b>✕</b>.","ask":"Now close Notepad.","hint":"Top right.","no":"Close the window."}]},"sits":[{"versions":[{"pic":"⚡","say":"You typed a long story. The power may go off. What do you do <b>now</b>?","answer":0,"options":[{"t":"Save it","icon":"💾"},{"t":"Make the text bigger","icon":"🔠","no":"That does not keep it."},{"t":"Turn off the screen","icon":"🖥️","no":"Still not saved."}],"why":"Saving keeps your work on the drive."},{"pic":"🕓","say":"When is the best time to save?","answer":0,"options":[{"t":"Often, while you work","icon":"💾"},{"t":"Only next week","icon":"📅","no":"Too late."},{"t":"Never","icon":"🚫","no":"You would lose it."}],"why":"Save often."}]},{"versions":[{"pic":"✕","say":"You close Notepad and it asks about your changes. You want to keep them.","answer":0,"options":[{"t":"Choose Save","icon":"💾"},{"t":"Choose Don't save","icon":"🗑️","no":"That throws them away."},{"t":"Turn off the PC","icon":"⏻","no":"You would lose them."}],"why":"Save keeps the changes."},{"pic":"📄","say":"What happens to <b>unsaved</b> work when the PC turns off?","answer":0,"options":[{"t":"It can be lost","icon":"⚠"},{"t":"It saves itself","icon":"✨","no":"Do not count on it."},{"t":"It goes to the printer","icon":"🖨️","no":"No."}],"why":"Unsaved work can be lost."}]}],"checks":[{"q":"Save your work before you close the app.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"Save first, then close."}],"why":"Save first, then close."}]},
+    {"title":"Sleep settings","icon":"🌙","intro":"Choose <b>when</b> the PC goes to sleep. Sleep saves <b>energy</b> and keeps your apps open.","learn":[["⚙️","<b>Settings › Power</b>."],["🌙","Pick the <b>sleep after</b> time."],["⏱","For class: <b>30 minutes</b>."]],"read":[["🌙","<b>Sleep</b> uses very little power and keeps your apps open."],["⏱","<b>Sleep after</b> = how long the PC waits when nobody uses it."],["🏫","In this lab we use <b>30 minutes</b>."],["🔋","<b>Never</b> wastes energy."]],"task":{"goal":"Set this PC to sleep after 30 minutes.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-power","say":"Click <b>Power</b>.","ask":"Open <b>Power</b>.","hint":"Read the list: Power.","no":"Look for Power."},{"t":"pwr-dd","say":"Open the <b>sleep after</b> list.","ask":"Open the list of times.","hint":"The box on the right.","no":"Open the list."},{"t":"pwr-30","say":"Choose <b>30 minutes</b>.","ask":"Choose the <b>class</b> time.","hint":"Our lab time.","no":"Choose 30 minutes."}]},"sits":[{"versions":[{"pic":"🌙","say":"You want to save energy but keep your apps open.","answer":0,"options":[{"t":"Sleep","icon":"🌙"},{"t":"Shut down","icon":"⏻","no":"That closes your apps."},{"t":"Sign out","icon":"🚪","no":"That closes your apps."}],"why":"Sleep keeps apps open and uses little power."},{"pic":"🏫","say":"Which sleep time do we use in this lab?","answer":0,"options":[{"t":"30 minutes","icon":"⏱"},{"t":"Never","icon":"🚫","no":"That wastes energy."},{"t":"1 second","icon":"⚡","no":"You could not work."}],"why":"The lab uses 30 minutes."}]},{"versions":[{"pic":"🔋","say":"A PC is set to <b>Never</b> sleep. What is the problem?","answer":0,"options":[{"t":"It wastes energy","icon":"🔌"},{"t":"It cannot open apps","icon":"🧩","no":"Apps still open."},{"t":"It deletes files","icon":"🗑️","no":"No."}],"why":"Never keeps the PC fully on."},{"pic":"⚙️","say":"Where do you change the sleep time?","answer":0,"options":[{"t":"Settings › Power","icon":"🌙"},{"t":"Recycle Bin","icon":"🗑️","no":"Not there."},{"t":"Notepad","icon":"📝","no":"That is for writing."}],"why":"Power settings control sleep."}]}],"checks":[{"q":"Sleep keeps your apps open.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"Sleep pauses the PC."}],"why":"Sleep pauses the PC."}]},
+    {"title":"Test the printer","icon":"🖨️","intro":"Before you print a big file, print <b>one test page</b>.","learn":[["⚙️","<b>Settings › Bluetooth & devices</b>."],["🖨️","<b>Printers & scanners › Lab Printer</b>."],["🧪","<b>Print a test page</b>."]],"read":[["🖨️","Printers are in <b>Settings › Bluetooth & devices › Printers & scanners</b>."],["🧪","A <b>test page</b> proves the printer really prints."],["📄","Test first: it saves <b>paper</b>."],["🚫","Do not click Print again and again."]],"task":{"goal":"Print a test page on the Lab Printer.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-bluetooth","say":"Click <b>Bluetooth & devices</b>.","ask":"Open <b>Bluetooth & devices</b>.","hint":"Read the list: Bluetooth & devices.","no":"Look for Bluetooth & devices."},{"t":"set-printers","say":"Click <b>Printers & scanners</b>.","ask":"Open <b>Printers & scanners</b>.","hint":"Read the list: Printers & scanners.","no":"Look for Printers & scanners."},{"t":"pr-lab","say":"Click <b>Lab Printer</b>.","ask":"Open <b>Lab Printer</b>.","hint":"Read the list: Lab Printer.","no":"Look for Lab Printer."},{"t":"pr-test","say":"Click <b>Print a test page</b>.","ask":"Prove the printer works.","hint":"The test tube row.","no":"Print the test page."}]},"sits":[{"versions":[{"pic":"🧪","say":"You must print 20 pages. What do you do <b>first</b>?","answer":0,"options":[{"t":"Print one test page","icon":"🧪"},{"t":"Press Print five times","icon":"🖨️","no":"That makes copies."},{"t":"Unplug the printer","icon":"🔌","no":"Then it cannot print."}],"why":"One test page shows it works."},{"pic":"📄","say":"Nothing comes out yet. What should you <b>not</b> do?","answer":0,"options":[{"t":"Click Print again and again","icon":"🚫"},{"t":"Check the printer page","icon":"🔎","no":"Checking is good."},{"t":"Tell the teacher","icon":"🧑‍🏫","no":"That is good."}],"why":"Many clicks make many copies."}]},{"versions":[{"pic":"⚙️","say":"Where do you find the Lab Printer?","answer":0,"options":[{"t":"Bluetooth & devices","icon":"🖨️"},{"t":"Sound","icon":"🔊","no":"No."},{"t":"Recycle Bin","icon":"🗑️","no":"No."}],"why":"Printers are with devices."},{"pic":"✔","say":"The test page printed. What does it prove?","answer":0,"options":[{"t":"The printer works","icon":"✔"},{"t":"The internet is fast","icon":"🌐","no":"Not tested."},{"t":"Your file is saved","icon":"💾","no":"Not tested."}],"why":"A printed page proves printing works."}]}],"checks":[{"q":"A test page saves paper.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"Check first, then print."}],"why":"Check first, then print."}]},
+
     { title: 'Final test', icon: '🏆', boss: true,
       intro: 'No demo this time. Show everything you learned, alone.',
       learn: [['🔑', 'Sign in.'], ['◫', 'Snap Notepad left, Calculator right.'], ['💾', 'Save, close, sign out.']],
@@ -559,8 +563,73 @@ window.SIM.life = {
   m5s1v0: ["Knowing Lock from Sign out helps you choose the safest option.","You lock for short breaks and sign out when you leave."],
   m5s1v1: ["Saving before signing out protects your work.","You save your Notepad story before signing out, so it is safe on the computer for next time."],
   m5c0v0: ["Good habits at the end of class keep your work and account safe.","Office workers save, close their apps and sign out of their computers every evening."],
-  m6c0v0: ["Locking for short breaks keeps your work open and safe.","You lock the computer for a short break. When you come back, your apps are still open."]
+  m9c0v0: ["Locking for short breaks keeps your work open and safe.","You lock the computer for a short break. When you come back, your apps are still open."]
 };
+
+// missions added 2026-12-14 (10 per grade); "was" = how many missions there were before, to move saved progress
+window.SIM.was = 7;
+Object.assign(window.SIM.life, {
+ "m6s0v0": [
+  "Saved work stays even if the power fails.",
+  "The lab lights go off. Only the saved homework is still there."
+ ],
+ "m6s0v1": [
+  "Saving often means you lose very little.",
+  "A PC freezes, and you only lose the last minute."
+ ],
+ "m6s1v0": [
+  "Reading the message protects your work.",
+  "You read the pop-up and keep your report."
+ ],
+ "m6s1v1": [
+  "This is why people save first.",
+  "A restart for updates closes apps. Saved files are safe."
+ ],
+ "m6c0v0": [
+  "It keeps your effort safe.",
+  "You save the class poster, close, and open it again tomorrow."
+ ],
+ "m7s0v0": [
+  "Sleeping computers save electricity.",
+  "At break, the class PCs sleep and continue after."
+ ],
+ "m7s0v1": [
+  "One rule for all PCs keeps the lab tidy.",
+  "A PC left alone after class goes to sleep by itself."
+ ],
+ "m7s1v0": [
+  "Wasted power costs money.",
+  "A PC left on all weekend uses power for nothing."
+ ],
+ "m7s1v1": [
+  "You can set up your own computer well.",
+  "At home you set your laptop to sleep and its battery lasts longer."
+ ],
+ "m7c0v0": [
+  "You can stop and continue quickly.",
+  "You open the lid and your page is still there."
+ ],
+ "m8s0v0": [
+  "Testing first saves paper and time.",
+  "The test page is blank, so you fix it before printing 20 pages."
+ ],
+ "m8s0v1": [
+  "Patience avoids a big pile of wasted paper.",
+  "Ten clicks later, ten copies come out at once."
+ ],
+ "m8s1v0": [
+  "You can check a printer yourself.",
+  "You find the printer page and see it is ready."
+ ],
+ "m8s1v1": [
+  "Testing tells you where the problem is not.",
+  "The test page prints, so the problem is in the file."
+ ],
+ "m8c0v0": [
+  "Less waste in the lab.",
+  "You catch a problem with one page, not twenty."
+ ]
+});
 
 </script>
 <script>
@@ -597,11 +666,20 @@ function weak(){ return M.filter((m, i) => items(i).some(([id, mx]) => id in S.i
 
 // ---------- state ----------
 function fresh(){ return { name: '', sec: '', pid: '', phase: 'name', m: 0, step: 'learn', si: 0, ver: 0, items: {}, ok: 0, bad: 0, hints: 0, guess: 0, mastered: {}, hinted: false, time: 0, started: 0, finished: 0, done: false, best: 0, runs: 1, peeks: 0 }; }
-function load(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+// New missions were added before the Final test: an older save keeps its finished missions and does the new ones.
+function upgrade(o){
+  if (!o || !D.was || D.was === NM || o.nm === NM) return o;
+  const f = D.was - 1;   // where the old Final test was = where the first new mission is now
+  Object.keys(o.items || {}).forEach(k => { if (new RegExp('^m' + f + '[tsc]').test(k)) delete o.items[k]; });
+  if (o.mastered) delete o.mastered[f];
+  if (o.done || o.m >= f) Object.assign(o, { m: f, step: 'learn', si: 0, ver: 0, done: false, finished: 0, hinted: false, phase: 'play' });
+  o.nm = NM; return o;
+}
+function load(){ try { return upgrade(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return null; } }
 let S = Object.assign(fresh(), load() || {});
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); if (S.name && S.pid && S.phase !== 'name') { const k = saveKey(S.name, S.sec); localStorage.setItem(KEY + '.p.' + k, JSON.stringify(S)); const L = locals().filter(x => x.k !== k); L.unshift({ k, name: S.name, sec: S.sec, m: S.m, done: S.done ? 1 : 0, pts: points(), t: Date.now() }); localStorage.setItem(KEY + '.list', JSON.stringify(L.slice(0, 60))); } } catch (e) {} try { cloudSave(); } catch (e) {} }
+function save(){ S.nm = NM; try { localStorage.setItem(KEY, JSON.stringify(S)); if (S.name && S.pid && S.phase !== 'name') { const k = saveKey(S.name, S.sec); localStorage.setItem(KEY + '.p.' + k, JSON.stringify(S)); const L = locals().filter(x => x.k !== k); L.unshift({ k, name: S.name, sec: S.sec, m: S.m, done: S.done ? 1 : 0, pts: points(), t: Date.now() }); localStorage.setItem(KEY + '.list', JSON.stringify(L.slice(0, 60))); } } catch (e) {} try { cloudSave(); } catch (e) {} }
 function locals(){ try { return JSON.parse(localStorage.getItem(KEY + '.list')) || []; } catch (e) { return []; } }
-function localCopy(nm, sec){ try { return JSON.parse(localStorage.getItem(KEY + '.p.' + saveKey(nm, sec))); } catch (e) { return null; } }
+function localCopy(nm, sec){ try { return upgrade(JSON.parse(localStorage.getItem(KEY + '.p.' + saveKey(nm, sec)))); } catch (e) { return null; } }
 let wrongStreak = 0, fastStreak = 0, pauseLvl = 0, lastAct = Date.now();
 
 // ---------- cloud save (Firebase, same project as W10) ----------
@@ -1451,12 +1529,13 @@ function localBack(nm, sec, c){
 function welcomeBack(nm, sec, rec){
   const o = document.createElement('div'); o.className = 'full dim';
   o.innerHTML = '<div class="card" style="width:min(620px,100%)"><div class="kick">Saved progress found</div><h2>Welcome back, ' + esc(nm) + '!</h2><p style="font-size:17px">' +
-    (rec.done ? 'You already finished: <b>' + rec.pts + ' / 100</b>, accuracy <b>' + rec.acc + '%</b>.' : 'You stopped at <b>mission ' + (rec.m + 1) + ' of ' + NM + '</b>. Nothing is lost.') + '</p>' +
+    (rec.missions < NM ? 'New missions were added. Your work is kept.' : rec.done ? 'You already finished: <b>' + rec.pts + ' / 100</b>, accuracy <b>' + rec.acc + '%</b>.' : 'You stopped at <b>mission ' + (rec.m + 1) + ' of ' + NM + '</b>. Nothing is lost.') + '</p>' +
     '<div class="row" style="justify-content:flex-end"><button class="btn dark" id="wbn">I am a different ' + esc(nm) + '</button><button class="btn" id="wbc">▶ Continue</button></div></div>';
   document.body.appendChild(o);
   o.querySelector('#wbc').onclick = () => {
     S = Object.assign(fresh(), { name: nm, sec, pid: rec.pid, phase: 'play', m: Math.min(rec.m || 0, NM - 1), step: rec.done ? 'mdone' : (rec.step === 'mdone' ? 'mdone' : rec.step === 'sit' || rec.step === 'check' ? rec.step : 'learn'),
       items: rec.items || {}, ok: rec.ok || 0, bad: rec.bad || 0, hints: rec.hints || 0, guess: rec.guess || 0, peeks: rec.peeks || 0, time: (rec.mins || 0) * 60, done: !!rec.done, best: rec.best || 0, runs: rec.runs || 1, started: rec.started || Date.now(), finished: rec.finished || 0 });
+    S.nm = rec.missions; upgrade(S);
     for (let i = 0; i < S.m; i++) S.mastered[i] = 1;
     save(); render();
   };

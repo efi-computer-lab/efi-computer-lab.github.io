@@ -336,7 +336,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612140933',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612140956',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -503,6 +503,10 @@ window.SIM = {
         { pic: '📄', say: 'Where can you see documents <b>waiting</b> to print?', answer: 0, options: [O('The print queue', '📄'), O('The Recycle Bin', '🗑️', 'That holds deleted files.'), O('Task View', '⧉', 'That shows windows.')], why: 'The print queue lists waiting documents.' } ] }],
       checks: [{ q: 'The best proof that a printer works is…', answer: 0, options: [O('A printed test page', '🧪'), O('Its name in the list', '🏷️', 'A name in the list is not proof.'), O('The power light', '💡', 'Power is not printing.')], why: 'A test page proves it.' }] },
 
+    {"title":"Update history","icon":"🕘","intro":"When an update <b>fails</b>, the <b>history</b> shows its <b>error code</b>.","learn":[["🔄","<b>Settings › Windows Update</b>."],["🕘","Open <b>Update history</b>."],["🔢","Click the failed update: read the <b>error code</b>."]],"read":[["🕘","<b>Update history</b> lists updates that worked and failed."],["🔢","An <b>error code</b> (like 0x800f0922) names the problem."],["📝","<b>Write down</b> the code exactly before asking for help."],["🚫","Do not ignore a failed security update."]],"task":{"setup":{"updFail":true},"goal":"Find the error code of the failed update.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-update","say":"Click <b>Windows Update</b>.","ask":"Open <b>Windows Update</b>.","hint":"Read the list: Windows Update.","no":"Look for Windows Update."},{"t":"upd-check","say":"Click <b>Check for updates</b>.","ask":"Look for updates.","hint":"Right side.","no":"Check first."},{"t":"upd-install","say":"Click <b>Download & install</b>.","ask":"Install it.","hint":"The new button.","no":"Install."},{"t":"upd-history","say":"It failed. Open <b>Update history</b>.","ask":"It failed. Find the <b>record</b> of it.","hint":"The clock row.","no":"Open Update history."},{"t":"upd-fail","say":"Click the <b>failed</b> update.","ask":"Show its <b>error code</b>.","hint":"The row with ⚠.","no":"Click the failed one."}]},"sits":[{"versions":[{"pic":"⚠","say":"An update failed. You need help. What do you bring?","answer":0,"options":[{"t":"The exact error code","icon":"🔢"},{"t":"“It is broken”","icon":"🤷","no":"Too little information."},{"t":"A new wallpaper","icon":"🎨","no":"Not useful."}],"why":"The code names the problem."},{"pic":"🕘","say":"Where do you see which update failed?","answer":0,"options":[{"t":"Update history","icon":"🕘"},{"t":"Task View","icon":"⧉","no":"That shows windows."},{"t":"Sound settings","icon":"🔊","no":"No."}],"why":"History lists failures."}]},{"versions":[{"pic":"📝","say":"Why write the code down <b>exactly</b>?","answer":0,"options":[{"t":"One wrong character means another problem","icon":"🔎"},{"t":"Codes are decoration","icon":"🎨","no":"They mean something."},{"t":"So you can delete it","icon":"🗑️","no":"No."}],"why":"Copy every character."},{"pic":"🛡️","say":"A <b>security</b> update failed. What is right?","answer":0,"options":[{"t":"Report it and retry","icon":"🔁"},{"t":"Ignore it forever","icon":"🙈","no":"The PC stays unprotected."},{"t":"Turn off updates","icon":"🛑","no":"Never."}],"why":"Failed security updates need action."}]}],"checks":[{"q":"Update history shows failed updates.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"It lists both."}],"why":"It lists both."}]},
+    {"title":"Check before install","icon":"🔏","intro":"Before you run an installer, check <b>who signed it</b>.","learn":[["📁","Select the installer file."],["ⓘ","<b>Properties › Digital Signatures</b>."],["✔","Check the <b>signer name</b>."]],"read":[["🔏","A <b>digital signature</b> shows who made the program."],["✔","Our approved publisher is <b>EFI School Software Center</b>."],["❓","No signature or an unknown name: <b>do not run it</b>. Ask the teacher."],["📁","See it in the file's <b>Properties › Digital Signatures</b>."]],"task":{"setup":{"app":"explorer","fxDir":"Downloads"},"goal":"Check who signed LabTools-Setup before anyone installs it.","steps":[{"t":"fx-setup","say":"Select <b>LabTools-Setup</b>.","ask":"Select the installer.","hint":"The box icon.","no":"Select the installer."},{"t":"fx-props","say":"Click <b>Properties</b>.","ask":"Open its properties.","hint":"Top button.","no":"Properties."},{"t":"ptab-sig","say":"Click <b>Digital Signatures</b>.","ask":"Open the tab that shows <b>who made it</b>.","hint":"Next to General.","no":"Signatures tab."},{"t":"sig-row","say":"Click the <b>signer</b>.","ask":"Read the <b>signer name</b>.","hint":"The row in the list.","no":"Click the signer."},{"t":"perm-ok","say":"Click <b>OK</b>.","ask":"Close the box.","hint":"Bottom right.","no":"OK."}]},"sits":[{"versions":[{"pic":"❓","say":"An installer has <b>no signature</b>.","answer":0,"options":[{"t":"Do not run it, ask the teacher","icon":"🛑"},{"t":"Run it fast","icon":"⚡","no":"It could be a virus."},{"t":"Send it to friends","icon":"📤","no":"That spreads the risk."}],"why":"Unknown files are not safe."},{"pic":"✔","say":"Which signer is <b>approved</b> in our school?","answer":0,"options":[{"t":"EFI School Software Center","icon":"🏫"},{"t":"Free Stuff 4 U","icon":"🎁","no":"Not approved."},{"t":"Unknown","icon":"❓","no":"Never."}],"why":"Only the approved publisher."}]},{"versions":[{"pic":"🔎","say":"Where do you see who signed a file?","answer":0,"options":[{"t":"Properties › Digital Signatures","icon":"🔏"},{"t":"Settings › Sound","icon":"🔊","no":"No."},{"t":"Recycle Bin","icon":"🗑️","no":"No."}],"why":"It is in the file's properties."},{"pic":"📦","say":"The file name looks right, but the signer is strange.","answer":0,"options":[{"t":"Do not trust the name alone","icon":"🔏"},{"t":"Names never lie","icon":"🙂","no":"Anyone can rename a file."},{"t":"Rename it and run","icon":"✏","no":"Still the same file."}],"why":"Check the signer, not just the name."}]}],"checks":[{"q":"A file name alone proves a program is safe.","answer":1,"options":[{"t":"True","icon":"✔","no":"Check the signature."},{"t":"False","icon":"✘"}],"why":"Check the signature."}]},
+    {"title":"Virus scan","icon":"🛡️","intro":"Run a <b>quick scan</b> and put threats in <b>quarantine</b>.","learn":[["🔍","Search <b>Windows Security</b>."],["🛡️","<b>Virus & threat protection</b>."],["📦","Threat found: <b>Start actions</b>."]],"read":[["🛡️","<b>Windows Security</b> protects the PC."],["🔎","A <b>quick scan</b> checks common places for threats."],["📦","<b>Quarantine</b> locks a threat so it cannot run."],["✅","Keep <b>real-time protection</b> on."]],"task":{"goal":"Scan this PC and deal with any threat.","steps":[{"t":"search","say":"Click <b>🔍 Search</b>.","ask":"Open search.","hint":"On the taskbar.","no":"Search first."},{"t":"startsearch","say":"Type <b>Windows Security</b>.","ask":"Find the app <b>Windows Security</b>.","hint":"Type its name.","no":"Type in the box.","typed":"Windows Security"},{"t":"res-security","say":"Open <b>Windows Security</b>.","ask":"Open it.","hint":"The best match.","no":"Open the app."},{"t":"sec-virus","say":"Click <b>Virus & threat protection</b>.","ask":"Open <b>Virus & threat protection</b>.","hint":"Read the list: Virus & threat protection.","no":"Look for Virus & threat protection."},{"t":"sec-quick","say":"Click <b>Quick scan</b>.","ask":"Look for threats now.","hint":"The scan button.","no":"Quick scan."},{"t":"sec-remove","say":"A threat! Click <b>Start actions</b>.","ask":"A threat was found. <b>Lock it away</b>.","hint":"The new button.","no":"Start actions."}]},"sits":[{"versions":[{"pic":"📦","say":"The scan found a bad file.","answer":0,"options":[{"t":"Quarantine it","icon":"📦"},{"t":"Open it to look","icon":"👀","no":"That runs the virus."},{"t":"Copy it to a USB","icon":"💾","no":"That spreads it."}],"why":"Quarantine stops it running."},{"pic":"🔎","say":"What does a <b>quick scan</b> do?","answer":0,"options":[{"t":"Checks common places for threats","icon":"🔎"},{"t":"Makes Wi-Fi faster","icon":"📶","no":"No."},{"t":"Deletes your homework","icon":"🗑️","no":"No."}],"why":"It looks where threats usually hide."}]},{"versions":[{"pic":"✅","say":"A website says “Turn off protection to download”.","answer":0,"options":[{"t":"Keep protection on and leave","icon":"🛡️"},{"t":"Turn it off","icon":"🛑","no":"That is the trick."},{"t":"Turn it off for one hour","icon":"⏱","no":"One hour is enough for a virus."}],"why":"Protection stays on."},{"pic":"🛡️","say":"Which app holds the virus protection?","answer":0,"options":[{"t":"Windows Security","icon":"🛡️"},{"t":"Paint","icon":"🎨","no":"No."},{"t":"Calculator","icon":"🧮","no":"No."}],"why":"Windows Security."}]}],"checks":[{"q":"A quarantined file cannot run.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"It is locked away."}],"why":"It is locked away."}]},
+
     { title: 'Final test', icon: '🏆', boss: true,
       intro: 'No demo this time. Show everything you learned, alone.',
       learn: [['ℹ️', 'Specs: About.'], ['🗑️', 'Restore, then empty.'], ['🖨️', 'Test page.']],
@@ -557,8 +561,73 @@ window.SIM.life = {
   m5s1v0: ["Checking printers before important days avoids problems.","Exam papers print without surprises."],
   m5s1v1: ["The print line shows what is waiting, so you can fix stuck prints.","You see why your page has not printed yet."],
   m5c0v0: ["Real tests show that devices really work.","You trust the printer because you tested it."],
-  m6c0v0: ["Knowing free space helps you keep any device working well.","A 128 GB laptop with 100 GB used has 28 GB free, enough for the new school app."]
+  m9c0v0: ["Knowing free space helps you keep any device working well.","A 128 GB laptop with 100 GB used has 28 GB free, enough for the new school app."]
 };
+
+// missions added 2026-12-14 (10 per grade); "was" = how many missions there were before, to move saved progress
+window.SIM.was = 7;
+Object.assign(window.SIM.life, {
+ "m6s0v0": [
+  "Exact facts make repairs faster.",
+  "You give 0x800f0922 and the technician finds the fix."
+ ],
+ "m6s0v1": [
+  "You can see what happened yourself.",
+  "History shows the update failed yesterday."
+ ],
+ "m6s1v0": [
+  "Small mistakes send helpers the wrong way.",
+  "A wrong digit leads to the wrong fix."
+ ],
+ "m6s1v1": [
+  "Missing updates leave holes for viruses.",
+  "The retry works and the PC is protected."
+ ],
+ "m6c0v0": [
+  "You can check any PC in a minute.",
+  "You check history before reporting a problem."
+ ],
+ "m7s0v0": [
+  "Checking first stops viruses.",
+  "A “free game” with no signature is not opened."
+ ],
+ "m7s0v1": [
+  "A known publisher can be trusted more.",
+  "IT installs only programs from the school center."
+ ],
+ "m7s1v0": [
+  "You can check before you trust.",
+  "Before installing, you look at the tab for ten seconds."
+ ],
+ "m7s1v1": [
+  "Fake files copy real names.",
+  "A fake “LabTools” from a stranger is stopped."
+ ],
+ "m7c0v0": [
+  "Trust facts, not names.",
+  "Two files have one name; only one is signed by the school."
+ ],
+ "m8s0v0": [
+  "Locked threats cannot harm files.",
+  "A bad “free game” file is locked away."
+ ],
+ "m8s0v1": [
+  "Finding a virus early limits the damage.",
+  "After a strange pop-up you run a scan."
+ ],
+ "m8s1v0": [
+  "Attackers ask you to remove your own shield.",
+  "A fake download page is closed, and nothing happens to the PC."
+ ],
+ "m8s1v1": [
+  "You know where to look when worried.",
+  "You open Windows Security and see “no threats”."
+ ],
+ "m8c0v0": [
+  "The danger is stopped.",
+  "The virus sits locked while the PC works normally."
+ ]
+});
 
 </script>
 <script>
@@ -595,11 +664,20 @@ function weak(){ return M.filter((m, i) => items(i).some(([id, mx]) => id in S.i
 
 // ---------- state ----------
 function fresh(){ return { name: '', sec: '', pid: '', phase: 'name', m: 0, step: 'learn', si: 0, ver: 0, items: {}, ok: 0, bad: 0, hints: 0, guess: 0, mastered: {}, hinted: false, time: 0, started: 0, finished: 0, done: false, best: 0, runs: 1, peeks: 0 }; }
-function load(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+// New missions were added before the Final test: an older save keeps its finished missions and does the new ones.
+function upgrade(o){
+  if (!o || !D.was || D.was === NM || o.nm === NM) return o;
+  const f = D.was - 1;   // where the old Final test was = where the first new mission is now
+  Object.keys(o.items || {}).forEach(k => { if (new RegExp('^m' + f + '[tsc]').test(k)) delete o.items[k]; });
+  if (o.mastered) delete o.mastered[f];
+  if (o.done || o.m >= f) Object.assign(o, { m: f, step: 'learn', si: 0, ver: 0, done: false, finished: 0, hinted: false, phase: 'play' });
+  o.nm = NM; return o;
+}
+function load(){ try { return upgrade(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return null; } }
 let S = Object.assign(fresh(), load() || {});
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); if (S.name && S.pid && S.phase !== 'name') { const k = saveKey(S.name, S.sec); localStorage.setItem(KEY + '.p.' + k, JSON.stringify(S)); const L = locals().filter(x => x.k !== k); L.unshift({ k, name: S.name, sec: S.sec, m: S.m, done: S.done ? 1 : 0, pts: points(), t: Date.now() }); localStorage.setItem(KEY + '.list', JSON.stringify(L.slice(0, 60))); } } catch (e) {} try { cloudSave(); } catch (e) {} }
+function save(){ S.nm = NM; try { localStorage.setItem(KEY, JSON.stringify(S)); if (S.name && S.pid && S.phase !== 'name') { const k = saveKey(S.name, S.sec); localStorage.setItem(KEY + '.p.' + k, JSON.stringify(S)); const L = locals().filter(x => x.k !== k); L.unshift({ k, name: S.name, sec: S.sec, m: S.m, done: S.done ? 1 : 0, pts: points(), t: Date.now() }); localStorage.setItem(KEY + '.list', JSON.stringify(L.slice(0, 60))); } } catch (e) {} try { cloudSave(); } catch (e) {} }
 function locals(){ try { return JSON.parse(localStorage.getItem(KEY + '.list')) || []; } catch (e) { return []; } }
-function localCopy(nm, sec){ try { return JSON.parse(localStorage.getItem(KEY + '.p.' + saveKey(nm, sec))); } catch (e) { return null; } }
+function localCopy(nm, sec){ try { return upgrade(JSON.parse(localStorage.getItem(KEY + '.p.' + saveKey(nm, sec)))); } catch (e) { return null; } }
 let wrongStreak = 0, fastStreak = 0, pauseLvl = 0, lastAct = Date.now();
 
 // ---------- cloud save (Firebase, same project as W10) ----------
@@ -1449,12 +1527,13 @@ function localBack(nm, sec, c){
 function welcomeBack(nm, sec, rec){
   const o = document.createElement('div'); o.className = 'full dim';
   o.innerHTML = '<div class="card" style="width:min(620px,100%)"><div class="kick">Saved progress found</div><h2>Welcome back, ' + esc(nm) + '!</h2><p style="font-size:17px">' +
-    (rec.done ? 'You already finished: <b>' + rec.pts + ' / 100</b>, accuracy <b>' + rec.acc + '%</b>.' : 'You stopped at <b>mission ' + (rec.m + 1) + ' of ' + NM + '</b>. Nothing is lost.') + '</p>' +
+    (rec.missions < NM ? 'New missions were added. Your work is kept.' : rec.done ? 'You already finished: <b>' + rec.pts + ' / 100</b>, accuracy <b>' + rec.acc + '%</b>.' : 'You stopped at <b>mission ' + (rec.m + 1) + ' of ' + NM + '</b>. Nothing is lost.') + '</p>' +
     '<div class="row" style="justify-content:flex-end"><button class="btn dark" id="wbn">I am a different ' + esc(nm) + '</button><button class="btn" id="wbc">▶ Continue</button></div></div>';
   document.body.appendChild(o);
   o.querySelector('#wbc').onclick = () => {
     S = Object.assign(fresh(), { name: nm, sec, pid: rec.pid, phase: 'play', m: Math.min(rec.m || 0, NM - 1), step: rec.done ? 'mdone' : (rec.step === 'mdone' ? 'mdone' : rec.step === 'sit' || rec.step === 'check' ? rec.step : 'learn'),
       items: rec.items || {}, ok: rec.ok || 0, bad: rec.bad || 0, hints: rec.hints || 0, guess: rec.guess || 0, peeks: rec.peeks || 0, time: (rec.mins || 0) * 60, done: !!rec.done, best: rec.best || 0, runs: rec.runs || 1, started: rec.started || Date.now(), finished: rec.finished || 0 });
+    S.nm = rec.missions; upgrade(S);
     for (let i = 0; i < S.m; i++) S.mastered[i] = 1;
     save(); render();
   };

@@ -336,7 +336,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612140933',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612140956',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -510,6 +510,10 @@ window.SIM = {
         { pic: '1️⃣', say: 'Which way is best for fixing a problem?', answer: 0, options: [O('One change → test → decide', '1️⃣'), O('Many changes → test once', '🤯', 'You will not know what worked.'), O('No testing', '🙈', 'Always test.')], why: 'One change at a time.' } ] }],
       checks: [{ q: 'Why change only one setting at a time?', answer: 0, options: [O('To know exactly what fixed it', '🎯'), O('Because Windows allows only one', '🪟', 'Windows allows many.'), O('To save electricity', '⚡', 'No.')], why: 'Isolation.' }] },
 
+    {"title":"Slow start","icon":"🚀","intro":"Some apps start <b>with Windows</b>. Disable the heavy one you do not need.","learn":[["📊","Open <b>Task Manager</b>."],["🚀","<b>Startup apps</b> tab."],["⏸","<b>Disable</b> the high-impact app you do not need."]],"read":[["🚀","<b>Startup apps</b> open by themselves when you sign in."],["🐢","<b>High</b> startup impact = makes starting slower."],["⏸","<b>Disable</b> stops it starting by itself. The app is <b>not deleted</b>."],["🛡️","Never disable <b>Windows Security</b>."]],"task":{"goal":"Make this PC start faster without removing protection.","steps":[{"t":"search","say":"Click <b>🔍 Search</b>.","ask":"Open search.","hint":"On the taskbar.","no":"Search first."},{"t":"startsearch","say":"Type <b>Task Manager</b>.","ask":"Find the app <b>Task Manager</b>.","hint":"Type its name.","no":"Type in the box.","typed":"Task Manager"},{"t":"res-taskmgr","say":"Open <b>Task Manager</b>.","ask":"Open it.","hint":"The best match.","no":"Open the app."},{"t":"tm-startup","say":"Click <b>Startup apps</b>.","ask":"Show what opens with Windows.","hint":"The rocket tab.","no":"Startup apps."},{"t":"stp-chat","say":"Select <b>ChatNow</b>.","ask":"Select the <b>heavy</b> app nobody needs at start.","hint":"High impact.","no":"Look at the impact."},{"t":"st-disable","say":"Click <b>Disable</b>.","ask":"Stop it starting by itself.","hint":"Top right.","no":"Disable."}]},"sits":[{"versions":[{"pic":"🐢","say":"Signing in takes very long. Where do you look first?","answer":0,"options":[{"t":"Task Manager › Startup apps","icon":"🚀"},{"t":"Recycle Bin","icon":"🗑️","no":"Not about starting."},{"t":"Display settings","icon":"🖥️","no":"Not about starting."}],"why":"Startup apps load at sign-in."},{"pic":"⏸","say":"What does <b>Disable</b> do?","answer":0,"options":[{"t":"Stops it starting by itself","icon":"⏸"},{"t":"Deletes the app","icon":"🗑️","no":"It stays installed."},{"t":"Deletes your files","icon":"📄","no":"No."}],"why":"The app stays installed."}]},{"versions":[{"pic":"🛡️","say":"Which one must stay on at startup?","answer":0,"options":[{"t":"Windows Security","icon":"🛡️"},{"t":"A chat app","icon":"💬","no":"Not needed at start."},{"t":"A game launcher","icon":"🎮","no":"Not needed at start."}],"why":"Protection starts with Windows."},{"pic":"📈","say":"Which app should you disable first?","answer":0,"options":[{"t":"High impact and not needed","icon":"🎯"},{"t":"The first in the list","icon":"1️⃣","no":"Order means nothing."},{"t":"All of them","icon":"🧨","no":"Some protect the PC."}],"why":"Choose by impact and need."}]}],"checks":[{"q":"Disabling a startup app uninstalls it.","answer":1,"options":[{"t":"True","icon":"✔","no":"It stays installed."},{"t":"False","icon":"✘"}],"why":"It stays installed."}]},
+    {"title":"Driver problem","icon":"🧩","intro":"A <b>driver</b> lets Windows talk to a device. A ⚠ means it needs help.","learn":[["🔍","Search <b>Device Manager</b>."],["⚠","Open the group with the warning."],["⬆","<b>Update driver › Search automatically</b>."]],"read":[["🧩","A <b>driver</b> is the software that lets Windows use a device."],["⚠","A yellow <b>warning sign</b> marks a device with a problem."],["⬆","<b>Update driver</b>, then <b>Search automatically</b>."],["🧪","After the repair, <b>test</b> the device."]],"task":{"setup":{"drv":"warn"},"goal":"Repair the printer driver.","steps":[{"t":"search","say":"Click <b>🔍 Search</b>.","ask":"Open search.","hint":"On the taskbar.","no":"Search first."},{"t":"startsearch","say":"Type <b>Device Manager</b>.","ask":"Find the app <b>Device Manager</b>.","hint":"Type its name.","no":"Type in the box.","typed":"Device Manager"},{"t":"res-devmgr","say":"Open <b>Device Manager</b>.","ask":"Open it.","hint":"The best match.","no":"Open the app."},{"t":"dm-print","say":"Open <b>Print queues</b>.","ask":"Open the group with the warning.","hint":"It has ⚠.","no":"Find the ⚠."},{"t":"dev-printer","say":"Select <b>Lab Printer</b>.","ask":"Select the sick device.","hint":"Lab Printer.","no":"Select the printer."},{"t":"drv-update","say":"Click <b>Update driver</b>.","ask":"Start the driver repair.","hint":"Top button.","no":"Update driver."},{"t":"drv-auto","say":"Click <b>Search automatically</b>.","ask":"Let Windows find the right one.","hint":"The first choice.","no":"Search automatically."}]},"sits":[{"versions":[{"pic":"⚠","say":"A device shows a yellow warning. What does it mean?","answer":0,"options":[{"t":"It has a problem","icon":"⚠"},{"t":"It is very fast","icon":"⚡","no":"No."},{"t":"It is new","icon":"✨","no":"No."}],"why":"The sign marks a problem."},{"pic":"🧩","say":"What is a <b>driver</b>?","answer":0,"options":[{"t":"Software that lets Windows use a device","icon":"🧩"},{"t":"The person who carries the PC","icon":"🚶","no":"No."},{"t":"A kind of cable","icon":"🔌","no":"It is software."}],"why":"Drivers connect Windows and devices."}]},{"versions":[{"pic":"⬆","say":"How do you let Windows find the right driver?","answer":0,"options":[{"t":"Search automatically","icon":"🔎"},{"t":"Pick any file","icon":"🎲","no":"A wrong driver can break it."},{"t":"Delete the printer folder","icon":"🗑️","no":"No."}],"why":"Windows finds a suitable driver."},{"pic":"🧪","say":"The driver is installed. What is next?","answer":0,"options":[{"t":"Test the device","icon":"🧪"},{"t":"Assume it works","icon":"🤞","no":"Prove it."},{"t":"Remove the driver","icon":"↩","no":"Why?"}],"why":"Testing proves the repair."}]}],"checks":[{"q":"A driver lets Windows use a device.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"That is its job."}],"why":"That is its job."}]},
+    {"title":"Failed update","icon":"🔁","intro":"Read the <b>error code</b>, then <b>retry</b> and check again.","learn":[["🕘","<b>Update history</b> shows the failure."],["🔢","Read the <b>error code</b>."],["🔁","Back to Windows Update › <b>Retry</b>."]],"read":[["🔢","The <b>error code</b> names the problem. Record it."],["🔁","<b>Retry</b> after you record it."],["🔌","Keep the PC <b>plugged in</b> while installing."],["📝","If it fails again, report the code."]],"task":{"setup":{"updFail":true},"goal":"Find the error code of the failed update.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-update","say":"Click <b>Windows Update</b>.","ask":"Open <b>Windows Update</b>.","hint":"Read the list: Windows Update.","no":"Look for Windows Update."},{"t":"upd-check","say":"Click <b>Check for updates</b>.","ask":"Look for updates.","hint":"Right side.","no":"Check."},{"t":"upd-install","say":"Click <b>Download & install</b>.","ask":"Install it.","hint":"The button.","no":"Install."},{"t":"upd-history","say":"Open <b>Update history</b>.","ask":"It failed. Find the record.","hint":"The clock row.","no":"Update history."},{"t":"upd-fail","say":"Click the <b>failed</b> update.","ask":"Show the <b>code</b>.","hint":"The ⚠ row.","no":"The failed one."}]},"sits":[{"versions":[{"pic":"🔢","say":"An install error appears. What do you do <b>before</b> retrying?","answer":0,"options":[{"t":"Record the error code","icon":"📝"},{"t":"Delete Windows","icon":"🗑️","no":"Never."},{"t":"Pull the plug","icon":"🔌","no":"That can damage it."}],"why":"Record first, then retry."},{"pic":"🔌","say":"What should the PC do during an install?","answer":0,"options":[{"t":"Stay plugged in","icon":"🔌"},{"t":"Run on an empty battery","icon":"🪫","no":"It may stop halfway."},{"t":"Be switched off","icon":"⏻","no":"It cannot install."}],"why":"Power must not stop."}]},{"versions":[{"pic":"🔁","say":"It failed twice with the same code. Next?","answer":0,"options":[{"t":"Report the code to the teacher or IT","icon":"🧑‍🔧"},{"t":"Retry 50 times","icon":"🔁","no":"Same result."},{"t":"Ignore it","icon":"🙈","no":"The PC stays unprotected."}],"why":"Escalate with evidence."},{"pic":"🕘","say":"Where is the record of past updates?","answer":0,"options":[{"t":"Update history","icon":"🕘"},{"t":"Startup apps","icon":"🚀","no":"No."},{"t":"Device name","icon":"🏷️","no":"No."}],"why":"History keeps the record."}]}],"checks":[{"q":"Record the error code before asking for help.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"It is the key evidence."}],"why":"It is the key evidence."}]},
+
     { title: 'Final test', icon: '🏆', boss: true,
       intro: 'No demo this time. Show everything you learned, alone.',
       learn: [['📊', 'Task Manager › End task.'], ['📄', 'Print queue.'], ['🔊', 'Sound output.']],
@@ -558,8 +562,73 @@ window.SIM.life = {
   m5s1v0: ["Testing right away shows if your fix worked.","You know in seconds if the sound is back."],
   m5s1v1: ["Careful step-by-step fixing is how real technicians work.","IT workers fix school computers this way: one change, test, then decide."],
   m5c0v0: ["Knowing exactly what fixed a problem makes you faster next time.","The same sound problem happens next month. You remember the fix and solve it in 10 seconds."],
-  m6c0v0: ["Finding the busiest part helps you fix slow computers.","You close heavy apps and the computer is fast again."]
+  m9c0v0: ["Finding the busiest part helps you fix slow computers.","You close heavy apps and the computer is fast again."]
 };
+
+// missions added 2026-12-14 (10 per grade); "was" = how many missions there were before, to move saved progress
+window.SIM.was = 7;
+Object.assign(window.SIM.life, {
+ "m6s0v0": [
+  "You find the real cause of a slow start.",
+  "Three chat apps were opening; now two are off."
+ ],
+ "m6s0v1": [
+  "You can change it without losing anything.",
+  "You open the chat app later by hand."
+ ],
+ "m6s1v0": [
+  "A faster PC must still be safe.",
+  "Speed is gained without losing the shield."
+ ],
+ "m6s1v1": [
+  "One good choice beats many random ones.",
+  "Disabling one heavy app saves half a minute."
+ ],
+ "m6c0v0": [
+  "You can turn it back on any time.",
+  "Later you enable it again in the same place."
+ ],
+ "m7s0v0": [
+  "You see which device is failing.",
+  "The warning points to the printer, not the whole PC."
+ ],
+ "m7s0v1": [
+  "Knowing this explains many device problems.",
+  "A new printer works after its driver is installed."
+ ],
+ "m7s1v0": [
+  "The safe choice avoids wrong software.",
+  "Automatic search fixes it in a minute."
+ ],
+ "m7s1v1": [
+  "A repair is done only when it works.",
+  "You print a test page before telling the class."
+ ],
+ "m7c0v0": [
+  "You know what to repair.",
+  "The sound works again after a driver update."
+ ],
+ "m8s0v0": [
+  "If it fails again you already have the evidence.",
+  "The second failure is reported with the same code."
+ ],
+ "m8s0v1": [
+  "A stopped update can break Windows.",
+  "A laptop is charged before a big update."
+ ],
+ "m8s1v0": [
+  "Knowing when to ask saves hours.",
+  "IT uses the code and fixes all the PCs."
+ ],
+ "m8s1v1": [
+  "Records show patterns.",
+  "The same update failed on three PCs."
+ ],
+ "m8c0v0": [
+  "Good evidence gets good help.",
+  "You send one clear message instead of “it does not work”."
+ ]
+});
 
 </script>
 <script>
@@ -596,11 +665,20 @@ function weak(){ return M.filter((m, i) => items(i).some(([id, mx]) => id in S.i
 
 // ---------- state ----------
 function fresh(){ return { name: '', sec: '', pid: '', phase: 'name', m: 0, step: 'learn', si: 0, ver: 0, items: {}, ok: 0, bad: 0, hints: 0, guess: 0, mastered: {}, hinted: false, time: 0, started: 0, finished: 0, done: false, best: 0, runs: 1, peeks: 0 }; }
-function load(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+// New missions were added before the Final test: an older save keeps its finished missions and does the new ones.
+function upgrade(o){
+  if (!o || !D.was || D.was === NM || o.nm === NM) return o;
+  const f = D.was - 1;   // where the old Final test was = where the first new mission is now
+  Object.keys(o.items || {}).forEach(k => { if (new RegExp('^m' + f + '[tsc]').test(k)) delete o.items[k]; });
+  if (o.mastered) delete o.mastered[f];
+  if (o.done || o.m >= f) Object.assign(o, { m: f, step: 'learn', si: 0, ver: 0, done: false, finished: 0, hinted: false, phase: 'play' });
+  o.nm = NM; return o;
+}
+function load(){ try { return upgrade(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return null; } }
 let S = Object.assign(fresh(), load() || {});
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); if (S.name && S.pid && S.phase !== 'name') { const k = saveKey(S.name, S.sec); localStorage.setItem(KEY + '.p.' + k, JSON.stringify(S)); const L = locals().filter(x => x.k !== k); L.unshift({ k, name: S.name, sec: S.sec, m: S.m, done: S.done ? 1 : 0, pts: points(), t: Date.now() }); localStorage.setItem(KEY + '.list', JSON.stringify(L.slice(0, 60))); } } catch (e) {} try { cloudSave(); } catch (e) {} }
+function save(){ S.nm = NM; try { localStorage.setItem(KEY, JSON.stringify(S)); if (S.name && S.pid && S.phase !== 'name') { const k = saveKey(S.name, S.sec); localStorage.setItem(KEY + '.p.' + k, JSON.stringify(S)); const L = locals().filter(x => x.k !== k); L.unshift({ k, name: S.name, sec: S.sec, m: S.m, done: S.done ? 1 : 0, pts: points(), t: Date.now() }); localStorage.setItem(KEY + '.list', JSON.stringify(L.slice(0, 60))); } } catch (e) {} try { cloudSave(); } catch (e) {} }
 function locals(){ try { return JSON.parse(localStorage.getItem(KEY + '.list')) || []; } catch (e) { return []; } }
-function localCopy(nm, sec){ try { return JSON.parse(localStorage.getItem(KEY + '.p.' + saveKey(nm, sec))); } catch (e) { return null; } }
+function localCopy(nm, sec){ try { return upgrade(JSON.parse(localStorage.getItem(KEY + '.p.' + saveKey(nm, sec)))); } catch (e) { return null; } }
 let wrongStreak = 0, fastStreak = 0, pauseLvl = 0, lastAct = Date.now();
 
 // ---------- cloud save (Firebase, same project as W10) ----------
@@ -1450,12 +1528,13 @@ function localBack(nm, sec, c){
 function welcomeBack(nm, sec, rec){
   const o = document.createElement('div'); o.className = 'full dim';
   o.innerHTML = '<div class="card" style="width:min(620px,100%)"><div class="kick">Saved progress found</div><h2>Welcome back, ' + esc(nm) + '!</h2><p style="font-size:17px">' +
-    (rec.done ? 'You already finished: <b>' + rec.pts + ' / 100</b>, accuracy <b>' + rec.acc + '%</b>.' : 'You stopped at <b>mission ' + (rec.m + 1) + ' of ' + NM + '</b>. Nothing is lost.') + '</p>' +
+    (rec.missions < NM ? 'New missions were added. Your work is kept.' : rec.done ? 'You already finished: <b>' + rec.pts + ' / 100</b>, accuracy <b>' + rec.acc + '%</b>.' : 'You stopped at <b>mission ' + (rec.m + 1) + ' of ' + NM + '</b>. Nothing is lost.') + '</p>' +
     '<div class="row" style="justify-content:flex-end"><button class="btn dark" id="wbn">I am a different ' + esc(nm) + '</button><button class="btn" id="wbc">▶ Continue</button></div></div>';
   document.body.appendChild(o);
   o.querySelector('#wbc').onclick = () => {
     S = Object.assign(fresh(), { name: nm, sec, pid: rec.pid, phase: 'play', m: Math.min(rec.m || 0, NM - 1), step: rec.done ? 'mdone' : (rec.step === 'mdone' ? 'mdone' : rec.step === 'sit' || rec.step === 'check' ? rec.step : 'learn'),
       items: rec.items || {}, ok: rec.ok || 0, bad: rec.bad || 0, hints: rec.hints || 0, guess: rec.guess || 0, peeks: rec.peeks || 0, time: (rec.mins || 0) * 60, done: !!rec.done, best: rec.best || 0, runs: rec.runs || 1, started: rec.started || Date.now(), finished: rec.finished || 0 });
+    S.nm = rec.missions; upgrade(S);
     for (let i = 0; i < S.m; i++) S.mastered[i] = 1;
     save(); render();
   };
