@@ -336,7 +336,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612140933',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612140956',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -576,6 +576,8 @@ window.SIM = {
           options: [{ t: 'Turn off the monitor with its button', icon: '🔘' }, { t: 'Turn the computer on again', icon: '⏻', no: 'The lesson is over. It should stay off.' }, { t: 'Leave the monitor on all night', icon: '🌙', no: 'It wastes electricity.' }], why: 'Last step: the monitor has its own power button.' } ] }],
       checks: [{ q: 'Why do we <b>not</b> hold the power button to turn off the PC?', answer: 0, options: [{ t: 'Work can be lost and files can break', icon: '💔' }, { t: 'It makes the PC faster', icon: '🚀', no: 'It does not make it faster.' }, { t: 'It is the normal way', icon: '✅', no: 'The normal way is Start › Power › Shut down.' }], why: 'Holding the button cuts the power suddenly.' }] },
 
+    {"title":"About this PC","icon":"ℹ️","intro":"Every computer has a <b>name</b> and a <b>Windows version</b>. You find them in <b>About</b>.","learn":[["⚙️","Open <b>Settings</b> (the gear)."],["ℹ️","Click <b>About</b>."],["🏷️","<b>Device name</b> = the name of this PC."]],"read":[["🏷️","The <b>Device name</b> tells which computer this is, for example LAB-PC-07."],["🪟","The <b>Edition</b> tells which Windows it has, for example Windows 11 Education."],["📣","When a PC has a problem, tell the teacher its <b>device name</b>."],["ℹ️","Both are in <b>Settings › System › About</b>."]],"task":{"goal":"Find the name of this PC and its Windows edition.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-about","say":"Click <b>About</b>.","ask":"Open <b>About</b>.","hint":"Read the list: About.","no":"Look for About."},{"t":"spec-name","say":"Click <b>Device name</b>.","ask":"Show the <b>name</b> of this PC.","hint":"The first row.","no":"Find the name."},{"t":"spec-ed","say":"Click <b>Edition</b>.","ask":"Show which <b>Windows</b> it has.","hint":"Under Windows specifications.","no":"Find the Edition."}]},"sits":[{"versions":[{"pic":"🏷️","say":"Your PC has a problem. Which fact helps the teacher <b>find it</b>?","answer":0,"options":[{"t":"The device name","icon":"🏷️"},{"t":"The wallpaper","icon":"🎨","no":"Many PCs look the same."},{"t":"The volume","icon":"🔊","no":"That changes all the time."}],"why":"The device name says which PC it is."},{"pic":"🔎","say":"Where do you find the <b>name</b> of a computer?","answer":0,"options":[{"t":"Settings › System › About","icon":"ℹ️"},{"t":"The volume button","icon":"🔊","no":"That is for sound."},{"t":"The Recycle Bin","icon":"🗑️","no":"That holds deleted files."}],"why":"About lists the facts of the PC."}]},{"versions":[{"pic":"🪟","say":"Which line tells you the <b>Windows edition</b>?","answer":0,"options":[{"t":"Edition","icon":"🪟"},{"t":"Device name","icon":"🏷️","no":"That is the PC name."},{"t":"Sound","icon":"🔊","no":"Not about Windows."}],"why":"Edition tells which Windows you have."},{"pic":"📣","say":"You want to report a broken PC. What do you say first?","answer":0,"options":[{"t":"Its device name","icon":"🏷️"},{"t":"Your favourite game","icon":"🎮","no":"That does not help."},{"t":"The time of lunch","icon":"🍱","no":"That does not help."}],"why":"The name tells which PC to fix."}]}],"checks":[{"q":"The device name is found in About.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"Settings › System › About."}],"why":"Settings › System › About."}]},
+
     { title: 'Final test', icon: '🏆', boss: true,
       intro: 'The final test! No demo, no glow. Do the whole workflow alone.',
       learn: [['🔌', 'Turn on: computer → monitor → sign in.'], ['🧮', 'Open an app with Start search.'], ['🔊', 'Fix the sound.'], ['⏻', 'Close apps, then Start › Power › Shut down.']],
@@ -651,12 +653,37 @@ window.SIM.life = {
   m7s1v0: ["Closing apps before shutting down keeps your files safe.","You close Paint and Notepad properly, so no file on the computer is broken."],
   m7s1v1: ["Turning off the screen saves electricity.","You turn off the monitor after shutting down the computer, so it does not waste electricity."],
   m7c0v0: ["Proper shutdown protects your files and the computer.","The computer works well for many years."],
-  m8s0v0: ["Knowing simple fixes lets you help your classmates.","You become the class computer helper."],
-  m8s0v1: ["Simple sound fixes help everyone in class.","Your classmate's video has no sound. You click the speaker icon, unmute it, and they can hear the lesson."],
-  m8s1v0: ["Search helps anyone find any app.","Your classmate cannot find Calculator. You show them how to type it in Start."],
-  m8s1v1: ["Sleep is best for short breaks.","Your classmate puts the computer to Sleep for the break, and their work is still open after."],
-  m8c0v0: ["Good habits keep your work safe and save energy.","Every day after class: save your work, close apps, shut down the computer, turn off the monitor."]
+  m9s0v0: ["Knowing simple fixes lets you help your classmates.","You become the class computer helper."],
+  m9s0v1: ["Simple sound fixes help everyone in class.","Your classmate's video has no sound. You click the speaker icon, unmute it, and they can hear the lesson."],
+  m9s1v0: ["Search helps anyone find any app.","Your classmate cannot find Calculator. You show them how to type it in Start."],
+  m9s1v1: ["Sleep is best for short breaks.","Your classmate puts the computer to Sleep for the break, and their work is still open after."],
+  m9c0v0: ["Good habits keep your work safe and save energy.","Every day after class: save your work, close apps, shut down the computer, turn off the monitor."]
 };
+
+// missions added 2026-12-14 (10 per grade); "was" = how many missions there were before, to move saved progress
+window.SIM.was = 9;
+Object.assign(window.SIM.life, {
+ "m8s0v0": [
+  "The right name helps someone fix the right computer.",
+  "You say “LAB-PC-07 has no sound” and the teacher goes straight to it."
+ ],
+ "m8s0v1": [
+  "Knowing where facts are saves time.",
+  "A lab helper reads the PC name in About before writing a report."
+ ],
+ "m8s1v0": [
+  "Some programs only work on some Windows.",
+  "Before installing a school app, you check the Windows edition."
+ ],
+ "m8s1v1": [
+  "Clear reports get fixed faster.",
+  "A note says “LAB-PC-07: screen flickers” and it is fixed the same day."
+ ],
+ "m8c0v0": [
+  "You can always find which computer you are using.",
+  "On a new school PC you open About and read its name."
+ ]
+});
 
 </script>
 <script>
@@ -693,11 +720,20 @@ function weak(){ return M.filter((m, i) => items(i).some(([id, mx]) => id in S.i
 
 // ---------- state ----------
 function fresh(){ return { name: '', sec: '', pid: '', phase: 'name', m: 0, step: 'learn', si: 0, ver: 0, items: {}, ok: 0, bad: 0, hints: 0, guess: 0, mastered: {}, hinted: false, time: 0, started: 0, finished: 0, done: false, best: 0, runs: 1, peeks: 0 }; }
-function load(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+// New missions were added before the Final test: an older save keeps its finished missions and does the new ones.
+function upgrade(o){
+  if (!o || !D.was || D.was === NM || o.nm === NM) return o;
+  const f = D.was - 1;   // where the old Final test was = where the first new mission is now
+  Object.keys(o.items || {}).forEach(k => { if (new RegExp('^m' + f + '[tsc]').test(k)) delete o.items[k]; });
+  if (o.mastered) delete o.mastered[f];
+  if (o.done || o.m >= f) Object.assign(o, { m: f, step: 'learn', si: 0, ver: 0, done: false, finished: 0, hinted: false, phase: 'play' });
+  o.nm = NM; return o;
+}
+function load(){ try { return upgrade(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return null; } }
 let S = Object.assign(fresh(), load() || {});
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); if (S.name && S.pid && S.phase !== 'name') { const k = saveKey(S.name, S.sec); localStorage.setItem(KEY + '.p.' + k, JSON.stringify(S)); const L = locals().filter(x => x.k !== k); L.unshift({ k, name: S.name, sec: S.sec, m: S.m, done: S.done ? 1 : 0, pts: points(), t: Date.now() }); localStorage.setItem(KEY + '.list', JSON.stringify(L.slice(0, 60))); } } catch (e) {} try { cloudSave(); } catch (e) {} }
+function save(){ S.nm = NM; try { localStorage.setItem(KEY, JSON.stringify(S)); if (S.name && S.pid && S.phase !== 'name') { const k = saveKey(S.name, S.sec); localStorage.setItem(KEY + '.p.' + k, JSON.stringify(S)); const L = locals().filter(x => x.k !== k); L.unshift({ k, name: S.name, sec: S.sec, m: S.m, done: S.done ? 1 : 0, pts: points(), t: Date.now() }); localStorage.setItem(KEY + '.list', JSON.stringify(L.slice(0, 60))); } } catch (e) {} try { cloudSave(); } catch (e) {} }
 function locals(){ try { return JSON.parse(localStorage.getItem(KEY + '.list')) || []; } catch (e) { return []; } }
-function localCopy(nm, sec){ try { return JSON.parse(localStorage.getItem(KEY + '.p.' + saveKey(nm, sec))); } catch (e) { return null; } }
+function localCopy(nm, sec){ try { return upgrade(JSON.parse(localStorage.getItem(KEY + '.p.' + saveKey(nm, sec)))); } catch (e) { return null; } }
 let wrongStreak = 0, fastStreak = 0, pauseLvl = 0, lastAct = Date.now();
 
 // ---------- cloud save (Firebase, same project as W10) ----------
@@ -1547,12 +1583,13 @@ function localBack(nm, sec, c){
 function welcomeBack(nm, sec, rec){
   const o = document.createElement('div'); o.className = 'full dim';
   o.innerHTML = '<div class="card" style="width:min(620px,100%)"><div class="kick">Saved progress found</div><h2>Welcome back, ' + esc(nm) + '!</h2><p style="font-size:17px">' +
-    (rec.done ? 'You already finished: <b>' + rec.pts + ' / 100</b>, accuracy <b>' + rec.acc + '%</b>.' : 'You stopped at <b>mission ' + (rec.m + 1) + ' of ' + NM + '</b>. Nothing is lost.') + '</p>' +
+    (rec.missions < NM ? 'New missions were added. Your work is kept.' : rec.done ? 'You already finished: <b>' + rec.pts + ' / 100</b>, accuracy <b>' + rec.acc + '%</b>.' : 'You stopped at <b>mission ' + (rec.m + 1) + ' of ' + NM + '</b>. Nothing is lost.') + '</p>' +
     '<div class="row" style="justify-content:flex-end"><button class="btn dark" id="wbn">I am a different ' + esc(nm) + '</button><button class="btn" id="wbc">▶ Continue</button></div></div>';
   document.body.appendChild(o);
   o.querySelector('#wbc').onclick = () => {
     S = Object.assign(fresh(), { name: nm, sec, pid: rec.pid, phase: 'play', m: Math.min(rec.m || 0, NM - 1), step: rec.done ? 'mdone' : (rec.step === 'mdone' ? 'mdone' : rec.step === 'sit' || rec.step === 'check' ? rec.step : 'learn'),
       items: rec.items || {}, ok: rec.ok || 0, bad: rec.bad || 0, hints: rec.hints || 0, guess: rec.guess || 0, peeks: rec.peeks || 0, time: (rec.mins || 0) * 60, done: !!rec.done, best: rec.best || 0, runs: rec.runs || 1, started: rec.started || Date.now(), finished: rec.finished || 0 });
+    S.nm = rec.missions; upgrade(S);
     for (let i = 0; i < S.m; i++) S.mastered[i] = 1;
     save(); render();
   };

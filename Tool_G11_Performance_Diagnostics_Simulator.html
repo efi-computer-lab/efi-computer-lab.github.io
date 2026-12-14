@@ -336,7 +336,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612140933',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612140956',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -523,6 +523,9 @@ window.SIM = {
         { pic: '🔁', say: 'The change did <b>not</b> help (same time). Next?', answer: 0, options: [O('Undo it, then test the next idea', '↩'), O('Keep it and add more changes', '➕', 'Undo what did not help.'), O('Stop', '🛑', 'Try the next one.')], why: 'Keep or undo, one at a time.' } ] }],
       checks: [{ q: 'Validate success with…', answer: 0, options: [O('Identical before-and-after workloads', '⚖'), O('Different workloads', '🎲', 'Not fair.'), O('No measurement', '🙈', 'Measure.')], why: 'Same workload.' }] },
 
+    {"title":"Frozen app","icon":"🧊","intro":"End <b>only</b> the app that is <b>Not responding</b>.","learn":[["📊","Open <b>Task Manager</b>."],["🔎","Find <b>Not responding</b>."],["⊘","Select it › <b>End task</b>."]],"read":[["🧊","<b>Not responding</b> = the app stopped answering."],["⏳","Wait a little first: it may only be busy."],["⊘","<b>End task</b> closes it at once; <b>unsaved work</b> in it is lost."],["🎯","End only the frozen one."]],"task":{"setup":{"app":"calc","frozen":true},"goal":"Close the frozen app and nothing else.","steps":[{"t":"search","say":"Click <b>🔍 Search</b>.","ask":"Open search.","hint":"On the taskbar.","no":"Search first."},{"t":"startsearch","say":"Type <b>Task Manager</b>.","ask":"Find the app <b>Task Manager</b>.","hint":"Type its name.","no":"Type in the box.","typed":"Task Manager"},{"t":"res-taskmgr","say":"Open <b>Task Manager</b>.","ask":"Open it.","hint":"The best match.","no":"Open the app."},{"t":"proc-calc","say":"Select <b>Calculator</b> (Not responding).","ask":"Select the app that <b>stopped answering</b>.","hint":"Read the Status column.","no":"Only the frozen one."},{"t":"tm-end","say":"Click <b>End task</b>.","ask":"Close it.","hint":"Top right.","no":"End task."}]},"sits":[{"versions":[{"pic":"🧊","say":"One app says <b>Not responding</b> after a long wait.","answer":0,"options":[{"t":"End that task only","icon":"⊘"},{"t":"Pull the power plug","icon":"🔌","no":"All work is lost."},{"t":"End every task","icon":"🧨","no":"You would lose more."}],"why":"End only the frozen app."},{"pic":"⏳","say":"An app paused for two seconds. First step?","answer":0,"options":[{"t":"Wait a little","icon":"⏳"},{"t":"End task at once","icon":"⊘","no":"It may only be busy."},{"t":"Reinstall Windows","icon":"🪟","no":"Far too much."}],"why":"Give it a moment."}]},{"versions":[{"pic":"📄","say":"What happens to unsaved work in an ended task?","answer":0,"options":[{"t":"It is lost","icon":"⚠"},{"t":"It is saved for you","icon":"✨","no":"No."},{"t":"It goes to the cloud","icon":"☁","no":"Not by itself."}],"why":"End task does not save."},{"pic":"🔎","say":"Where do you see which app is frozen?","answer":0,"options":[{"t":"Task Manager status column","icon":"📊"},{"t":"Display settings","icon":"🖥️","no":"No."},{"t":"Recycle Bin","icon":"🗑️","no":"No."}],"why":"Status shows Not responding."}]}],"checks":[{"q":"End task saves your file first.","answer":1,"options":[{"t":"True","icon":"✔","no":"It closes at once."},{"t":"False","icon":"✘"}],"why":"It closes at once."}]},
+    {"title":"Update failure","icon":"🔁","intro":"Collect the <b>error code</b> before you try a fix.","learn":[["🔄","<b>Windows Update</b>."],["🕘","<b>Update history</b>."],["🔢","Open the failed item: <b>error code</b>."]],"read":[["🕘","<b>History</b> shows what failed and when."],["🔢","The <b>error code</b> lets you search for the exact cause."],["1️⃣","Change <b>one</b> thing, then test again."],["📝","Write: code, what you tried, result."]],"task":{"setup":{"updFail":true},"goal":"Collect the evidence of the failed update.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-update","say":"Click <b>Windows Update</b>.","ask":"Open <b>Windows Update</b>.","hint":"Read the list: Windows Update.","no":"Look for Windows Update."},{"t":"upd-check","say":"Click <b>Check for updates</b>.","ask":"Look for updates.","hint":"Right side.","no":"Check."},{"t":"upd-install","say":"Click <b>Download & install</b>.","ask":"Install it.","hint":"The button.","no":"Install."},{"t":"upd-history","say":"Open <b>Update history</b>.","ask":"Find the record of the failure.","hint":"Clock row.","no":"History."},{"t":"upd-fail","say":"Open the <b>failed</b> update.","ask":"Show the exact cause code.","hint":"The ⚠ row.","no":"The failed one."}]},"sits":[{"versions":[{"pic":"🔢","say":"Which note helps IT the most?","answer":0,"options":[{"t":"Code, what I tried, result","icon":"📝"},{"t":"“Computer bad”","icon":"🤷","no":"No facts."},{"t":"A screenshot of the wallpaper","icon":"🎨","no":"Not useful."}],"why":"Facts lead to the fix."},{"pic":"1️⃣","say":"You want to know which fix worked.","answer":0,"options":[{"t":"Change one thing, then test","icon":"🧪"},{"t":"Change five things at once","icon":"🎲","no":"You cannot tell which helped."},{"t":"Change nothing and hope","icon":"🤞","no":"Nothing improves."}],"why":"One change at a time."}]},{"versions":[{"pic":"🕘","say":"When did the update fail? Where is that written?","answer":0,"options":[{"t":"Update history","icon":"🕘"},{"t":"Startup apps","icon":"🚀","no":"No."},{"t":"Sound settings","icon":"🔊","no":"No."}],"why":"History has the dates."},{"pic":"🔎","say":"Why is the exact code useful?","answer":0,"options":[{"t":"It points to the exact cause","icon":"🎯"},{"t":"It makes the PC faster","icon":"⚡","no":"No."},{"t":"It deletes the error","icon":"🗑️","no":"No."}],"why":"A code is specific."}]}],"checks":[{"q":"Change one thing, then test.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"Then you know what helped."}],"why":"Then you know what helped."}]},
+
     { title: 'Final test', icon: '🏆', boss: true,
       intro: 'No demo this time. Show everything you learned, alone.',
       learn: [['🚀', 'Startup apps.'], ['🧹', 'Temporary files.'], ['📈', 'Performance graphs.']],
@@ -580,8 +583,53 @@ window.SIM.life = {
   m6s1v0: ["Numbers show clearly that your work made things better.","The same video export took 90 s before and 60 s after. You can show your teacher the computer is now faster."],
   m6s1v1: ["Undoing changes that did not help keeps the computer clean and working.","Turning off a computer effect did not help, so you turn it back on and test the next idea."],
   m6c0v0: ["Fair before-and-after tests are how real professionals prove their work.","IT staff time the same computer task before and after a change, then decide if it helped."],
-  m7c0v0: ["Knowing what makes a computer fast helps you choose and care for computers.","When your family buys a laptop, you can help choose one that stays fast."]
+  m9c0v0: ["Knowing what makes a computer fast helps you choose and care for computers.","When your family buys a laptop, you can help choose one that stays fast."]
 };
+
+// missions added 2026-12-14 (10 per grade); "was" = how many missions there were before, to move saved progress
+window.SIM.was = 8;
+Object.assign(window.SIM.life, {
+ "m7s0v0": [
+  "The rest of your work stays open.",
+  "Your document stays; only the calculator closes."
+ ],
+ "m7s0v1": [
+  "Ending too early loses work.",
+  "The video editor comes back after a short wait."
+ ],
+ "m7s1v0": [
+  "This is why you save often.",
+  "The saved version from five minutes ago is what remains."
+ ],
+ "m7s1v1": [
+  "You act on facts, not guesses.",
+  "The list shows exactly which app is stuck."
+ ],
+ "m7c0v0": [
+  "Knowing the risk, you save often.",
+  "A careful user waits before ending."
+ ],
+ "m8s0v0": [
+  "Good notes end repeat problems.",
+  "The next technician does not repeat your tries."
+ ],
+ "m8s0v1": [
+  "You learn the real cause.",
+  "Freeing space alone made the update work."
+ ],
+ "m8s1v0": [
+  "Dates help link a problem to a change.",
+  "The failure began the day the drive filled."
+ ],
+ "m8s1v1": [
+  "Searching the code finds the right fix.",
+  "Searching 0x800f0922 gives the right steps."
+ ],
+ "m8c0v0": [
+  "This is how technicians work.",
+  "The log shows which single step solved it."
+ ]
+});
 
 </script>
 <script>
@@ -618,11 +666,20 @@ function weak(){ return M.filter((m, i) => items(i).some(([id, mx]) => id in S.i
 
 // ---------- state ----------
 function fresh(){ return { name: '', sec: '', pid: '', phase: 'name', m: 0, step: 'learn', si: 0, ver: 0, items: {}, ok: 0, bad: 0, hints: 0, guess: 0, mastered: {}, hinted: false, time: 0, started: 0, finished: 0, done: false, best: 0, runs: 1, peeks: 0 }; }
-function load(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+// New missions were added before the Final test: an older save keeps its finished missions and does the new ones.
+function upgrade(o){
+  if (!o || !D.was || D.was === NM || o.nm === NM) return o;
+  const f = D.was - 1;   // where the old Final test was = where the first new mission is now
+  Object.keys(o.items || {}).forEach(k => { if (new RegExp('^m' + f + '[tsc]').test(k)) delete o.items[k]; });
+  if (o.mastered) delete o.mastered[f];
+  if (o.done || o.m >= f) Object.assign(o, { m: f, step: 'learn', si: 0, ver: 0, done: false, finished: 0, hinted: false, phase: 'play' });
+  o.nm = NM; return o;
+}
+function load(){ try { return upgrade(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return null; } }
 let S = Object.assign(fresh(), load() || {});
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); if (S.name && S.pid && S.phase !== 'name') { const k = saveKey(S.name, S.sec); localStorage.setItem(KEY + '.p.' + k, JSON.stringify(S)); const L = locals().filter(x => x.k !== k); L.unshift({ k, name: S.name, sec: S.sec, m: S.m, done: S.done ? 1 : 0, pts: points(), t: Date.now() }); localStorage.setItem(KEY + '.list', JSON.stringify(L.slice(0, 60))); } } catch (e) {} try { cloudSave(); } catch (e) {} }
+function save(){ S.nm = NM; try { localStorage.setItem(KEY, JSON.stringify(S)); if (S.name && S.pid && S.phase !== 'name') { const k = saveKey(S.name, S.sec); localStorage.setItem(KEY + '.p.' + k, JSON.stringify(S)); const L = locals().filter(x => x.k !== k); L.unshift({ k, name: S.name, sec: S.sec, m: S.m, done: S.done ? 1 : 0, pts: points(), t: Date.now() }); localStorage.setItem(KEY + '.list', JSON.stringify(L.slice(0, 60))); } } catch (e) {} try { cloudSave(); } catch (e) {} }
 function locals(){ try { return JSON.parse(localStorage.getItem(KEY + '.list')) || []; } catch (e) { return []; } }
-function localCopy(nm, sec){ try { return JSON.parse(localStorage.getItem(KEY + '.p.' + saveKey(nm, sec))); } catch (e) { return null; } }
+function localCopy(nm, sec){ try { return upgrade(JSON.parse(localStorage.getItem(KEY + '.p.' + saveKey(nm, sec)))); } catch (e) { return null; } }
 let wrongStreak = 0, fastStreak = 0, pauseLvl = 0, lastAct = Date.now();
 
 // ---------- cloud save (Firebase, same project as W10) ----------
@@ -1472,12 +1529,13 @@ function localBack(nm, sec, c){
 function welcomeBack(nm, sec, rec){
   const o = document.createElement('div'); o.className = 'full dim';
   o.innerHTML = '<div class="card" style="width:min(620px,100%)"><div class="kick">Saved progress found</div><h2>Welcome back, ' + esc(nm) + '!</h2><p style="font-size:17px">' +
-    (rec.done ? 'You already finished: <b>' + rec.pts + ' / 100</b>, accuracy <b>' + rec.acc + '%</b>.' : 'You stopped at <b>mission ' + (rec.m + 1) + ' of ' + NM + '</b>. Nothing is lost.') + '</p>' +
+    (rec.missions < NM ? 'New missions were added. Your work is kept.' : rec.done ? 'You already finished: <b>' + rec.pts + ' / 100</b>, accuracy <b>' + rec.acc + '%</b>.' : 'You stopped at <b>mission ' + (rec.m + 1) + ' of ' + NM + '</b>. Nothing is lost.') + '</p>' +
     '<div class="row" style="justify-content:flex-end"><button class="btn dark" id="wbn">I am a different ' + esc(nm) + '</button><button class="btn" id="wbc">▶ Continue</button></div></div>';
   document.body.appendChild(o);
   o.querySelector('#wbc').onclick = () => {
     S = Object.assign(fresh(), { name: nm, sec, pid: rec.pid, phase: 'play', m: Math.min(rec.m || 0, NM - 1), step: rec.done ? 'mdone' : (rec.step === 'mdone' ? 'mdone' : rec.step === 'sit' || rec.step === 'check' ? rec.step : 'learn'),
       items: rec.items || {}, ok: rec.ok || 0, bad: rec.bad || 0, hints: rec.hints || 0, guess: rec.guess || 0, peeks: rec.peeks || 0, time: (rec.mins || 0) * 60, done: !!rec.done, best: rec.best || 0, runs: rec.runs || 1, started: rec.started || Date.now(), finished: rec.finished || 0 });
+    S.nm = rec.missions; upgrade(S);
     for (let i = 0; i < S.m; i++) S.mastered[i] = 1;
     save(); render();
   };

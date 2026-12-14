@@ -336,7 +336,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612140933',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612140956',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -490,6 +490,10 @@ window.SIM = {
         { pic: '🖨️', say: 'Which is also part of the weekly check?', answer: 0, options: [O('Test printers and peripherals', '🖨️'), O('Uninstall the browser', '🌐', 'No.'), O('Turn off antivirus', '🛑', 'Never.')], why: 'Test printers and peripherals.' } ] }],
       checks: [{ q: 'Verify available free space is part of the weekly check.', answer: 0, options: [O('True', '✔'), O('False', '✘', 'It is.')], why: 'Updates, free space, printers.' }] },
 
+    {"title":"Failed update log","icon":"🧾","intro":"As lab lead, <b>record evidence</b> before anyone repairs.","learn":[["🔄","<b>Windows Update › Update history</b>."],["🔢","Record the <b>error code</b>."],["🧾","Log: PC, date, code, action, result."]],"read":[["🧾","A good log has: <b>PC name, date, error code, action, result</b>."],["🔢","Copy the code exactly."],["👥","A log lets the <b>next person</b> continue without repeating."],["✅","Close a case only after you <b>test</b>."]],"task":{"setup":{"updFail":true},"goal":"Collect the error code for the maintenance log.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-update","say":"Click <b>Windows Update</b>.","ask":"Open <b>Windows Update</b>.","hint":"Read the list: Windows Update.","no":"Look for Windows Update."},{"t":"upd-check","say":"Click <b>Check for updates</b>.","ask":"Look for updates.","hint":"Right side.","no":"Check."},{"t":"upd-install","say":"Click <b>Download & install</b>.","ask":"Install it.","hint":"The button.","no":"Install."},{"t":"upd-history","say":"Open <b>Update history</b>.","ask":"Get the record.","hint":"Clock row.","no":"History."},{"t":"upd-fail","say":"Open the <b>failed</b> update.","ask":"Get the code for the log.","hint":"The ⚠ row.","no":"The failed one."}]},"sits":[{"versions":[{"pic":"🧾","say":"Which log entry is complete?","answer":0,"options":[{"t":"PC-07, 12/10, 0x800f0922, retried, failed","icon":"✅"},{"t":"Update broken","icon":"🤷","no":"Which PC? Which error?"},{"t":"Fixed it, I think","icon":"🤔","no":"No proof."}],"why":"Who, when, what, action, result."},{"pic":"✅","say":"When can you close the case?","answer":0,"options":[{"t":"After testing that it works","icon":"🧪"},{"t":"As soon as you click Retry","icon":"🔁","no":"It may fail again."},{"t":"At the end of the day anyway","icon":"🕓","no":"Time does not fix it."}],"why":"Test before closing."}]},{"versions":[{"pic":"👥","say":"Why keep a log at all?","answer":0,"options":[{"t":"So others can continue and see patterns","icon":"📈"},{"t":"To fill paper","icon":"📄","no":"No."},{"t":"To blame someone","icon":"👉","no":"Not the aim."}],"why":"Logs share knowledge."},{"pic":"🔢","say":"You copied the code with one digit wrong.","answer":0,"options":[{"t":"It points to the wrong problem","icon":"❌"},{"t":"No difference","icon":"🙂","no":"Codes must be exact."},{"t":"It fixes it","icon":"✨","no":"No."}],"why":"Copy exactly."}]}],"checks":[{"q":"A case is closed only after a test.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"Test proves the fix."}],"why":"Test proves the fix."}]},
+    {"title":"Stuck print queue","icon":"🖨️","intro":"One stuck job blocks <b>everyone</b>. Cancel it, then prove the fix.","learn":[["🖨️","Lab Printer › <b>Print queue</b>."],["✕","Cancel the <b>stuck job</b>."],["🧪","Print a <b>test page</b>."]],"read":[["📄","The <b>queue</b> is the line of documents waiting."],["⛔","A job with an <b>error</b> blocks the jobs behind it."],["✕","Cancel only the <b>stuck</b> job, and tell its owner."],["🧪","A <b>test page</b> proves the repair."]],"task":{"setup":{"pq":["Science report.pdf"]},"goal":"Clear the stuck job and prove the printer works.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-bluetooth","say":"Click <b>Bluetooth & devices</b>.","ask":"Open <b>Bluetooth & devices</b>.","hint":"Read the list: Bluetooth & devices.","no":"Look for Bluetooth & devices."},{"t":"set-printers","say":"Click <b>Printers & scanners</b>.","ask":"Open <b>Printers & scanners</b>.","hint":"Read the list: Printers & scanners.","no":"Look for Printers & scanners."},{"t":"pr-lab","say":"Click <b>Lab Printer</b>.","ask":"Open <b>Lab Printer</b>.","hint":"Read the list: Lab Printer.","no":"Look for Lab Printer."},{"t":"pr-queue","say":"Open the <b>print queue</b>.","ask":"See what is <b>waiting</b>.","hint":"The document row.","no":"Open the queue."},{"t":"pq-cancel","say":"Cancel the <b>stuck job</b>.","ask":"Remove what blocks the line.","hint":"The ✕ button.","no":"Cancel the job."},{"t":"pq-close","say":"Click <b>Close</b>.","ask":"Leave the queue.","hint":"Bottom.","no":"Close."},{"t":"pr-test","say":"Print a <b>test page</b>.","ask":"Prove the repair.","hint":"Test tube row.","no":"Test page."}]},"sits":[{"versions":[{"pic":"⛔","say":"Nobody can print. One job shows <b>Error</b>.","answer":0,"options":[{"t":"Cancel that job, then test","icon":"✕"},{"t":"Everyone clicks Print again","icon":"🖨️","no":"The line gets longer."},{"t":"Buy a new printer","icon":"🛒","no":"Not needed yet."}],"why":"Remove the blocker, then verify."},{"pic":"👤","say":"The stuck job belongs to a classmate.","answer":0,"options":[{"t":"Cancel it and tell them","icon":"🗣️"},{"t":"Cancel it and say nothing","icon":"🤐","no":"They wait for a page that never comes."},{"t":"Leave the lab blocked","icon":"🚧","no":"Others need to print."}],"why":"Tell the owner."}]},{"versions":[{"pic":"📄","say":"What is the print queue?","answer":0,"options":[{"t":"Documents waiting to print","icon":"📄"},{"t":"A list of apps","icon":"🧩","no":"No."},{"t":"The paper tray","icon":"📥","no":"No."}],"why":"It is the waiting line."},{"pic":"🧪","say":"How do you know the printer is fixed?","answer":0,"options":[{"t":"A test page comes out","icon":"✔"},{"t":"The queue window is closed","icon":"✕","no":"That proves nothing."},{"t":"You feel sure","icon":"🙂","no":"Feelings are not proof."}],"why":"A real page is proof."}]}],"checks":[{"q":"A stuck job can block the jobs behind it.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"The queue is a line."}],"why":"The queue is a line."}]},
+    {"title":"Lab startup load","icon":"🚀","intro":"Cut slow sign-ins across the lab <b>without weakening protection</b>.","learn":[["📊","<b>Task Manager › Startup apps</b>."],["📈","Compare <b>impact</b> and <b>need</b>."],["📝","Test on one PC, then tell the others."]],"read":[["📈","Judge by <b>impact</b> and by <b>need</b>."],["🛡️","Security software stays <b>enabled</b>."],["🧪","Change <b>one PC</b> first and test it before changing all."],["📝","Record what you changed so it can be undone."]],"task":{"goal":"Disable the one heavy, unnecessary startup app.","steps":[{"t":"search","say":"Click <b>🔍 Search</b>.","ask":"Open search.","hint":"On the taskbar.","no":"Search first."},{"t":"startsearch","say":"Type <b>Task Manager</b>.","ask":"Find the app <b>Task Manager</b>.","hint":"Type its name.","no":"Type in the box.","typed":"Task Manager"},{"t":"res-taskmgr","say":"Open <b>Task Manager</b>.","ask":"Open it.","hint":"The best match.","no":"Open the app."},{"t":"tm-startup","say":"Click <b>Startup apps</b>.","ask":"Show the startup list.","hint":"Rocket tab.","no":"Startup apps."},{"t":"stp-chat","say":"Select the heavy app.","ask":"Select by <b>impact and need</b>.","hint":"High impact.","no":"Read the columns."},{"t":"st-disable","say":"Click <b>Disable</b>.","ask":"Turn off auto start.","hint":"Top right.","no":"Disable."}]},"sits":[{"versions":[{"pic":"🧪","say":"You want to change startup apps on 20 PCs.","answer":0,"options":[{"t":"Try one PC and test first","icon":"🧪"},{"t":"Change all 20 at once","icon":"🧨","no":"A mistake hits everyone."},{"t":"Change none ever","icon":"🚫","no":"The problem stays."}],"why":"Pilot, test, then roll out."},{"pic":"📝","say":"Why record what you disabled?","answer":0,"options":[{"t":"So it can be undone","icon":"↩"},{"t":"To show off","icon":"😎","no":"No."},{"t":"It speeds the PC","icon":"⚡","no":"Writing does not."}],"why":"Records make changes reversible."}]},{"versions":[{"pic":"🛡️","say":"Security software has some startup impact.","answer":0,"options":[{"t":"Keep it enabled","icon":"🛡️"},{"t":"Disable it for speed","icon":"⚡","no":"That removes protection."},{"t":"Delete it","icon":"🗑️","no":"Never."}],"why":"Protection is not optional."},{"pic":"📈","say":"Best candidate to disable?","answer":0,"options":[{"t":"High impact and not needed","icon":"🎯"},{"t":"Low impact and needed","icon":"📌","no":"Little gain, real loss."},{"t":"A random one","icon":"🎲","no":"Decide with evidence."}],"why":"Impact and need together."}]}],"checks":[{"q":"Test on one PC before changing the whole lab.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"Then mistakes stay small."}],"why":"Then mistakes stay small."}]},
+
     { title: 'Final test', icon: '🏆', boss: true, card: CARD,
       intro: 'No demo this time. Use the Command Card and show everything, alone.',
       learn: [['⬛', 'Open cmd.'], ['🌐', 'Address, gateway, ping.'], ['📁', 'List folders.']],
@@ -532,8 +536,73 @@ window.SIM.life = {
   m5s1v0: ["Updates protect computers from viruses and fix problems that make them slow.","A school that keeps its computers updated is much safer from viruses."],
   m5s1v1: ["Checking printers and devices early avoids surprises when people need them.","You find a printer problem on Friday, not on exam day."],
   m5c0v0: ["Computers need free space to save work and install updates.","A full computer cannot save students' projects, so checking space prevents lost work."],
-  m6c0v0: ["Knowing safe commands lets you check computers without breaking anything.","New IT workers use safe commands to look first, then decide what to fix."]
+  m9c0v0: ["Knowing safe commands lets you check computers without breaking anything.","New IT workers use safe commands to look first, then decide what to fix."]
 };
+
+// missions added 2026-12-14 (10 per grade); "was" = how many missions there were before, to move saved progress
+window.SIM.was = 7;
+Object.assign(window.SIM.life, {
+ "m6s0v0": [
+  "Complete logs save the whole team time.",
+  "Next week another helper continues from your line."
+ ],
+ "m6s0v1": [
+  "Closed cases should stay closed.",
+  "You confirm “up to date”, then mark it done."
+ ],
+ "m6s1v0": [
+  "Patterns show problems across many PCs.",
+  "Three PCs with one code show one common cause."
+ ],
+ "m6s1v1": [
+  "Exact data gives correct decisions.",
+  "The team loses an hour on the wrong fix."
+ ],
+ "m6c0v0": [
+  "Reliable work is trusted work.",
+  "The teacher trusts your “fixed” because you tested."
+ ],
+ "m7s0v0": [
+  "One small fix restores the whole lab.",
+  "The class prints again in two minutes."
+ ],
+ "m7s0v1": [
+  "Good support includes telling people.",
+  "They print it again and get their report."
+ ],
+ "m7s1v0": [
+  "You can see why nothing prints.",
+  "You see four jobs waiting behind one error."
+ ],
+ "m7s1v1": [
+  "Proof prevents a second complaint.",
+  "You hand the test page to the teacher."
+ ],
+ "m7c0v0": [
+  "You know where to look first.",
+  "You open the queue before touching cables."
+ ],
+ "m8s0v0": [
+  "Small tests stop big mistakes.",
+  "One PC shows a needed app was disabled, before 20 are touched."
+ ],
+ "m8s0v1": [
+  "Others can fix it if something breaks.",
+  "A teacher misses an app; your note shows how to restore it."
+ ],
+ "m8s1v0": [
+  "Speed is not worth an infected lab.",
+  "The shield stays on while the chat app is off."
+ ],
+ "m8s1v1": [
+  "Evidence gives the biggest gain for the least risk.",
+  "One change saves 30 seconds on every sign-in."
+ ],
+ "m8c0v0": [
+  "This is how IT teams work safely.",
+  "The pilot PC works well, so the others follow."
+ ]
+});
 
 </script>
 <script>
@@ -570,11 +639,20 @@ function weak(){ return M.filter((m, i) => items(i).some(([id, mx]) => id in S.i
 
 // ---------- state ----------
 function fresh(){ return { name: '', sec: '', pid: '', phase: 'name', m: 0, step: 'learn', si: 0, ver: 0, items: {}, ok: 0, bad: 0, hints: 0, guess: 0, mastered: {}, hinted: false, time: 0, started: 0, finished: 0, done: false, best: 0, runs: 1, peeks: 0 }; }
-function load(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+// New missions were added before the Final test: an older save keeps its finished missions and does the new ones.
+function upgrade(o){
+  if (!o || !D.was || D.was === NM || o.nm === NM) return o;
+  const f = D.was - 1;   // where the old Final test was = where the first new mission is now
+  Object.keys(o.items || {}).forEach(k => { if (new RegExp('^m' + f + '[tsc]').test(k)) delete o.items[k]; });
+  if (o.mastered) delete o.mastered[f];
+  if (o.done || o.m >= f) Object.assign(o, { m: f, step: 'learn', si: 0, ver: 0, done: false, finished: 0, hinted: false, phase: 'play' });
+  o.nm = NM; return o;
+}
+function load(){ try { return upgrade(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return null; } }
 let S = Object.assign(fresh(), load() || {});
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); if (S.name && S.pid && S.phase !== 'name') { const k = saveKey(S.name, S.sec); localStorage.setItem(KEY + '.p.' + k, JSON.stringify(S)); const L = locals().filter(x => x.k !== k); L.unshift({ k, name: S.name, sec: S.sec, m: S.m, done: S.done ? 1 : 0, pts: points(), t: Date.now() }); localStorage.setItem(KEY + '.list', JSON.stringify(L.slice(0, 60))); } } catch (e) {} try { cloudSave(); } catch (e) {} }
+function save(){ S.nm = NM; try { localStorage.setItem(KEY, JSON.stringify(S)); if (S.name && S.pid && S.phase !== 'name') { const k = saveKey(S.name, S.sec); localStorage.setItem(KEY + '.p.' + k, JSON.stringify(S)); const L = locals().filter(x => x.k !== k); L.unshift({ k, name: S.name, sec: S.sec, m: S.m, done: S.done ? 1 : 0, pts: points(), t: Date.now() }); localStorage.setItem(KEY + '.list', JSON.stringify(L.slice(0, 60))); } } catch (e) {} try { cloudSave(); } catch (e) {} }
 function locals(){ try { return JSON.parse(localStorage.getItem(KEY + '.list')) || []; } catch (e) { return []; } }
-function localCopy(nm, sec){ try { return JSON.parse(localStorage.getItem(KEY + '.p.' + saveKey(nm, sec))); } catch (e) { return null; } }
+function localCopy(nm, sec){ try { return upgrade(JSON.parse(localStorage.getItem(KEY + '.p.' + saveKey(nm, sec)))); } catch (e) { return null; } }
 let wrongStreak = 0, fastStreak = 0, pauseLvl = 0, lastAct = Date.now();
 
 // ---------- cloud save (Firebase, same project as W10) ----------
@@ -1424,12 +1502,13 @@ function localBack(nm, sec, c){
 function welcomeBack(nm, sec, rec){
   const o = document.createElement('div'); o.className = 'full dim';
   o.innerHTML = '<div class="card" style="width:min(620px,100%)"><div class="kick">Saved progress found</div><h2>Welcome back, ' + esc(nm) + '!</h2><p style="font-size:17px">' +
-    (rec.done ? 'You already finished: <b>' + rec.pts + ' / 100</b>, accuracy <b>' + rec.acc + '%</b>.' : 'You stopped at <b>mission ' + (rec.m + 1) + ' of ' + NM + '</b>. Nothing is lost.') + '</p>' +
+    (rec.missions < NM ? 'New missions were added. Your work is kept.' : rec.done ? 'You already finished: <b>' + rec.pts + ' / 100</b>, accuracy <b>' + rec.acc + '%</b>.' : 'You stopped at <b>mission ' + (rec.m + 1) + ' of ' + NM + '</b>. Nothing is lost.') + '</p>' +
     '<div class="row" style="justify-content:flex-end"><button class="btn dark" id="wbn">I am a different ' + esc(nm) + '</button><button class="btn" id="wbc">▶ Continue</button></div></div>';
   document.body.appendChild(o);
   o.querySelector('#wbc').onclick = () => {
     S = Object.assign(fresh(), { name: nm, sec, pid: rec.pid, phase: 'play', m: Math.min(rec.m || 0, NM - 1), step: rec.done ? 'mdone' : (rec.step === 'mdone' ? 'mdone' : rec.step === 'sit' || rec.step === 'check' ? rec.step : 'learn'),
       items: rec.items || {}, ok: rec.ok || 0, bad: rec.bad || 0, hints: rec.hints || 0, guess: rec.guess || 0, peeks: rec.peeks || 0, time: (rec.mins || 0) * 60, done: !!rec.done, best: rec.best || 0, runs: rec.runs || 1, started: rec.started || Date.now(), finished: rec.finished || 0 });
+    S.nm = rec.missions; upgrade(S);
     for (let i = 0; i < S.m; i++) S.mastered[i] = 1;
     save(); render();
   };

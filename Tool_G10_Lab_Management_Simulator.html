@@ -336,7 +336,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612140933',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612140956',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -487,6 +487,11 @@ window.SIM = {
         { pic: '✅', say: 'A game asks you to turn <b>off</b> real-time protection.', answer: 0, options: [O('Keep it on: do not use that game', '✅'), O('Turn it off just for today', '🛑', 'Keep real-time protection active.'), O('Turn it off forever', '⛔', 'Never.')], why: 'Keep real-time protection active while using the PC.' } ] }],
       checks: [{ q: 'Keep real-time protection active while using the PC.', answer: 0, options: [O('True', '✔'), O('False', '✘', 'It must stay on.')], why: 'It is your constant layer.' }] },
 
+    {"title":"Safe software install","icon":"📦","intro":"Install <b>only what you need</b>, from an approved publisher, with administrator approval.","learn":[["📦","Read every installer page."],["☐","Untick <b>extra</b> software."],["🧑‍🏫","Ask the <b>administrator</b> to approve."]],"read":[["🧩","Installers may add <b>optional extras</b> like toolbars. Untick them."],["🧑‍🏫","A student needs the <b>administrator</b> to approve an install."],["✔","Check the <b>publisher</b> name in the pop-up."],["🚫","Never guess an administrator password."]],"task":{"setup":{"inst":"welcome"},"goal":"Install LabTools only, with approval.","steps":[{"t":"inst-next","say":"Click <b>Next</b>.","ask":"Start the setup.","hint":"Bottom right.","no":"Next."},{"t":"inst-tb","say":"<b>Untick</b> the toolbar.","ask":"Remove what you did <b>not</b> ask for.","hint":"The optional extra.","no":"Untick the extra."},{"t":"inst-install","say":"Click <b>Install</b>.","ask":"Install it.","hint":"Bottom right.","no":"Install."},{"t":"uac-ask","say":"Click <b>Ask the administrator</b>.","ask":"Get the right <b>approval</b>.","hint":"Your teacher.","no":"Ask the administrator."},{"t":"inst-finish","say":"Click <b>Finish</b>.","ask":"End the setup.","hint":"The button.","no":"Finish."}]},"sits":[{"versions":[{"pic":"🧩","say":"The installer offers an extra toolbar you did not ask for.","answer":0,"options":[{"t":"Untick it","icon":"☐"},{"t":"Keep it: more is better","icon":"➕","no":"It slows the PC and may spy."},{"t":"Cancel Windows","icon":"🗑️","no":"Not needed."}],"why":"Install only what you need."},{"pic":"🧑‍🏫","say":"Windows asks for an administrator.","answer":0,"options":[{"t":"Ask the teacher to approve","icon":"🧑‍🏫"},{"t":"Guess the password","icon":"🔑","no":"Never."},{"t":"Use a friend's trick","icon":"🕵️","no":"That breaks the rules."}],"why":"Approval is the safe way."}]},{"versions":[{"pic":"✔","say":"Which fact do you check in the permission pop-up?","answer":0,"options":[{"t":"The publisher","icon":"🏢"},{"t":"The colour","icon":"🎨","no":"Means nothing."},{"t":"The mouse speed","icon":"🖱️","no":"Not related."}],"why":"The publisher shows who made it."},{"pic":"📄","say":"Why read every installer page?","answer":0,"options":[{"t":"Extras can hide there","icon":"🔎"},{"t":"To waste time","icon":"⏳","no":"It protects the PC."},{"t":"It is a game","icon":"🎮","no":"No."}],"why":"Read before you click."}]}],"checks":[{"q":"Clicking Next without reading is safe.","answer":1,"options":[{"t":"True","icon":"✔","no":"Extras may be ticked."},{"t":"False","icon":"✘"}],"why":"Extras may be ticked."}]},
+    {"title":"Signed installers","icon":"🔏","intro":"A <b>digital signature</b> shows the publisher and that the file was not changed.","learn":[["📁","Select the file › <b>Properties</b>."],["🔏","<b>Digital Signatures</b> tab."],["✔","Compare the signer with the approved one."]],"read":[["🔏","A valid <b>signature</b> shows who published the file and that it was not changed after signing."],["✔","Approved publisher: <b>EFI School Software Center</b>."],["❓","Missing or different signer: do not run it."],["📛","A <b>file name</b> can be copied by anyone."]],"task":{"setup":{"app":"explorer","fxDir":"Downloads"},"goal":"Verify the signer of LabTools-Setup.","steps":[{"t":"fx-setup","say":"Select <b>LabTools-Setup</b>.","ask":"Select the installer.","hint":"The box.","no":"The installer."},{"t":"fx-props","say":"Click <b>Properties</b>.","ask":"Open its details.","hint":"Top button.","no":"Properties."},{"t":"ptab-sig","say":"Click <b>Digital Signatures</b>.","ask":"Check <b>who</b> published it.","hint":"Second tab.","no":"Signatures."},{"t":"sig-row","say":"Click the <b>signer</b>.","ask":"Confirm the signature is OK.","hint":"The row.","no":"The signer."},{"t":"perm-ok","say":"Click <b>OK</b>.","ask":"Close.","hint":"Bottom right.","no":"OK."}]},"sits":[{"versions":[{"pic":"❓","say":"The signer is not the approved publisher.","answer":0,"options":[{"t":"Do not run it and report it","icon":"🛑"},{"t":"Run it once","icon":"▶","no":"Once is enough for harm."},{"t":"Rename the file","icon":"✏","no":"The signer stays."}],"why":"Only approved signers."},{"pic":"📛","say":"The file is called LabTools-Setup. Is that proof?","answer":0,"options":[{"t":"No: check the signature","icon":"🔏"},{"t":"Yes: names are unique","icon":"🙂","no":"Names can be copied."},{"t":"Yes if the icon is nice","icon":"🎨","no":"Icons can be copied."}],"why":"Names and icons can be faked."}]},{"versions":[{"pic":"🔏","say":"What does a valid signature show?","answer":0,"options":[{"t":"Publisher, and file not changed","icon":"✔"},{"t":"The app is fun","icon":"🎮","no":"No."},{"t":"The PC is fast","icon":"⚡","no":"No."}],"why":"Who made it and that it is unchanged."},{"pic":"🔎","say":"Where do you check it?","answer":0,"options":[{"t":"Properties › Digital Signatures","icon":"📁"},{"t":"Task Manager","icon":"📊","no":"No."},{"t":"Update history","icon":"🕘","no":"No."}],"why":"File properties."}]}],"checks":[{"q":"A familiar file name proves the file is genuine.","answer":1,"options":[{"t":"True","icon":"✔","no":"Check the signature."},{"t":"False","icon":"✘"}],"why":"Check the signature."}]},
+    {"title":"Safe cleanup","icon":"🧹","intro":"Free space by removing <b>only temporary files</b>.","learn":[["🗄️","<b>Settings › System › Storage</b>."],["🗂️","<b>Temporary files</b>."],["☑","Tick only what is safe."]],"read":[["🗂️","<b>Temporary files</b> are leftovers that apps no longer need."],["📥","<b>Downloads</b> may hold class files someone needs."],["🗑️","Check the <b>Recycle Bin</b> before emptying it."],["🔎","Read each line before you tick it."]],"task":{"goal":"Free space without deleting anyone's work.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-storage","say":"Click <b>Storage</b>.","ask":"Open <b>Storage</b>.","hint":"Read the list: Storage.","no":"Look for Storage."},{"t":"stor-temp","say":"Click <b>Temporary files</b>.","ask":"Open <b>Temporary files</b>.","hint":"Read the list: Temporary files.","no":"Look for Temporary files."},{"t":"tmp-temp","say":"Tick <b>Temporary files</b> only.","ask":"Tick only what is <b>safe</b>.","hint":"Not Downloads.","no":"Tick Temporary files."},{"t":"tmp-remove","say":"Click <b>Remove files</b>.","ask":"Clean up.","hint":"The button.","no":"Remove files."}]},"sits":[{"versions":[{"pic":"📥","say":"The drive is full. Downloads holds a classmate's project.","answer":0,"options":[{"t":"Leave Downloads unticked","icon":"🛑"},{"t":"Delete everything","icon":"🧨","no":"Work would be lost."},{"t":"Unplug the drive","icon":"🔌","no":"No."}],"why":"Never remove files someone needs."},{"pic":"🗂️","say":"Which is usually safe to remove?","answer":0,"options":[{"t":"Temporary files","icon":"🗂️"},{"t":"Documents","icon":"📄","no":"That is real work."},{"t":"Windows","icon":"🪟","no":"The PC needs it."}],"why":"Temporary files are leftovers."}]},{"versions":[{"pic":"🗑️","say":"Before emptying the Recycle Bin you should…","answer":0,"options":[{"t":"Check what is inside","icon":"🔎"},{"t":"Close your eyes","icon":"🙈","no":"Look first."},{"t":"Shut down","icon":"⏻","no":"Not needed."}],"why":"Look before deleting for good."},{"pic":"💽","say":"Why keep some free space?","answer":0,"options":[{"t":"Updates and saving need it","icon":"🔄"},{"t":"It changes the wallpaper","icon":"🎨","no":"No."},{"t":"It makes louder sound","icon":"🔊","no":"No."}],"why":"Windows needs room to work."}]}],"checks":[{"q":"It is safe to remove Downloads without looking.","answer":1,"options":[{"t":"True","icon":"✔","no":"It may hold needed files."},{"t":"False","icon":"✘"}],"why":"It may hold needed files."}]},
+    {"title":"Startup apps","icon":"🚀","intro":"Fewer startup apps = <b>faster sign-in</b>. Keep protection on.","learn":[["📊","<b>Task Manager › Startup apps</b>."],["📈","Look at <b>impact</b>."],["⏸","Disable what is not needed."]],"read":[["🚀","<b>Startup apps</b> run when you sign in."],["📈","<b>Startup impact</b> shows how much each one slows the start."],["⏸","<b>Disable</b> does not uninstall the app."],["🛡️","Keep <b>security</b> software enabled."]],"task":{"goal":"Disable the heavy startup app.","steps":[{"t":"search","say":"Click <b>🔍 Search</b>.","ask":"Open search.","hint":"On the taskbar.","no":"Search first."},{"t":"startsearch","say":"Type <b>Task Manager</b>.","ask":"Find the app <b>Task Manager</b>.","hint":"Type its name.","no":"Type in the box.","typed":"Task Manager"},{"t":"res-taskmgr","say":"Open <b>Task Manager</b>.","ask":"Open it.","hint":"The best match.","no":"Open the app."},{"t":"tm-startup","say":"Click <b>Startup apps</b>.","ask":"Show what starts with Windows.","hint":"Rocket tab.","no":"Startup apps."},{"t":"stp-chat","say":"Select the <b>high impact</b> app.","ask":"Select the best one to disable.","hint":"Read the impact column.","no":"Check the impact."},{"t":"st-disable","say":"Click <b>Disable</b>.","ask":"Turn off its auto start.","hint":"Top right.","no":"Disable."}]},"sits":[{"versions":[{"pic":"📈","say":"Two apps: ChatNow (High) and Windows Security (Low). Disable which?","answer":0,"options":[{"t":"ChatNow","icon":"💬"},{"t":"Windows Security","icon":"🛡️","no":"Protection must stay."},{"t":"Both","icon":"🧨","no":"Keep protection."}],"why":"High impact, not needed."},{"pic":"⏸","say":"After Disable, can you still open the app?","answer":0,"options":[{"t":"Yes, open it yourself","icon":"👆"},{"t":"No, it is deleted","icon":"🗑️","no":"It is still installed."},{"t":"Only next year","icon":"📅","no":"No."}],"why":"It is only not automatic."}]},{"versions":[{"pic":"🚀","say":"What are startup apps?","answer":0,"options":[{"t":"Apps that open at sign-in","icon":"🚀"},{"t":"Apps in the Recycle Bin","icon":"🗑️","no":"No."},{"t":"Printers","icon":"🖨️","no":"No."}],"why":"They start by themselves."},{"pic":"🛡️","say":"Which should stay enabled?","answer":0,"options":[{"t":"Security software","icon":"🛡️"},{"t":"A music app","icon":"🎵","no":"Optional."},{"t":"A game launcher","icon":"🎮","no":"Optional."}],"why":"Security first."}]}],"checks":[{"q":"Disable means the app is uninstalled.","answer":1,"options":[{"t":"True","icon":"✔","no":"It only stops auto start."},{"t":"False","icon":"✘"}],"why":"It only stops auto start."}]},
+
     { title: 'Final test', icon: '🏆', boss: true,
       intro: 'No demo this time. Show everything you learned, alone.',
       learn: [['🔐', 'Least privilege.'], ['🔄', 'Schedule the restart.'], ['🔎', 'Quick scan.']],
@@ -535,8 +540,93 @@ window.SIM.life = {
   m4s1v0: ["Locking away dangerous files keeps your computer and your files safe.","The virus is kept away, so it cannot spread to other files or computers."],
   m4s1v1: ["Never turn off protection. Viruses often ask you to do this.","Fake game “hacks” tell you to turn off protection, then install a virus."],
   m4c0v0: ["Protection must stay on all the time to keep you safe.","If antivirus is turned off, a virus from a USB stick can open and spread to the whole computer."],
-  m5c0v0: ["Many layers of protection keep computers safe from viruses and hackers.","Updates + antivirus + careful clicking keep the school computers safe."]
+  m9c0v0: ["Many layers of protection keep computers safe from viruses and hackers.","Updates + antivirus + careful clicking keep the school computers safe."]
 };
+
+// missions added 2026-12-14 (10 per grade); "was" = how many missions there were before, to move saved progress
+window.SIM.was = 6;
+Object.assign(window.SIM.life, {
+ "m5s0v0": [
+  "Extras fill and slow computers.",
+  "Unticking one box keeps the browser clean."
+ ],
+ "m5s0v1": [
+  "Admin approval stops unwanted programs.",
+  "The teacher checks the publisher, then approves."
+ ],
+ "m5s1v0": [
+  "Unknown publishers are a risk.",
+  "You see “Unknown” and click No."
+ ],
+ "m5s1v1": [
+  "One careless Next can add junk.",
+  "A second page had an extra that was already ticked."
+ ],
+ "m5c0v0": [
+  "Careful reading protects the PC.",
+  "A careful student installs just the app."
+ ],
+ "m6s0v0": [
+  "This keeps unknown code off school PCs.",
+  "A copied installer is caught before it runs."
+ ],
+ "m6s0v1": [
+  "Real proof is harder to fake.",
+  "Two files share a name, one is fake."
+ ],
+ "m6s1v0": [
+  "You can trust the source.",
+  "The school app is signed, so IT accepts it."
+ ],
+ "m6s1v1": [
+  "A ten-second check prevents big trouble.",
+  "You check before asking for approval."
+ ],
+ "m6c0v0": [
+  "Fakes use familiar names.",
+  "A fake “Setup” is refused."
+ ],
+ "m7s0v0": [
+  "Careless cleaning loses real work.",
+  "Only temporary files go; the project stays."
+ ],
+ "m7s0v1": [
+  "You gain space with low risk.",
+  "4 GB comes back without losing anything."
+ ],
+ "m7s1v0": [
+  "Emptying cannot easily be undone.",
+  "Someone finds a needed file and restores it first."
+ ],
+ "m7s1v1": [
+  "A full drive causes errors.",
+  "An update fails on a full drive and works after cleanup."
+ ],
+ "m7c0v0": [
+  "Look first, delete second.",
+  "A teacher's worksheet in Downloads is saved."
+ ],
+ "m8s0v0": [
+  "You gain speed and stay safe.",
+  "Sign-in drops from a minute to half."
+ ],
+ "m8s0v1": [
+  "A safe change can be undone.",
+  "You open the chat when you really need it."
+ ],
+ "m8s1v0": [
+  "They explain slow mornings.",
+  "Five apps open before you can click anything."
+ ],
+ "m8s1v1": [
+  "A fast unsafe PC is not a good PC.",
+  "Protection is running before any file opens."
+ ],
+ "m8c0v0": [
+  "You keep the app and gain speed.",
+  "The app is still in the Start menu."
+ ]
+});
 
 </script>
 <script>
@@ -573,11 +663,20 @@ function weak(){ return M.filter((m, i) => items(i).some(([id, mx]) => id in S.i
 
 // ---------- state ----------
 function fresh(){ return { name: '', sec: '', pid: '', phase: 'name', m: 0, step: 'learn', si: 0, ver: 0, items: {}, ok: 0, bad: 0, hints: 0, guess: 0, mastered: {}, hinted: false, time: 0, started: 0, finished: 0, done: false, best: 0, runs: 1, peeks: 0 }; }
-function load(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+// New missions were added before the Final test: an older save keeps its finished missions and does the new ones.
+function upgrade(o){
+  if (!o || !D.was || D.was === NM || o.nm === NM) return o;
+  const f = D.was - 1;   // where the old Final test was = where the first new mission is now
+  Object.keys(o.items || {}).forEach(k => { if (new RegExp('^m' + f + '[tsc]').test(k)) delete o.items[k]; });
+  if (o.mastered) delete o.mastered[f];
+  if (o.done || o.m >= f) Object.assign(o, { m: f, step: 'learn', si: 0, ver: 0, done: false, finished: 0, hinted: false, phase: 'play' });
+  o.nm = NM; return o;
+}
+function load(){ try { return upgrade(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return null; } }
 let S = Object.assign(fresh(), load() || {});
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); if (S.name && S.pid && S.phase !== 'name') { const k = saveKey(S.name, S.sec); localStorage.setItem(KEY + '.p.' + k, JSON.stringify(S)); const L = locals().filter(x => x.k !== k); L.unshift({ k, name: S.name, sec: S.sec, m: S.m, done: S.done ? 1 : 0, pts: points(), t: Date.now() }); localStorage.setItem(KEY + '.list', JSON.stringify(L.slice(0, 60))); } } catch (e) {} try { cloudSave(); } catch (e) {} }
+function save(){ S.nm = NM; try { localStorage.setItem(KEY, JSON.stringify(S)); if (S.name && S.pid && S.phase !== 'name') { const k = saveKey(S.name, S.sec); localStorage.setItem(KEY + '.p.' + k, JSON.stringify(S)); const L = locals().filter(x => x.k !== k); L.unshift({ k, name: S.name, sec: S.sec, m: S.m, done: S.done ? 1 : 0, pts: points(), t: Date.now() }); localStorage.setItem(KEY + '.list', JSON.stringify(L.slice(0, 60))); } } catch (e) {} try { cloudSave(); } catch (e) {} }
 function locals(){ try { return JSON.parse(localStorage.getItem(KEY + '.list')) || []; } catch (e) { return []; } }
-function localCopy(nm, sec){ try { return JSON.parse(localStorage.getItem(KEY + '.p.' + saveKey(nm, sec))); } catch (e) { return null; } }
+function localCopy(nm, sec){ try { return upgrade(JSON.parse(localStorage.getItem(KEY + '.p.' + saveKey(nm, sec)))); } catch (e) { return null; } }
 let wrongStreak = 0, fastStreak = 0, pauseLvl = 0, lastAct = Date.now();
 
 // ---------- cloud save (Firebase, same project as W10) ----------
@@ -1427,12 +1526,13 @@ function localBack(nm, sec, c){
 function welcomeBack(nm, sec, rec){
   const o = document.createElement('div'); o.className = 'full dim';
   o.innerHTML = '<div class="card" style="width:min(620px,100%)"><div class="kick">Saved progress found</div><h2>Welcome back, ' + esc(nm) + '!</h2><p style="font-size:17px">' +
-    (rec.done ? 'You already finished: <b>' + rec.pts + ' / 100</b>, accuracy <b>' + rec.acc + '%</b>.' : 'You stopped at <b>mission ' + (rec.m + 1) + ' of ' + NM + '</b>. Nothing is lost.') + '</p>' +
+    (rec.missions < NM ? 'New missions were added. Your work is kept.' : rec.done ? 'You already finished: <b>' + rec.pts + ' / 100</b>, accuracy <b>' + rec.acc + '%</b>.' : 'You stopped at <b>mission ' + (rec.m + 1) + ' of ' + NM + '</b>. Nothing is lost.') + '</p>' +
     '<div class="row" style="justify-content:flex-end"><button class="btn dark" id="wbn">I am a different ' + esc(nm) + '</button><button class="btn" id="wbc">▶ Continue</button></div></div>';
   document.body.appendChild(o);
   o.querySelector('#wbc').onclick = () => {
     S = Object.assign(fresh(), { name: nm, sec, pid: rec.pid, phase: 'play', m: Math.min(rec.m || 0, NM - 1), step: rec.done ? 'mdone' : (rec.step === 'mdone' ? 'mdone' : rec.step === 'sit' || rec.step === 'check' ? rec.step : 'learn'),
       items: rec.items || {}, ok: rec.ok || 0, bad: rec.bad || 0, hints: rec.hints || 0, guess: rec.guess || 0, peeks: rec.peeks || 0, time: (rec.mins || 0) * 60, done: !!rec.done, best: rec.best || 0, runs: rec.runs || 1, started: rec.started || Date.now(), finished: rec.finished || 0 });
+    S.nm = rec.missions; upgrade(S);
     for (let i = 0; i < S.m; i++) S.mastered[i] = 1;
     save(); render();
   };
