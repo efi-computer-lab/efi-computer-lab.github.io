@@ -336,7 +336,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612140956',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612141027',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -659,13 +659,14 @@ const MAX = M.reduce((n, _, i) => n + items(i).reduce((a, x) => a + x[1], 0), 0)
 function earned(){ return Object.values(S.items).reduce((a, b) => a + b, 0); }
 function points(){ return Math.round(earned() / MAX * 100); }
 const peekCost = () => Math.floor((S.peeks || 0) / 3);   // every 3 peeks = -1% accuracy
-function acc(){ const ok = S.ok || 0, bad = S.bad || 0; return Math.max(0, (ok + bad ? Math.round(100 * ok / (ok + bad)) : 100) - peekCost()); }
+const rewCost = () => Math.floor((S.rewatches || 0) / 3);   // every 3 rewatches while working alone = -1% accuracy
+function acc(){ const ok = S.ok || 0, bad = S.bad || 0; return Math.max(0, (ok + bad ? Math.round(100 * ok / (ok + bad)) : 100) - peekCost() - rewCost()); }
 function accCol(a){ return a >= 90 ? '#2fd16b' : a >= 75 ? '#ffcf4a' : a >= 50 ? '#ff9d1c' : '#ff6a55'; }
 function setItem(id, v){ if (!(id in S.items)) S.items[id] = v; }
 function weak(){ return M.filter((m, i) => items(i).some(([id, mx]) => id in S.items && S.items[id] < mx)).map(m => m.title); }
 
 // ---------- state ----------
-function fresh(){ return { name: '', sec: '', pid: '', phase: 'name', m: 0, step: 'learn', si: 0, ver: 0, items: {}, ok: 0, bad: 0, hints: 0, guess: 0, mastered: {}, hinted: false, time: 0, started: 0, finished: 0, done: false, best: 0, runs: 1, peeks: 0 }; }
+function fresh(){ return { name: '', sec: '', pid: '', phase: 'name', m: 0, step: 'learn', si: 0, ver: 0, items: {}, ok: 0, bad: 0, hints: 0, guess: 0, mastered: {}, hinted: false, time: 0, started: 0, finished: 0, done: false, best: 0, runs: 1, peeks: 0, rewatches: 0 }; }
 // New missions were added before the Final test: an older save keeps its finished missions and does the new ones.
 function upgrade(o){
   if (!o || !D.was || D.was === NM || o.nm === NM) return o;
@@ -697,7 +698,7 @@ const newPid = () => 'p' + Math.random().toString(36).slice(2, 12).replace(/[^a-
 function saveKey(name, sec){ let k = ('s' + (sec || '') + name).toLowerCase().replace(/[^a-z0-9]/g, ''); while (k.length < 6) k += 'x'; return k.slice(0, 20); }
 function record(){
   return { name: S.name.slice(0, 16), sec: S.sec, m: S.m, step: S.step, done: S.done ? 1 : 0, items: S.items, ok: S.ok, bad: S.bad,
-    pts: points(), acc: acc(), hints: S.hints, guess: S.guess, peeks: S.peeks || 0, mastered: Object.keys(S.mastered).length, missions: NM, weak: weak().join('; '),
+    pts: points(), acc: acc(), hints: S.hints, guess: S.guess, peeks: S.peeks || 0, rewatches: S.rewatches || 0, mastered: Object.keys(S.mastered).length, missions: NM, weak: weak().join('; '),
     mins: Math.round(S.time / 60), best: S.best || 0, runs: S.runs || 1, pid: S.pid, started: S.started, finished: S.finished || 0,
     h: firebase.database.ServerValue.TIMESTAMP };
 }
@@ -1302,8 +1303,8 @@ async function ghostStep(st, doClick){
   if (st.cmd) { for (let i = 1; i <= st.cmd.length; i++) { X.cmdIn = st.cmd.slice(0, i); const ci = $('#cmdin'); if (ci) ci.value = X.cmdIn; await sleep(70); } await sleep(400); }
   if (doClick) { ripple(el); act([].concat(st.t)[0], st); drawSim(); }
 }
-async function runWatch(again){
-  const run = ++RUN; busyGhost = true; setupTask(); S.step = 'watch'; render(); if (again) coachBanner('Watch again carefully…');
+async function runWatch(again, asStep){
+  const run = ++RUN; busyGhost = true; setupTask(); S.step = asStep || 'watch'; render(); if (again) coachBanner('Watch again carefully…');
   await sleep(600);
   for (let i = 0; i < steps().length; i++) {
     if (run !== RUN) return;
@@ -1356,6 +1357,30 @@ function showAsk(){
   });
 }
 
+// rewatch the demo while working alone: warn, count, then put the pretend PC back exactly where the student was
+function rewatchWarn(){
+  const host = $('#simwrap');
+  if (busyGhost || LOCK || $('.peekov', host)) return;
+  const n = S.rewatches || 0, costs = (n + 1) % 3 === 0, o = document.createElement('div'); o.className = 'ask peekov';
+  o.innerHTML = '<div class="askc" style="width:min(460px,100%);text-align:center"><div style="font-size:54px">↺</div><h2 style="margin:4px 0">Rewatch?</h2>' +
+    '<p style="font-size:19px;font-weight:800;margin:6px 0">Every 3 rewatches = −1% accuracy</p>' +
+    '<p class="muted" style="font-size:16px;margin:4px 0">Rewatches used: <b>' + n + '</b>' + (costs ? '<br><b style="color:#c0392b">⚠ This rewatch takes away 1%</b>' : '') + '</p>' +
+    '<div class="row" style="justify-content:center;gap:14px;margin-top:14px"><button class="btn dark" id="rwno">✕ Cancel</button><button class="btn" id="rwyes">↺ Rewatch</button></div></div>';
+  host.appendChild(o);
+  $('#rwno', o).onclick = () => o.remove();
+  $('#rwyes', o).onclick = () => { o.remove(); rewatch(); };
+}
+async function rewatch(){
+  await waitBusy();
+  if (S.step !== 'alone' || busyGhost) return;
+  const was = rewCost(), back = { si: SI, hint: HINT, x: JSON.stringify(X) };
+  S.rewatches = (S.rewatches || 0) + 1; CMSG = ''; save(); drawTop(rewCost() > was);
+  const done = runWatch(true, 'rewatch'), run = RUN;
+  await done;
+  if (run !== RUN) return;
+  clearLater(); X = JSON.parse(back.x); SI = back.si; HINT = back.hint; S.step = 'alone'; save(); render();
+  coachBanner('Your turn again. Go on from <b>step ' + (SI + 1) + '</b>.');
+}
 function peekWarn(host){
   if ($('.peekov', host)) return;
   const n = S.peeks || 0, costs = (n + 1) % 3 === 0, o = document.createElement('div'); o.className = 'ask peekov';
@@ -1428,6 +1453,7 @@ function drawCoach(){
     h += cardHtml(m) + '<div class="say"><span class="k">🎯 ALONE · your goal' + (S.mastered[S.m] === undefined && ('m' + S.m + 't') in S.items ? ' · once more, no hints' : '') + '</span>' + t.goal + '</div>' +
       '<div class="say" style="min-height:0;background:#fff8e1"><span class="k" style="color:#9a6b00">STEP ' + (SI + 1) + ' OF ' + steps().length + '</span>' + (st ? (st.ask || st.say) : '') + '</div>' + dots() +
       '<div id="cmsg">' + CMSG + '</div><div class="grow"></div>' +
+      (m.boss ? '' : '<button class="btn rep" id="rew">↺ Rewatch the demo</button>') +
       '<button class="hintb" id="hint">💡 ' + (HINT === 0 ? 'Hint' : HINT === 1 ? 'Bigger hint' : 'No more hints') + '</button>' +
       '<div class="muted">Hints are words only (no glowing). A hint gives half points and you must do it again alone.</div>';
   } else if (S.step === 'read') {
@@ -1448,6 +1474,7 @@ function drawCoach(){
     if (S.step === 'watch') { S.step = 'alone'; S.hinted = false; setupTask(); save(); return render(); }
     if (S.step === 'mdone') { if (S.m + 1 < NM) { S.m++; S.step = 'learn'; S.si = 0; S.ver = 0; save(); return render(); } return finish(); }
   };
+  const rw = $('#rew'); if (rw) rw.onclick = rewatchWarn;
   const rp = $('#crep'); if (rp) rp.onclick = () => { CMSG = ''; runWatch(false); };
   const hb = $('#hint');
   if (hb) hb.onclick = async () => {
@@ -1471,7 +1498,7 @@ function render(){
   else if (S.step !== 'alone') GLOW = null;
   if (S.step === 'learn' || S.step === 'mdone') { clearLater(); X = pcFresh(mis().task && mis().task.setup); }
   if (S.step === 'watch' && !busyGhost) { S.step = 'learn'; }      // resumed mid-demo: start the demo again from Learn
-  if (S.step === 'rewatch' && !busyGhost) { S.step = 'learn'; }
+  if (S.step === 'rewatch' && !busyGhost) { S.step = 'alone'; setupTask(); }
   drawSim(); drawCoach();
   if (S.step === 'sit' || S.step === 'check') showAsk();
   if (S.step === 'read') showRead();
@@ -1534,7 +1561,7 @@ function welcomeBack(nm, sec, rec){
   document.body.appendChild(o);
   o.querySelector('#wbc').onclick = () => {
     S = Object.assign(fresh(), { name: nm, sec, pid: rec.pid, phase: 'play', m: Math.min(rec.m || 0, NM - 1), step: rec.done ? 'mdone' : (rec.step === 'mdone' ? 'mdone' : rec.step === 'sit' || rec.step === 'check' ? rec.step : 'learn'),
-      items: rec.items || {}, ok: rec.ok || 0, bad: rec.bad || 0, hints: rec.hints || 0, guess: rec.guess || 0, peeks: rec.peeks || 0, time: (rec.mins || 0) * 60, done: !!rec.done, best: rec.best || 0, runs: rec.runs || 1, started: rec.started || Date.now(), finished: rec.finished || 0 });
+      items: rec.items || {}, ok: rec.ok || 0, bad: rec.bad || 0, hints: rec.hints || 0, guess: rec.guess || 0, peeks: rec.peeks || 0, rewatches: rec.rewatches || 0, time: (rec.mins || 0) * 60, done: !!rec.done, best: rec.best || 0, runs: rec.runs || 1, started: rec.started || Date.now(), finished: rec.finished || 0 });
     S.nm = rec.missions; upgrade(S);
     for (let i = 0; i < S.m; i++) S.mastered[i] = 1;
     save(); render();
@@ -1549,6 +1576,7 @@ function rulesHtml(){
     '<div><i>🔄</i><span>After a wrong answer you get a <b>new situation</b>, so guessing does not help.</span></div>' +
     '<div><i>⚠</i><span>Many fast wrong clicks = <b>guessing</b>. You must watch the demo again, and your teacher sees it.</span></div>' +
     '<div><i>👀</i><span><b>Peek</b> shows the reading again. Every 3 peeks = <b>−1% accuracy</b>.</span></div>' +
+    '<div><i>↺</i><span><b>Rewatch</b> the demo while working alone. Every 3 rewatches = <b>−1% accuracy</b>.</span></div>' +
     '<div><i>💡</i><span>Hints help, but give <b>half points</b>. You master a skill only when you do it alone with no hint.</span></div>' +
     '<div><i>💾</i><span>Everything <b>saves by itself</b>. If the PC turns off, type the same name to continue.</span></div></div>';
 }
@@ -1571,7 +1599,7 @@ function endScreen(){
   o.innerHTML = '<div class="card"><div class="kick">📋 Record for your teacher</div><h2>Great work, ' + esc(S.name) + '!</h2>' +
     '<div class="muted" style="font-size:15px">' + D.grade + ' · ' + esc(S.sec) + ' · ' + D.title + ' · ' + new Date(S.finished || Date.now()).toLocaleString('en-GB') + '</div>' +
     '<div class="rec"><div><b>' + points() + '</b><span>SCORE / 100</span></div><div><b style="color:' + accCol(acc()) + '">' + acc() + '%</b><span>ACCURACY</span></div>' +
-    '<div><b>' + Object.keys(S.mastered).length + '/' + NM + '</b><span>MASTERED</span></div><div><b>' + S.hints + '</b><span>HINTS USED</span></div><div><b>' + (S.peeks || 0) + '</b><span>PEEKS</span></div>' +
+    '<div><b>' + Object.keys(S.mastered).length + '/' + NM + '</b><span>MASTERED</span></div><div><b>' + S.hints + '</b><span>HINTS USED</span></div><div><b>' + (S.peeks || 0) + '</b><span>PEEKS</span></div><div><b>' + (S.rewatches || 0) + '</b><span>REWATCHES</span></div>' +
     '<div><b>' + (S.guess ? '⚠ ' + S.guess : '0') + '</b><span>GUESSING</span></div><div><b>' + Math.round(S.time / 60) + '</b><span>MINUTES</span></div><div><b>' + S.ok + '</b><span>RIGHT CLICKS</span></div><div><b>' + S.bad + '</b><span>WRONG CLICKS</span></div></div>' +
     '<div class="why"><b>Practise more:</b> ' + (w.length ? w.join(', ') : 'nothing — every mission perfect! 🎉') + '</div>' +
     '<div class="row" style="justify-content:space-between;margin-top:16px"><span class="muted">Your result is saved for your teacher.</span><button class="btn dark" id="again">↺ Practise again</button></div></div>';
