@@ -109,6 +109,12 @@ g.glow{animation:glowsvg 1s infinite}
 .opt .fill{position:absolute;left:0;bottom:0;height:4px;background:var(--blue);width:0}
 .readbar{height:8px;background:#eef1f8;border-radius:6px;overflow:hidden;margin-bottom:12px}
 .readbar div{height:100%;width:0;background:var(--yel)}
+.peekw{position:relative;float:right}
+.peekb{background:#fff5d6;color:#7a5600;border:3px solid #ffd76a;border-radius:14px;padding:8px 18px;font-size:18px;font-weight:800;cursor:pointer}
+.peekb:hover{background:#ffe9a8}
+.peektip{display:none;position:absolute;right:0;top:100%;margin-top:8px;width:240px;background:#1b2440;color:#fff;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:700;text-align:left;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.peekw:hover .peektip,.peekb:focus+.peektip{display:block;animation:pop .3s}
+.peekov{z-index:45}
 .rwrap{position:relative;display:inline-block}
 .rwarn{display:none;position:absolute;right:0;bottom:calc(100% + 12px);width:330px;background:#fff5d6;color:#5c4100;border:3px solid #ffbf2e;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:600;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:5}
 .rwarn:after{content:'';position:absolute;right:40px;bottom:-11px;border:10px solid transparent;border-top-color:#ffbf2e;border-bottom:0}
@@ -120,7 +126,7 @@ g.glow{animation:glowsvg 1s infinite}
 .life{margin-top:10px;background:#eafaf1;border:2px solid #9be0b8;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.45}.life .lh{font-weight:900;color:#13894a;font-size:12.5px;letter-spacing:.5px;margin:2px 0 3px}.life p{margin:0 0 8px}.life p:last-child{margin:0}
 /* screens */
 .full{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 30% 10%,#25397a,#0b1226 75%)}
-.full.dim{background:rgba(8,12,28,.82)}
+.full.dim{position:fixed;z-index:70;pointer-events:auto;background:rgba(8,12,28,.82)}
 .card{background:#fff;border-radius:24px;padding:28px 32px;width:min(860px,100%);max-height:100%;overflow:auto;box-shadow:0 24px 70px rgba(0,0,0,.45)}
 .card h1{margin:4px 0 6px;font-size:40px;line-height:1.05}
 .card h1 em{display:block;font-style:normal;color:var(--blue)}
@@ -330,7 +336,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612111731',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612140933',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -581,13 +587,14 @@ function items(i){
 const MAX = M.reduce((n, _, i) => n + items(i).reduce((a, x) => a + x[1], 0), 0);
 function earned(){ return Object.values(S.items).reduce((a, b) => a + b, 0); }
 function points(){ return Math.round(earned() / MAX * 100); }
-function acc(){ const ok = S.ok || 0, bad = S.bad || 0; return ok + bad ? Math.round(100 * ok / (ok + bad)) : 100; }
+const peekCost = () => Math.floor((S.peeks || 0) / 3);   // every 3 peeks = -1% accuracy
+function acc(){ const ok = S.ok || 0, bad = S.bad || 0; return Math.max(0, (ok + bad ? Math.round(100 * ok / (ok + bad)) : 100) - peekCost()); }
 function accCol(a){ return a >= 90 ? '#2fd16b' : a >= 75 ? '#ffcf4a' : a >= 50 ? '#ff9d1c' : '#ff6a55'; }
 function setItem(id, v){ if (!(id in S.items)) S.items[id] = v; }
 function weak(){ return M.filter((m, i) => items(i).some(([id, mx]) => id in S.items && S.items[id] < mx)).map(m => m.title); }
 
 // ---------- state ----------
-function fresh(){ return { name: '', sec: '', pid: '', phase: 'name', m: 0, step: 'learn', si: 0, ver: 0, items: {}, ok: 0, bad: 0, hints: 0, guess: 0, mastered: {}, hinted: false, time: 0, started: 0, finished: 0, done: false, best: 0, runs: 1 }; }
+function fresh(){ return { name: '', sec: '', pid: '', phase: 'name', m: 0, step: 'learn', si: 0, ver: 0, items: {}, ok: 0, bad: 0, hints: 0, guess: 0, mastered: {}, hinted: false, time: 0, started: 0, finished: 0, done: false, best: 0, runs: 1, peeks: 0 }; }
 function load(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
 let S = Object.assign(fresh(), load() || {});
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); if (S.name && S.pid && S.phase !== 'name') { const k = saveKey(S.name, S.sec); localStorage.setItem(KEY + '.p.' + k, JSON.stringify(S)); const L = locals().filter(x => x.k !== k); L.unshift({ k, name: S.name, sec: S.sec, m: S.m, done: S.done ? 1 : 0, pts: points(), t: Date.now() }); localStorage.setItem(KEY + '.list', JSON.stringify(L.slice(0, 60))); } } catch (e) {} try { cloudSave(); } catch (e) {} }
@@ -609,8 +616,8 @@ function db(){
 const newPid = () => 'p' + Math.random().toString(36).slice(2, 12).replace(/[^a-z0-9]/g, '0') + 'x';
 function saveKey(name, sec){ let k = ('s' + (sec || '') + name).toLowerCase().replace(/[^a-z0-9]/g, ''); while (k.length < 6) k += 'x'; return k.slice(0, 20); }
 function record(){
-  return { name: S.name.slice(0, 24), sec: S.sec, m: S.m, step: S.step, done: S.done ? 1 : 0, items: S.items, ok: S.ok, bad: S.bad,
-    pts: points(), acc: acc(), hints: S.hints, guess: S.guess, mastered: Object.keys(S.mastered).length, missions: NM, weak: weak().join('; '),
+  return { name: S.name.slice(0, 16), sec: S.sec, m: S.m, step: S.step, done: S.done ? 1 : 0, items: S.items, ok: S.ok, bad: S.bad,
+    pts: points(), acc: acc(), hints: S.hints, guess: S.guess, peeks: S.peeks || 0, mastered: Object.keys(S.mastered).length, missions: NM, weak: weak().join('; '),
     mins: Math.round(S.time / 60), best: S.best || 0, runs: S.runs || 1, pid: S.pid, started: S.started, finished: S.finished || 0,
     h: firebase.database.ServerValue.TIMESTAMP };
 }
@@ -1232,14 +1239,15 @@ function askItem(){ const m = mis(); const arr = S.step === 'sit' ? m.sits : m.c
 let askT0 = 0;
 function showAsk(){
   const vers = askItem(), v = vers[S.ver % vers.length], id = 'm' + S.m + (S.step === 'sit' ? 's' : 'c') + S.si;
-  const words = (v.say || v.q).split(/\s+/).length, readS = FAST ? .1 : 10;
+  const words = (v.say || v.q).split(/\s+/).length, readS = FAST ? .1 : 8;
   const order = shuffle(v.options.map((o, i) => i));
   const wrap = document.createElement('div'); wrap.className = 'ask';
-  wrap.innerHTML = '<div class="askc"><div class="kk">' + (S.step === 'sit' ? '📍 SITUATION' : '✅ QUICK CHECK') + ' · ' + (S.si + 1) + ' of ' + (S.step === 'sit' ? mis().sits : mis().checks).length + '</div>' +
+  wrap.innerHTML = '<div class="askc"><span class="peekw"><button class="peekb" id="peek" title="Not sure? Peek at the reading again.">👀 Peek</button><span class="peektip">💡 Not sure? Peek at the reading again.</span></span><div class="kk">' + (S.step === 'sit' ? '📍 SITUATION' : '✅ QUICK CHECK') + ' · ' + (S.si + 1) + ' of ' + (S.step === 'sit' ? mis().sits : mis().checks).length + '</div>' +
     '<div class="sit">' + (v.pic ? '<div class="pic">' + v.pic + '</div>' : '') + '<div class="q">' + (v.say || v.q) + '</div></div>' +
     '<div class="rlab" id="rlab">⏳ Read the question… ' + Math.ceil(readS) + '</div><div class="readbar"><div id="rb"></div></div><div class="opts">' + order.map(i => '<button class="opt" data-i="' + i + '" disabled><i>' + (v.options[i].icon || '•') + '</i><span>' + v.options[i].t + '</span></button>').join('') + '</div><div id="aw"></div></div>';
   $('#simwrap').appendChild(wrap);
   window.SIM_APP.answer = v.answer;
+  $('#peek', wrap).onclick = () => peekWarn(wrap);
   const rb = $('#rb', wrap); rb.style.transition = 'width ' + readS + 's linear'; requestAnimationFrame(() => requestAnimationFrame(() => rb.style.width = '100%'));
   let rl = Math.ceil(readS); const rtk = setInterval(() => { const l = $('#rlab', wrap); if (!l || --rl <= 0) return clearInterval(rtk); l.textContent = '⏳ Read the question… ' + rl; }, 1000);
   setTimeout(() => { wrap.querySelectorAll('.opt').forEach(b => b.disabled = false); askT0 = Date.now(); const l = $('#rlab', wrap); if (l) { l.textContent = '✔ Now choose your answer'; l.classList.add('go'); } }, readS * 1000);
@@ -1268,6 +1276,24 @@ function showAsk(){
   });
 }
 
+function peekWarn(host){
+  if ($('.peekov', host)) return;
+  const n = S.peeks || 0, costs = (n + 1) % 3 === 0, o = document.createElement('div'); o.className = 'ask peekov';
+  o.innerHTML = '<div class="askc" style="width:min(460px,100%);text-align:center"><div style="font-size:54px">👀</div><h2 style="margin:4px 0">Peek?</h2>' +
+    '<p style="font-size:19px;font-weight:800;margin:6px 0">Every 3 peeks = −1% accuracy</p>' +
+    '<p class="muted" style="font-size:16px;margin:4px 0">Peeks used: <b>' + n + '</b>' + (costs ? '<br><b style="color:#c0392b">⚠ This peek takes away 1%</b>' : '') + '</p>' +
+    '<div class="row" style="justify-content:center;gap:14px;margin-top:14px"><button class="btn dark" id="peekno">✕ Cancel</button><button class="btn" id="peekyes">👀 Peek</button></div></div>';
+  host.appendChild(o);
+  $('#peekno', o).onclick = () => o.remove();
+  $('#peekyes', o).onclick = () => { o.remove(); peekReading(host); };
+}
+function peekReading(host){
+  const m = mis(), o = document.createElement('div'); o.className = 'ask peekov'; const was = peekCost(); S.peeks = (S.peeks || 0) + 1; save(); drawTop(peekCost() > was);
+  o.innerHTML = '<div class="askc readc"><div class="kk">👀 PEEK · THE READING CARD</div><h2 style="margin:6px 0 12px">' + m.title + '</h2>' +
+    '<ul class="tips">' + m.learn.concat(m.read || []).map(l => '<li><i>' + l[0] + '</i><span>' + l[1] + '</span></li>').join('') + '</ul>' +
+    '<div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn" id="peekx">✔ Back to the question</button></div></div>';
+  host.appendChild(o); $('#peekx', o).onclick = () => o.remove();
+}
 function showRead(){
   const m = mis(), wrap = document.createElement('div'); wrap.className = 'ask';
   wrap.innerHTML = '<div class="askc readc"><div class="kk">📖 READ FIRST · THE QUESTIONS USE THESE FACTS</div><h2 style="margin:6px 0 12px">' + m.title + '</h2>' +
@@ -1327,7 +1353,7 @@ function drawCoach(){
   } else if (S.step === 'read') {
     h += '<div class="say"><span class="k">📖 READ FIRST</span>The questions come next. They only ask about what is on this card. Read every line.</div>';
   } else if (S.step === 'sit' || S.step === 'check') {
-    h += '<div class="say"><span class="k">' + (S.step === 'sit' ? '📍 WHAT SHOULD YOU DO?' : '✅ QUICK CHECK') + '</span>Read the whole question. The answers unlock after 10 seconds.</div>' + '<div class="muted">No tips here: show what you learned!</div>';
+    h += '<div class="say"><span class="k">' + (S.step === 'sit' ? '📍 WHAT SHOULD YOU DO?' : '✅ QUICK CHECK') + '</span>Read the whole question. The answers unlock after 8 seconds.</div>' + '<div class="muted">No tips here: show what you learned!</div>';
   } else if (S.step === 'mdone') {
     const its = items(S.m), got = its.reduce((a, [id]) => a + (S.items[id] || 0), 0), mx = its.reduce((a, x) => a + x[1], 0), stars = got === mx ? 3 : got >= mx * .6 ? 2 : 1;
     h += '<div class="say" style="text-align:center"><span class="k">MISSION COMPLETE</span><div class="stars">' + '⭐'.repeat(stars) + '<span style="opacity:.25">' + '⭐'.repeat(3 - stars) + '</span></div>' + got + ' / ' + mx + ' points</div>' +
@@ -1411,6 +1437,7 @@ function startMenu(){
   o.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { const r = others[+b.dataset.o], c = localCopy(r.name, r.sec); if (!c) return; MENU = false; save(); S = Object.assign(fresh(), c); if (S.step === 'alone' || S.step === 'try') { S.step = 'alone'; setupTask(); } save(); goFull(); render(); });
 }
 function localBack(nm, sec, c){
+  $('#go').disabled = false; $('#er').textContent = '';
   const o = document.createElement('div'); o.className = 'full dim';
   o.innerHTML = '<div class="card" style="width:min(620px,100%)"><div class="kick">Saved on this computer</div><h2>Welcome back, ' + esc(nm) + '!</h2><p style="font-size:17px">' +
     (c.done ? 'You already finished this simulator.' : 'You stopped at <b>mission ' + (c.m + 1) + ' of ' + NM + '</b>. Nothing is lost.') + '</p>' +
@@ -1426,8 +1453,8 @@ function welcomeBack(nm, sec, rec){
     '<div class="row" style="justify-content:flex-end"><button class="btn dark" id="wbn">I am a different ' + esc(nm) + '</button><button class="btn" id="wbc">▶ Continue</button></div></div>';
   document.body.appendChild(o);
   o.querySelector('#wbc').onclick = () => {
-    S = Object.assign(fresh(), { name: rec.name, sec, pid: rec.pid, phase: 'play', m: Math.min(rec.m || 0, NM - 1), step: rec.done ? 'mdone' : (rec.step === 'mdone' ? 'mdone' : rec.step === 'sit' || rec.step === 'check' ? rec.step : 'learn'),
-      items: rec.items || {}, ok: rec.ok || 0, bad: rec.bad || 0, hints: rec.hints || 0, guess: rec.guess || 0, time: (rec.mins || 0) * 60, done: !!rec.done, best: rec.best || 0, runs: rec.runs || 1, started: rec.started || Date.now(), finished: rec.finished || 0 });
+    S = Object.assign(fresh(), { name: nm, sec, pid: rec.pid, phase: 'play', m: Math.min(rec.m || 0, NM - 1), step: rec.done ? 'mdone' : (rec.step === 'mdone' ? 'mdone' : rec.step === 'sit' || rec.step === 'check' ? rec.step : 'learn'),
+      items: rec.items || {}, ok: rec.ok || 0, bad: rec.bad || 0, hints: rec.hints || 0, guess: rec.guess || 0, peeks: rec.peeks || 0, time: (rec.mins || 0) * 60, done: !!rec.done, best: rec.best || 0, runs: rec.runs || 1, started: rec.started || Date.now(), finished: rec.finished || 0 });
     for (let i = 0; i < S.m; i++) S.mastered[i] = 1;
     save(); render();
   };
@@ -1437,9 +1464,10 @@ function rulesHtml(){
   return '<div class="kick">Before you start</div><h2>How the simulator works</h2>' +
     '<div class="steps"><div><i>📖</i>Learn<br><small>read the tips</small></div><div><i>👀</i>Watch<br><small>the hand shows you · ↺ replay</small></div><div><i>🎯</i>Alone<br><small>your turn, no help</small></div><div><i>📍</i>Situation<br><small>what should you do?</small></div></div>' +
     '<div class="rules"><div><i>🎯</i><span><b>Accuracy</b> starts at 100%. Every wrong click or wrong answer lowers it.</span></div>' +
-    '<div><i>⏳</i><span>Answers unlock after <b>10 seconds</b> of reading. A wrong answer locks the buttons for a few seconds to <b>think</b>.</span></div>' +
+    '<div><i>⏳</i><span>Answers unlock after <b>8 seconds</b> of reading. A wrong answer locks the buttons for a few seconds to <b>think</b>.</span></div>' +
     '<div><i>🔄</i><span>After a wrong answer you get a <b>new situation</b>, so guessing does not help.</span></div>' +
     '<div><i>⚠</i><span>Many fast wrong clicks = <b>guessing</b>. You must watch the demo again, and your teacher sees it.</span></div>' +
+    '<div><i>👀</i><span><b>Peek</b> shows the reading again. Every 3 peeks = <b>−1% accuracy</b>.</span></div>' +
     '<div><i>💡</i><span>Hints help, but give <b>half points</b>. You master a skill only when you do it alone with no hint.</span></div>' +
     '<div><i>💾</i><span>Everything <b>saves by itself</b>. If the PC turns off, type the same name to continue.</span></div></div>';
 }
@@ -1462,7 +1490,7 @@ function endScreen(){
   o.innerHTML = '<div class="card"><div class="kick">📋 Record for your teacher</div><h2>Great work, ' + esc(S.name) + '!</h2>' +
     '<div class="muted" style="font-size:15px">' + D.grade + ' · ' + esc(S.sec) + ' · ' + D.title + ' · ' + new Date(S.finished || Date.now()).toLocaleString('en-GB') + '</div>' +
     '<div class="rec"><div><b>' + points() + '</b><span>SCORE / 100</span></div><div><b style="color:' + accCol(acc()) + '">' + acc() + '%</b><span>ACCURACY</span></div>' +
-    '<div><b>' + Object.keys(S.mastered).length + '/' + NM + '</b><span>MASTERED</span></div><div><b>' + S.hints + '</b><span>HINTS USED</span></div>' +
+    '<div><b>' + Object.keys(S.mastered).length + '/' + NM + '</b><span>MASTERED</span></div><div><b>' + S.hints + '</b><span>HINTS USED</span></div><div><b>' + (S.peeks || 0) + '</b><span>PEEKS</span></div>' +
     '<div><b>' + (S.guess ? '⚠ ' + S.guess : '0') + '</b><span>GUESSING</span></div><div><b>' + Math.round(S.time / 60) + '</b><span>MINUTES</span></div><div><b>' + S.ok + '</b><span>RIGHT CLICKS</span></div><div><b>' + S.bad + '</b><span>WRONG CLICKS</span></div></div>' +
     '<div class="why"><b>Practise more:</b> ' + (w.length ? w.join(', ') : 'nothing — every mission perfect! 🎉') + '</div>' +
     '<div class="row" style="justify-content:space-between;margin-top:16px"><span class="muted">Your result is saved for your teacher.</span><button class="btn dark" id="again">↺ Practise again</button></div></div>';
