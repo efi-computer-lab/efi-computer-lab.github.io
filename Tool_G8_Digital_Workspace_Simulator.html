@@ -336,7 +336,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612150801',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612151038',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -777,6 +777,11 @@ let S = Object.assign(fresh(), load() || {});
 function save(){ S.nm = NM; try { localStorage.setItem(KEY, JSON.stringify(S)); if (S.name && S.pid && S.phase !== 'name') { const k = saveKey(S.name, S.sec); localStorage.setItem(KEY + '.p.' + k, JSON.stringify(S)); const L = locals().filter(x => x.k !== k); L.unshift({ k, name: S.name, sec: S.sec, m: S.m, done: S.done ? 1 : 0, pts: points(), t: Date.now() }); localStorage.setItem(KEY + '.list', JSON.stringify(L.slice(0, 60))); } } catch (e) {} try { cloudSave(); } catch (e) {} }
 function locals(){ try { return JSON.parse(localStorage.getItem(KEY + '.list')) || []; } catch (e) { return []; } }
 function localCopy(nm, sec){ try { return upgrade(JSON.parse(localStorage.getItem(KEY + '.p.' + saveKey(nm, sec)))); } catch (e) { return null; } }
+// A student can move between computers: the copy that got further wins, an old one never overwrites it.
+function rank(r){ const o = upgrade(Object.assign({}, r, { nm: r.missions || r.nm, items: Object.assign({}, r.items), mastered: {} })); return [o.runs || 1, o.done ? 1 : 0, o.m || 0, Object.keys(o.items).length]; }
+function ahead(a, b){ const x = rank(a), y = rank(b), i = x.findIndex((v, k) => v !== y[k]); return i >= 0 && x[i] > y[i]; }
+const sig = () => JSON.stringify([S.name, S.sec, S.pid, S.m, S.step, S.done, S.items, S.ok, S.bad, S.hints, S.guess, S.peeks, S.rewatches, S.runs]);
+let SENT = sig(), CLOUD = null, WATCH = '';   // SENT: nothing is re-sent just because an old page is closed
 let wrongStreak = 0, fastStreak = 0, pauseLvl = 0, lastAct = Date.now();
 
 // ---------- cloud save (Firebase, same project as W10) ----------
@@ -802,7 +807,10 @@ function cloudSave(now){
   if (MASTER || !S.name || S.phase === 'name' || !S.pid) return;
   const d = db(); if (!d) return;
   clearTimeout(cT);
-  const go = () => { try { d.ref('rooms/' + SAVEROOM + '/players/' + saveKey(S.name, S.sec)).set(record()).catch(() => {}); } catch (e) {} };
+  const path = 'rooms/' + SAVEROOM + '/players/' + saveKey(S.name, S.sec);
+  if (WATCH !== path) { try { if (WATCH) d.ref(WATCH).off(); WATCH = path; CLOUD = null; d.ref(path).on('value', x => { CLOUD = x.val(); }, () => {}); } catch (e) {} }
+  const go = () => { try { if (!S.name || S.phase === 'name' || !S.pid || !path.endsWith('/' + saveKey(S.name, S.sec))) return;   // "New student" was clicked meanwhile
+    if (sig() === SENT || (CLOUD && CLOUD.pid === S.pid && ahead(CLOUD, S))) return; SENT = sig(); d.ref(path).set(record()).catch(() => {}); } catch (e) {} };
   if (now) go(); else cT = setTimeout(go, 300);
 }
 function lookup(nm, sec, cb){
@@ -1635,9 +1643,9 @@ function startMenu(){
     '<button class="btn menub new" id="mnew"><span>➕ New student</span><small>Type your own name and class</small></button>' +
     (others.length ? '<div class="muted" style="margin:14px 0 6px">Other students saved on this computer:</div><div class="row" style="flex-wrap:wrap;gap:8px">' + others.map((r, i) => '<button class="secb" data-o="' + i + '">' + esc(r.name) + ' · ' + esc(r.sec || '') + '<br><small>' + where(r) + '</small></button>').join('') + '</div>' : '') + '</div>';
   document.body.appendChild(o);
-  o.querySelector('#mcont').onclick = () => { MENU = false; goFull(); render(); };
+  o.querySelector('#mcont').onclick = e => resume(S, e.currentTarget);
   o.querySelector('#mnew').onclick = () => { MENU = false; save(); S = fresh(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} render(); };
-  o.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { const r = others[+b.dataset.o], c = localCopy(r.name, r.sec); if (!c) return; MENU = false; save(); S = Object.assign(fresh(), c); if (S.step === 'alone' || S.step === 'try') { S.step = 'alone'; setupTask(); } save(); goFull(); render(); });
+  o.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { const r = others[+b.dataset.o], c = localCopy(r.name, r.sec); if (!c) return; save(); resume(c, b); });
 }
 function localBack(nm, sec, c){
   $('#go').disabled = false; $('#er').textContent = '';
@@ -1646,8 +1654,25 @@ function localBack(nm, sec, c){
     (c.done ? 'You already finished this simulator.' : 'You stopped at <b>mission ' + (c.m + 1) + ' of ' + NM + '</b>. Nothing is lost.') + '</p>' +
     '<div class="row" style="justify-content:flex-end"><button class="btn dark" id="lbn">I am a different ' + esc(nm) + '</button><button class="btn" id="lbc">▶ Continue</button></div></div>';
   document.body.appendChild(o);
-  o.querySelector('#lbc').onclick = () => { S = Object.assign(fresh(), c); if (S.step === 'alone' || S.step === 'try') { S.step = 'alone'; setupTask(); } goFull(); save(); render(); };
+  o.querySelector('#lbc').onclick = e => resume(c, e.currentTarget);
   o.querySelector('#lbn').onclick = () => { o.remove(); $('#er').textContent = 'That name is taken. Add the first letter of your last name, e.g. "' + nm + ' B".'; };
+}
+function fromRec(nm, sec, rec){
+  let S;
+  S = Object.assign(fresh(), { name: nm, sec, pid: rec.pid, phase: 'play', m: Math.min(rec.m || 0, NM - 1), step: rec.done ? 'mdone' : (rec.step === 'mdone' ? 'mdone' : rec.step === 'sit' || rec.step === 'check' ? rec.step : 'learn'),
+    items: rec.items || {}, ok: rec.ok || 0, bad: rec.bad || 0, hints: rec.hints || 0, guess: rec.guess || 0, peeks: rec.peeks || 0, rewatches: rec.rewatches || 0, time: (rec.mins || 0) * 60, done: !!rec.done, best: rec.best || 0, runs: rec.runs || 1, started: rec.started || Date.now(), finished: rec.finished || 0 });
+  S.nm = rec.missions; upgrade(S);
+  for (let i = 0; i < S.m; i++) S.mastered[i] = 1;
+  return S;
+}
+// continue saved work; take the online copy when the student went further on another computer
+function resume(c, btn){
+  btn.disabled = true; goFull();
+  lookup(c.name, c.sec, rec => {
+    S = rec && rec.pid === c.pid && ahead(rec, c) ? fromRec(c.name, c.sec, rec) : Object.assign(fresh(), c);
+    if (S.step === 'alone' || S.step === 'try') { S.step = 'alone'; setupTask(); }
+    MENU = false; SENT = ''; save(); render();
+  });
 }
 function welcomeBack(nm, sec, rec){
   const o = document.createElement('div'); o.className = 'full dim';
@@ -1656,10 +1681,7 @@ function welcomeBack(nm, sec, rec){
     '<div class="row" style="justify-content:flex-end"><button class="btn dark" id="wbn">I am a different ' + esc(nm) + '</button><button class="btn" id="wbc">▶ Continue</button></div></div>';
   document.body.appendChild(o);
   o.querySelector('#wbc').onclick = () => {
-    S = Object.assign(fresh(), { name: nm, sec, pid: rec.pid, phase: 'play', m: Math.min(rec.m || 0, NM - 1), step: rec.done ? 'mdone' : (rec.step === 'mdone' ? 'mdone' : rec.step === 'sit' || rec.step === 'check' ? rec.step : 'learn'),
-      items: rec.items || {}, ok: rec.ok || 0, bad: rec.bad || 0, hints: rec.hints || 0, guess: rec.guess || 0, peeks: rec.peeks || 0, rewatches: rec.rewatches || 0, time: (rec.mins || 0) * 60, done: !!rec.done, best: rec.best || 0, runs: rec.runs || 1, started: rec.started || Date.now(), finished: rec.finished || 0 });
-    S.nm = rec.missions; upgrade(S);
-    for (let i = 0; i < S.m; i++) S.mastered[i] = 1;
+    S = fromRec(nm, sec, rec);
     save(); render();
   };
   o.querySelector('#wbn').onclick = () => { o.remove(); $('#er').textContent = 'That name is taken. Add the first letter of your last name, e.g. "' + nm + ' B".'; };
