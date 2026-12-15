@@ -336,7 +336,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612150800',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612150801',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -514,6 +514,8 @@ window.SIM = {
     {"title":"Driver problem","icon":"🧩","intro":"A <b>driver</b> lets Windows talk to a device. A ⚠ means it needs help.","learn":[["🔍","Search <b>Device Manager</b>."],["⚠","Open the group with the warning."],["⬆","<b>Update driver › Search automatically</b>."]],"read":[["🧩","A <b>driver</b> is the software that lets Windows use a device."],["⚠","A yellow <b>warning sign</b> marks a device with a problem."],["⬆","<b>Update driver</b>, then <b>Search automatically</b>."],["🧪","After the repair, <b>test</b> the device."]],"task":{"setup":{"drv":"warn"},"goal":"Repair the printer driver.","steps":[{"t":"search","say":"Click <b>🔍 Search</b>.","ask":"Open search.","hint":"On the taskbar.","no":"Search first."},{"t":"startsearch","say":"Type <b>Device Manager</b>.","ask":"Find the app <b>Device Manager</b>.","hint":"Type its name.","no":"Type in the box.","typed":"Device Manager"},{"t":"res-devmgr","say":"Open <b>Device Manager</b>.","ask":"Open it.","hint":"The best match.","no":"Open the app."},{"t":"dm-print","say":"Open <b>Print queues</b>.","ask":"Open the group with the warning.","hint":"It has ⚠.","no":"Find the ⚠."},{"t":"dev-printer","say":"Select <b>Lab Printer</b>.","ask":"Select the sick device.","hint":"Lab Printer.","no":"Select the printer."},{"t":"drv-update","say":"Click <b>Update driver</b>.","ask":"Start the driver repair.","hint":"Top button.","no":"Update driver."},{"t":"drv-auto","say":"Click <b>Search automatically</b>.","ask":"Let Windows find the right one.","hint":"The first choice.","no":"Search automatically."}]},"sits":[{"versions":[{"pic":"⚠","say":"A device shows a yellow warning. What does it mean?","answer":0,"options":[{"t":"It has a problem","icon":"⚠"},{"t":"It is very fast","icon":"⚡","no":"No."},{"t":"It is new","icon":"✨","no":"No."}],"why":"The sign marks a problem."},{"pic":"🧩","say":"What is a <b>driver</b>?","answer":0,"options":[{"t":"Software that lets Windows use a device","icon":"🧩"},{"t":"The person who carries the PC","icon":"🚶","no":"No."},{"t":"A kind of cable","icon":"🔌","no":"It is software."}],"why":"Drivers connect Windows and devices."}]},{"versions":[{"pic":"⬆","say":"How do you let Windows find the right driver?","answer":0,"options":[{"t":"Search automatically","icon":"🔎"},{"t":"Pick any file","icon":"🎲","no":"A wrong driver can break it."},{"t":"Delete the printer folder","icon":"🗑️","no":"No."}],"why":"Windows finds a suitable driver."},{"pic":"🧪","say":"The driver is installed. What is next?","answer":0,"options":[{"t":"Test the device","icon":"🧪"},{"t":"Assume it works","icon":"🤞","no":"Prove it."},{"t":"Remove the driver","icon":"↩","no":"Why?"}],"why":"Testing proves the repair."}]}],"checks":[{"q":"A driver lets Windows use a device.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"That is its job."}],"why":"That is its job."}]},
     {"title":"Failed update","icon":"🔁","intro":"Read the <b>error code</b>, then <b>retry</b> and check again.","learn":[["🕘","<b>Update history</b> shows the failure."],["🔢","Read the <b>error code</b>."],["🔁","Back to Windows Update › <b>Retry</b>."]],"read":[["🔢","The <b>error code</b> names the problem. Record it."],["🔁","<b>Retry</b> after you record it."],["🔌","Keep the PC <b>plugged in</b> while installing."],["📝","If it fails again, report the code."]],"task":{"setup":{"updFail":true},"goal":"Find the error code of the failed update.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-update","say":"Click <b>Windows Update</b>.","ask":"Open <b>Windows Update</b>.","hint":"Read the list: Windows Update.","no":"Look for Windows Update."},{"t":"upd-check","say":"Click <b>Check for updates</b>.","ask":"Look for updates.","hint":"Right side.","no":"Check."},{"t":"upd-install","say":"Click <b>Download & install</b>.","ask":"Install it.","hint":"The button.","no":"Install."},{"t":"upd-history","say":"Open <b>Update history</b>.","ask":"It failed. Find the record.","hint":"The clock row.","no":"Update history."},{"t":"upd-fail","say":"Click the <b>failed</b> update.","ask":"Show the <b>code</b>.","hint":"The ⚠ row.","no":"The failed one."}]},"sits":[{"versions":[{"pic":"🔢","say":"An install error appears. What do you do <b>before</b> retrying?","answer":0,"options":[{"t":"Record the error code","icon":"📝"},{"t":"Delete Windows","icon":"🗑️","no":"Never."},{"t":"Pull the plug","icon":"🔌","no":"That can damage it."}],"why":"Record first, then retry."},{"pic":"🔌","say":"What should the PC do during an install?","answer":0,"options":[{"t":"Stay plugged in","icon":"🔌"},{"t":"Run on an empty battery","icon":"🪫","no":"It may stop halfway."},{"t":"Be switched off","icon":"⏻","no":"It cannot install."}],"why":"Power must not stop."}]},{"versions":[{"pic":"🔁","say":"It failed twice with the same code. Next?","answer":0,"options":[{"t":"Report the code to the teacher or IT","icon":"🧑‍🔧"},{"t":"Retry 50 times","icon":"🔁","no":"Same result."},{"t":"Ignore it","icon":"🙈","no":"The PC stays unprotected."}],"why":"Escalate with evidence."},{"pic":"🕘","say":"Where is the record of past updates?","answer":0,"options":[{"t":"Update history","icon":"🕘"},{"t":"Startup apps","icon":"🚀","no":"No."},{"t":"Device name","icon":"🏷️","no":"No."}],"why":"History keeps the record."}]}],"checks":[{"q":"Record the error code before asking for help.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"It is the key evidence."}],"why":"It is the key evidence."}]},
 
+    {"title":"Safe install","icon":"📦","intro":"Install only <b>approved</b> software, with no extras.","learn":[["📄","Read each installer page."],["☐","Untick extras."],["🧑‍🏫","Ask the administrator."]],"read":[["✔","Use software from an approved publisher."],["🧩","Untick optional extras like toolbars."],["🧑‍🏫","An administrator must approve an install."],["🛑","A surprise install pop-up: click No and report it."]],"task":{"setup":{"inst":"welcome"},"goal":"Install LabTools only, with approval.","steps":[{"t":"inst-next","say":"Click <b>Next</b>.","ask":"Start the setup.","hint":"Bottom right.","no":"Next."},{"t":"inst-tb","say":"<b>Untick</b> the toolbar.","ask":"Remove what you did <b>not</b> ask for.","hint":"The optional extra.","no":"Untick the extra."},{"t":"inst-install","say":"Click <b>Install</b>.","ask":"Install it.","hint":"Bottom right.","no":"Install."},{"t":"uac-ask","say":"Click <b>Ask the administrator</b>.","ask":"Get the right <b>approval</b>.","hint":"Your teacher.","no":"Ask the administrator."},{"t":"inst-finish","say":"Click <b>Finish</b>.","ask":"End the setup.","hint":"The button.","no":"Finish."}]},"sits":[{"versions":[{"pic":"🧩","say":"The installer offers an extra toolbar.","answer":0,"options":[{"t":"Untick it","icon":"☐"},{"t":"Keep it","icon":"➕","no":"It slows the PC."},{"t":"Turn off protection","icon":"🛑","no":"Never."}],"why":"Install only what you need."},{"pic":"🧑‍🏫","say":"Windows asks for an administrator.","answer":0,"options":[{"t":"Ask the teacher","icon":"🧑‍🏫"},{"t":"Guess the password","icon":"🔑","no":"Never."},{"t":"Find a trick","icon":"🕵️","no":"That breaks the rules."}],"why":"Approval is the safe way."}]},{"versions":[{"pic":"🛑","say":"An install window appears that you did not start.","answer":0,"options":[{"t":"Click No and report it","icon":"🛑"},{"t":"Click Install","icon":"✔","no":"It may be harmful."},{"t":"Ignore it and keep clicking","icon":"🖱️","no":"Deal with it."}],"why":"Surprise installs are dangerous."},{"pic":"📄","say":"Why read every page?","answer":0,"options":[{"t":"Extras can be ticked already","icon":"🔎"},{"t":"It is a game","icon":"🎮","no":"No."},{"t":"To fill time","icon":"⏳","no":"It protects the PC."}],"why":"Read before you click."}]}],"checks":[{"q":"Clicking Next without reading is safe.","answer":1,"options":[{"t":"True","icon":"✔","no":"Extras may be ticked."},{"t":"False","icon":"✘"}],"why":"Extras may be ticked."},{"q":"Who approves an install on a lab PC?","answer":0,"options":[{"t":"The administrator","icon":"🧑‍🏫"},{"t":"Any classmate","icon":"👥","no":"They have no rights."}],"why":"The administrator."}]},
+    {"title":"Free up space","icon":"🧹","intro":"A full drive causes errors. Remove <b>temporary files</b> only.","learn":[["💽","<b>Settings › Storage</b>."],["🗂️","<b>Temporary files</b>."],["☑","Tick only what is safe."]],"read":[["💽","Windows needs free space to update and save."],["🗂️","Temporary files are leftovers that are safe to remove."],["📥","Downloads may hold files someone needs."],["🔎","Read each line before you tick it."]],"task":{"goal":"Free space without deleting anyone's work.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-storage","say":"Click <b>Storage</b>.","ask":"Open <b>Storage</b>.","hint":"Read the list: Storage.","no":"Look for Storage."},{"t":"stor-temp","say":"Click <b>Temporary files</b>.","ask":"Open <b>Temporary files</b>.","hint":"Read the list: Temporary files.","no":"Look for Temporary files."},{"t":"tmp-temp","say":"Tick <b>Temporary files</b> only.","ask":"Tick only what is <b>safe</b>.","hint":"Not Downloads.","no":"Tick Temporary files."},{"t":"tmp-remove","say":"Click <b>Remove files</b>.","ask":"Clean up.","hint":"The button.","no":"Remove files."}]},"sits":[{"versions":[{"pic":"💽","say":"An update fails and the drive is full. What helps?","answer":0,"options":[{"t":"Remove temporary files","icon":"🗂️"},{"t":"Delete Windows","icon":"🪟","no":"Never."},{"t":"Turn off updates","icon":"🛑","no":"That leaves holes."}],"why":"Space is needed to install."},{"pic":"📥","say":"Downloads has a classmate's project.","answer":0,"options":[{"t":"Do not tick Downloads","icon":"🛑"},{"t":"Delete it all","icon":"🧨","no":"Work is lost."},{"t":"Rename the drive","icon":"✏","no":"That frees nothing."}],"why":"Never remove needed files."}]},{"versions":[{"pic":"🗂️","say":"What are temporary files?","answer":0,"options":[{"t":"Leftovers apps no longer need","icon":"🗂️"},{"t":"Your homework","icon":"📄","no":"That is your work."},{"t":"The keyboard driver","icon":"⌨️","no":"No."}],"why":"They are leftovers."},{"pic":"🔎","say":"Before you tick a box you should…","answer":0,"options":[{"t":"Read the line","icon":"🔎"},{"t":"Tick all","icon":"☑","no":"Some hold real files."},{"t":"Close your eyes","icon":"🙈","no":"No."}],"why":"Read first."}]}],"checks":[{"q":"A full drive can stop updates.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"They need room."}],"why":"They need room."},{"q":"Which is safest to remove?","answer":0,"options":[{"t":"Temporary files","icon":"🗂️"},{"t":"Documents","icon":"📄","no":"That is real work."}],"why":"Temporary files."}]},
     { title: 'Final test', icon: '🏆', boss: true,
       intro: 'No demo this time. Show everything you learned, alone.',
       learn: [['📊', 'Task Manager › End task.'], ['📄', 'Print queue.'], ['🔊', 'Sound output.']],
@@ -562,7 +564,7 @@ window.SIM.life = {
   m5s1v0: ["Testing right away shows if your fix worked.","You know in seconds if the sound is back."],
   m5s1v1: ["Careful step-by-step fixing is how real technicians work.","IT workers fix school computers this way: one change, test, then decide."],
   m5c0v0: ["Knowing exactly what fixed a problem makes you faster next time.","The same sound problem happens next month. You remember the fix and solve it in 10 seconds."],
-  m9c0v0: ["Finding the busiest part helps you fix slow computers.","You close heavy apps and the computer is fast again."]
+  m11c0v0: ["Finding the busiest part helps you fix slow computers.","You close heavy apps and the computer is fast again."]
 };
 
 // missions added 2026-12-14 (10 per grade); "was" = how many missions there were before, to move saved progress
@@ -630,6 +632,99 @@ Object.assign(window.SIM.life, {
  ]
 });
 
+// 2026-12-15: 12 missions per grade, and a second Check question for every earlier mission
+;[[0,{"q":"You switch apps and the rest of Windows works. The problem is…","answer":0,"options":[{"t":"One frozen app","icon":"🧊"},{"t":"The whole PC","icon":"🖥️","no":"Other apps work."}],"why":"Only one app is frozen."}],[1,{"q":"Which part is the bottleneck: CPU 6%, Disk 8%, Memory 94%?","answer":0,"options":[{"t":"Memory","icon":"🧮"},{"t":"CPU","icon":"🧠","no":"CPU is only 6%."}],"why":"The one near 100%."}],[2,{"q":"A mouse does not move. What do you check first?","answer":0,"options":[{"t":"Cable and port","icon":"🔌"},{"t":"Buy a new computer","icon":"🛒","no":"Check the easy thing first."}],"why":"Physical connection first."}],[3,{"q":"No warning in Device Manager always means the printer works.","answer":1,"options":[{"t":"True","icon":"✔","no":"Jobs can still be stuck."},{"t":"False","icon":"✘"}],"why":"Jobs can still be stuck."}],[4,{"q":"Speakers are plugged in but silent. What do you check?","answer":0,"options":[{"t":"Selected output and volume","icon":"🔊"},{"t":"Screen brightness","icon":"☀","no":"That is the screen."}],"why":"Output and volume."}],[5,{"q":"If a change did not help, undo it before the next one.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"So only one thing is changed."}],"why":"So only one thing is changed."}],[6,{"q":"Which app should you never disable at startup?","answer":0,"options":[{"t":"Windows Security","icon":"🛡️"},{"t":"A chat app","icon":"💬","no":"That one can be disabled."}],"why":"Protection must start."}],[7,{"q":"After a driver repair you should…","answer":0,"options":[{"t":"Test the device","icon":"🧪"},{"t":"Remove the driver","icon":"↩","no":"Then it stops working."}],"why":"Test proves the repair."}],[8,{"q":"The update failed again after a retry. What now?","answer":0,"options":[{"t":"Report the error code","icon":"📝"},{"t":"Retry 50 times","icon":"🔁","no":"Same result."}],"why":"Report the code."}],[11,{"q":"A print job is stuck. Where do you look?","answer":0,"options":[{"t":"The print queue","icon":"📄"},{"t":"Display settings","icon":"🖥️","no":"That is the screen."}],"why":"The print queue."}]].forEach(([i, q]) => window.SIM.missions[i].checks.push(q));
+Object.assign(window.SIM.life, {
+ "m9s0v0": [
+  "Extras fill and slow computers.",
+  "The browser stays clean."
+ ],
+ "m9s0v1": [
+  "Approval stops unwanted programs.",
+  "The teacher checks, then approves."
+ ],
+ "m9s1v0": [
+  "Saying No protects the PC.",
+  "A fake “helper” is blocked."
+ ],
+ "m9s1v1": [
+  "One careless click can add junk.",
+  "You catch the ticked box on page two."
+ ],
+ "m9c0v0": [
+  "Reading keeps the PC clean.",
+  "You untick the toolbar."
+ ],
+ "m9c1v0": [
+  "One responsible person keeps PCs safe.",
+  "The teacher types the password, not you."
+ ],
+ "m10s0v0": [
+  "Free space prevents errors.",
+  "The update works after cleanup."
+ ],
+ "m10s0v1": [
+  "Careful cleaning protects work.",
+  "Only leftovers go."
+ ],
+ "m10s1v0": [
+  "Removing them is low risk.",
+  "Gigabytes come back safely."
+ ],
+ "m10s1v1": [
+  "A second of reading saves hours of work.",
+  "You notice “Downloads” and leave it."
+ ],
+ "m10c0v0": [
+  "Keeping space avoids errors.",
+  "You check free space every week."
+ ],
+ "m10c1v0": [
+  "You clean without regret.",
+  "You tick only Temporary files."
+ ],
+ "m0c1v0": [
+  "You close one app, not the whole PC.",
+  "You end the calculator and keep your report open."
+ ],
+ "m1c1v0": [
+  "You fix the right part.",
+  "You close heavy apps because memory is full."
+ ],
+ "m2c1v0": [
+  "Simple checks fix many problems.",
+  "You push the loose cable back in."
+ ],
+ "m3c1v0": [
+  "You test instead of guessing.",
+  "No warning, but one stuck job blocked everyone."
+ ],
+ "m4c1v0": [
+  "You fix sound in seconds.",
+  "The output was Headphones, so you choose Speakers."
+ ],
+ "m5c1v0": [
+  "You always know what fixed it.",
+  "You put the old setting back, then try another."
+ ],
+ "m6c1v0": [
+  "A fast PC must still be safe.",
+  "You disable the chat app and keep the shield."
+ ],
+ "m7c1v0": [
+  "A repair is done only when it works.",
+  "You print a test page after the driver update."
+ ],
+ "m8c1v0": [
+  "Asking at the right time saves hours.",
+  "IT uses your code to fix all the PCs."
+ ],
+ "m11c1v0": [
+  "You find the blocker fast.",
+  "You cancel the stuck job and the class can print."
+ ]
+});
+
 </script>
 <script>
 (function(){
@@ -669,7 +764,10 @@ function fresh(){ return { name: '', sec: '', pid: '', phase: 'name', m: 0, step
 // New missions were added before the Final test: an older save keeps its finished missions and does the new ones.
 function upgrade(o){
   if (!o || !D.was || D.was === NM || o.nm === NM) return o;
-  const f = D.was - 1;   // where the old Final test was = where the first new mission is now
+  const f = (o.nm || D.was) - 1;   // where the old Final test was = where the first new mission is now (nm = missions when saved)
+  // missions already finished keep their credit for the second Check question added later
+  const finished = o.done ? f : Math.min((o.m || 0) + (o.step === 'mdone' ? 1 : 0), f);
+  for (let i = 0; i < finished; i++) { const v = (o.items || {})['m' + i + 'c0']; if (v !== undefined && o.items['m' + i + 'c1'] === undefined) o.items['m' + i + 'c1'] = v; }
   Object.keys(o.items || {}).forEach(k => { if (new RegExp('^m' + f + '[tsc]').test(k)) delete o.items[k]; });
   if (o.mastered) delete o.mastered[f];
   if (o.done || o.m >= f) Object.assign(o, { m: f, step: 'learn', si: 0, ver: 0, done: false, finished: 0, hinted: false, phase: 'play' });

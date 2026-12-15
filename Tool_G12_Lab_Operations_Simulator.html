@@ -336,7 +336,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612150800',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612150801',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -494,6 +494,8 @@ window.SIM = {
     {"title":"Stuck print queue","icon":"🖨️","intro":"One stuck job blocks <b>everyone</b>. Cancel it, then prove the fix.","learn":[["🖨️","Lab Printer › <b>Print queue</b>."],["✕","Cancel the <b>stuck job</b>."],["🧪","Print a <b>test page</b>."]],"read":[["📄","The <b>queue</b> is the line of documents waiting."],["⛔","A job with an <b>error</b> blocks the jobs behind it."],["✕","Cancel only the <b>stuck</b> job, and tell its owner."],["🧪","A <b>test page</b> proves the repair."]],"task":{"setup":{"pq":["Science report.pdf"]},"goal":"Clear the stuck job and prove the printer works.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-bluetooth","say":"Click <b>Bluetooth & devices</b>.","ask":"Open <b>Bluetooth & devices</b>.","hint":"Read the list: Bluetooth & devices.","no":"Look for Bluetooth & devices."},{"t":"set-printers","say":"Click <b>Printers & scanners</b>.","ask":"Open <b>Printers & scanners</b>.","hint":"Read the list: Printers & scanners.","no":"Look for Printers & scanners."},{"t":"pr-lab","say":"Click <b>Lab Printer</b>.","ask":"Open <b>Lab Printer</b>.","hint":"Read the list: Lab Printer.","no":"Look for Lab Printer."},{"t":"pr-queue","say":"Open the <b>print queue</b>.","ask":"See what is <b>waiting</b>.","hint":"The document row.","no":"Open the queue."},{"t":"pq-cancel","say":"Cancel the <b>stuck job</b>.","ask":"Remove what blocks the line.","hint":"The ✕ button.","no":"Cancel the job."},{"t":"pq-close","say":"Click <b>Close</b>.","ask":"Leave the queue.","hint":"Bottom.","no":"Close."},{"t":"pr-test","say":"Print a <b>test page</b>.","ask":"Prove the repair.","hint":"Test tube row.","no":"Test page."}]},"sits":[{"versions":[{"pic":"⛔","say":"Nobody can print. One job shows <b>Error</b>.","answer":0,"options":[{"t":"Cancel that job, then test","icon":"✕"},{"t":"Everyone clicks Print again","icon":"🖨️","no":"The line gets longer."},{"t":"Buy a new printer","icon":"🛒","no":"Not needed yet."}],"why":"Remove the blocker, then verify."},{"pic":"👤","say":"The stuck job belongs to a classmate.","answer":0,"options":[{"t":"Cancel it and tell them","icon":"🗣️"},{"t":"Cancel it and say nothing","icon":"🤐","no":"They wait for a page that never comes."},{"t":"Leave the lab blocked","icon":"🚧","no":"Others need to print."}],"why":"Tell the owner."}]},{"versions":[{"pic":"📄","say":"What is the print queue?","answer":0,"options":[{"t":"Documents waiting to print","icon":"📄"},{"t":"A list of apps","icon":"🧩","no":"No."},{"t":"The paper tray","icon":"📥","no":"No."}],"why":"It is the waiting line."},{"pic":"🧪","say":"How do you know the printer is fixed?","answer":0,"options":[{"t":"A test page comes out","icon":"✔"},{"t":"The queue window is closed","icon":"✕","no":"That proves nothing."},{"t":"You feel sure","icon":"🙂","no":"Feelings are not proof."}],"why":"A real page is proof."}]}],"checks":[{"q":"A stuck job can block the jobs behind it.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"The queue is a line."}],"why":"The queue is a line."}]},
     {"title":"Lab startup load","icon":"🚀","intro":"Cut slow sign-ins across the lab <b>without weakening protection</b>.","learn":[["📊","<b>Task Manager › Startup apps</b>."],["📈","Compare <b>impact</b> and <b>need</b>."],["📝","Test on one PC, then tell the others."]],"read":[["📈","Judge by <b>impact</b> and by <b>need</b>."],["🛡️","Security software stays <b>enabled</b>."],["🧪","Change <b>one PC</b> first and test it before changing all."],["📝","Record what you changed so it can be undone."]],"task":{"goal":"Disable the one heavy, unnecessary startup app.","steps":[{"t":"search","say":"Click <b>🔍 Search</b>.","ask":"Open search.","hint":"On the taskbar.","no":"Search first."},{"t":"startsearch","say":"Type <b>Task Manager</b>.","ask":"Find the app <b>Task Manager</b>.","hint":"Type its name.","no":"Type in the box.","typed":"Task Manager"},{"t":"res-taskmgr","say":"Open <b>Task Manager</b>.","ask":"Open it.","hint":"The best match.","no":"Open the app."},{"t":"tm-startup","say":"Click <b>Startup apps</b>.","ask":"Show the startup list.","hint":"Rocket tab.","no":"Startup apps."},{"t":"stp-chat","say":"Select the heavy app.","ask":"Select by <b>impact and need</b>.","hint":"High impact.","no":"Read the columns."},{"t":"st-disable","say":"Click <b>Disable</b>.","ask":"Turn off auto start.","hint":"Top right.","no":"Disable."}]},"sits":[{"versions":[{"pic":"🧪","say":"You want to change startup apps on 20 PCs.","answer":0,"options":[{"t":"Try one PC and test first","icon":"🧪"},{"t":"Change all 20 at once","icon":"🧨","no":"A mistake hits everyone."},{"t":"Change none ever","icon":"🚫","no":"The problem stays."}],"why":"Pilot, test, then roll out."},{"pic":"📝","say":"Why record what you disabled?","answer":0,"options":[{"t":"So it can be undone","icon":"↩"},{"t":"To show off","icon":"😎","no":"No."},{"t":"It speeds the PC","icon":"⚡","no":"Writing does not."}],"why":"Records make changes reversible."}]},{"versions":[{"pic":"🛡️","say":"Security software has some startup impact.","answer":0,"options":[{"t":"Keep it enabled","icon":"🛡️"},{"t":"Disable it for speed","icon":"⚡","no":"That removes protection."},{"t":"Delete it","icon":"🗑️","no":"Never."}],"why":"Protection is not optional."},{"pic":"📈","say":"Best candidate to disable?","answer":0,"options":[{"t":"High impact and not needed","icon":"🎯"},{"t":"Low impact and needed","icon":"📌","no":"Little gain, real loss."},{"t":"A random one","icon":"🎲","no":"Decide with evidence."}],"why":"Impact and need together."}]}],"checks":[{"q":"Test on one PC before changing the whole lab.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"Then mistakes stay small."}],"why":"Then mistakes stay small."}]},
 
+    {"title":"Security response","icon":"🛡️","intro":"As lab lead: <b>scan</b>, <b>quarantine</b>, then <b>record</b>.","learn":[["🔍","Open <b>Windows Security</b>."],["🔎","<b>Quick scan</b>."],["📦","<b>Start actions</b>, then log it."]],"read":[["🔎","A quick scan checks common places for threats."],["📦","Quarantine locks a threat so it cannot run. Never restore it to look."],["🧾","Log: PC name, date, threat, action, result."],["🔁","Scan again to prove the PC is clean."]],"task":{"goal":"Scan this PC and contain the threat.","steps":[{"t":"search","say":"Click <b>🔍 Search</b>.","ask":"Open search.","hint":"On the taskbar.","no":"Search first."},{"t":"startsearch","say":"Type <b>Windows Security</b>.","ask":"Find the app <b>Windows Security</b>.","hint":"Type its name.","no":"Type in the box.","typed":"Windows Security"},{"t":"res-security","say":"Open <b>Windows Security</b>.","ask":"Open it.","hint":"The best match.","no":"Open the app."},{"t":"sec-virus","say":"Click <b>Virus & threat protection</b>.","ask":"Open <b>Virus & threat protection</b>.","hint":"Read the list: Virus & threat protection.","no":"Look for Virus & threat protection."},{"t":"sec-quick","say":"Click <b>Quick scan</b>.","ask":"Look for threats now.","hint":"The scan button.","no":"Quick scan."},{"t":"sec-remove","say":"A threat! Click <b>Start actions</b>.","ask":"A threat was found. <b>Lock it away</b>.","hint":"The new button.","no":"Start actions."}]},"sits":[{"versions":[{"pic":"📦","say":"A threat is found on a lab PC.","answer":0,"options":[{"t":"Quarantine it and log it","icon":"📦"},{"t":"Restore it to study it","icon":"↩","no":"That releases it."},{"t":"Ignore it","icon":"🙈","no":"It stays dangerous."}],"why":"Contain, then record."},{"pic":"🔁","say":"How do you prove the PC is clean?","answer":0,"options":[{"t":"Scan again","icon":"🔎"},{"t":"Guess","icon":"🤞","no":"Test it."},{"t":"Restart and hope","icon":"🔄","no":"Not proof."}],"why":"A second scan is evidence."}]},{"versions":[{"pic":"🧾","say":"Which log line is best?","answer":0,"options":[{"t":"PC-07, 12/15, trojan, quarantined, rescan clean","icon":"✅"},{"t":"Virus gone","icon":"🤷","no":"Which PC? How?"},{"t":"Fixed stuff","icon":"🤔","no":"No facts."}],"why":"Who, when, what, action, result."},{"pic":"🛡️","say":"The user wants the “free game” back.","answer":0,"options":[{"t":"Keep it quarantined","icon":"📦"},{"t":"Restore it","icon":"↩","no":"It is a threat."},{"t":"Turn off protection","icon":"🛑","no":"Never."}],"why":"Do not release threats."}]}],"checks":[{"q":"You should restore a quarantined file to see what it does.","answer":1,"options":[{"t":"True","icon":"✔","no":"That releases the threat."},{"t":"False","icon":"✘"}],"why":"That releases the threat."},{"q":"After quarantine, what proves the PC is clean?","answer":0,"options":[{"t":"Another scan","icon":"🔎"},{"t":"A new wallpaper","icon":"🎨","no":"Proves nothing."}],"why":"Scan again."}]},
+    {"title":"Driver repair","icon":"🧩","intro":"Repair the driver, then <b>prove</b> it.","learn":[["🔍","Search <b>Device Manager</b>."],["⚠","Find the warning."],["⬆","<b>Update driver › Search automatically</b>."]],"read":[["⚠","A yellow warning marks a device with a driver problem."],["⬆","Update driver, then Search automatically."],["🧪","A normal icon is not proof: test the device."],["🧾","Record the change in the log."]],"task":{"setup":{"drv":"warn"},"goal":"Repair the printer driver.","steps":[{"t":"search","say":"Click <b>🔍 Search</b>.","ask":"Open search.","hint":"On the taskbar.","no":"Search first."},{"t":"startsearch","say":"Type <b>Device Manager</b>.","ask":"Find the app <b>Device Manager</b>.","hint":"Type its name.","no":"Type in the box.","typed":"Device Manager"},{"t":"res-devmgr","say":"Open <b>Device Manager</b>.","ask":"Open it.","hint":"The best match.","no":"Open the app."},{"t":"dm-print","say":"Open <b>Print queues</b>.","ask":"Open the group with the warning.","hint":"It has ⚠.","no":"Find the ⚠."},{"t":"dev-printer","say":"Select <b>Lab Printer</b>.","ask":"Select the sick device.","hint":"Lab Printer.","no":"Select the printer."},{"t":"drv-update","say":"Click <b>Update driver</b>.","ask":"Start the driver repair.","hint":"Top button.","no":"Update driver."},{"t":"drv-auto","say":"Click <b>Search automatically</b>.","ask":"Let Windows find the right one.","hint":"The first choice.","no":"Search automatically."}]},"sits":[{"versions":[{"pic":"⚠","say":"The printer shows a warning in Device Manager.","answer":0,"options":[{"t":"Update its driver","icon":"⬆"},{"t":"Delete the print queue folder","icon":"🗑️","no":"That is not the driver."},{"t":"Change the wallpaper","icon":"🎨","no":"No."}],"why":"The warning points to the driver."},{"pic":"🧪","say":"The icon looks normal now. Is the job done?","answer":0,"options":[{"t":"No: test the device","icon":"🧪"},{"t":"Yes, always","icon":"✔","no":"An icon only shows detection."},{"t":"Remove the driver again","icon":"↩","no":"Why?"}],"why":"Test it."}]},{"versions":[{"pic":"🔎","say":"How do you let Windows choose the driver?","answer":0,"options":[{"t":"Search automatically","icon":"🔎"},{"t":"Pick any file","icon":"🎲","no":"A wrong driver breaks things."},{"t":"Skip it","icon":"⏭","no":"The problem stays."}],"why":"Windows finds a suitable one."},{"pic":"🧾","say":"Why write the change in the log?","answer":0,"options":[{"t":"So others know what changed","icon":"📝"},{"t":"To decorate","icon":"🎨","no":"No."},{"t":"It speeds printing","icon":"⚡","no":"Writing does not."}],"why":"Records help the next person."}]}],"checks":[{"q":"A normal icon in Device Manager proves the device works.","answer":1,"options":[{"t":"True","icon":"✔","no":"Test it."},{"t":"False","icon":"✘"}],"why":"Test it."},{"q":"A yellow warning on a device means…","answer":0,"options":[{"t":"A driver problem","icon":"⚠"},{"t":"It is brand new","icon":"✨","no":"No."}],"why":"A driver problem."}]},
     { title: 'Final test', icon: '🏆', boss: true, card: CARD,
       intro: 'No demo this time. Use the Command Card and show everything, alone.',
       learn: [['⬛', 'Open cmd.'], ['🌐', 'Address, gateway, ping.'], ['📁', 'List folders.']],
@@ -536,7 +538,7 @@ window.SIM.life = {
   m5s1v0: ["Updates protect computers from viruses and fix problems that make them slow.","A school that keeps its computers updated is much safer from viruses."],
   m5s1v1: ["Checking printers and devices early avoids surprises when people need them.","You find a printer problem on Friday, not on exam day."],
   m5c0v0: ["Computers need free space to save work and install updates.","A full computer cannot save students' projects, so checking space prevents lost work."],
-  m9c0v0: ["Knowing safe commands lets you check computers without breaking anything.","New IT workers use safe commands to look first, then decide what to fix."]
+  m11c0v0: ["Knowing safe commands lets you check computers without breaking anything.","New IT workers use safe commands to look first, then decide what to fix."]
 };
 
 // missions added 2026-12-14 (10 per grade); "was" = how many missions there were before, to move saved progress
@@ -604,6 +606,99 @@ Object.assign(window.SIM.life, {
  ]
 });
 
+// 2026-12-15: 12 missions per grade, and a second Check question for every earlier mission
+;[[0,{"q":"You type a wrong word as a command. What appears?","answer":0,"options":[{"t":"“is not recognized”","icon":"❓"},{"t":"The PC shuts down","icon":"⏻","no":"It only says it does not know it."}],"why":"Spelling matters."}],[1,{"q":"Which command shows deeper details such as DHCP?","answer":0,"options":[{"t":"ipconfig /all","icon":"📋"},{"t":"dir","icon":"📁","no":"That lists files."}],"why":"/all adds details."}],[2,{"q":"What does “Request timed out” mean?","answer":0,"options":[{"t":"No reply came","icon":"⌛"},{"t":"Everything is fine","icon":"👍","no":"Nothing answered."}],"why":"No reply."}],[3,{"q":"dir only lists files. It never deletes.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"It is safe to run."}],"why":"It is safe to run."}],[4,{"q":"When is an issue closed?","answer":0,"options":[{"t":"After the failed steps work again","icon":"✅"},{"t":"When the user stops talking","icon":"🤐","no":"Not proof."}],"why":"Repeat the failed steps."}],[5,{"q":"Each weekly check should have a named owner.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"Then it is never skipped."}],"why":"Then it is never skipped."}],[6,{"q":"Which belongs in a good log?","answer":0,"options":[{"t":"PC name, date, code, action, result","icon":"🧾"},{"t":"Your favourite song","icon":"🎵","no":"Not useful."}],"why":"Those five facts."}],[7,{"q":"You should cancel every job in the queue.","answer":1,"options":[{"t":"True","icon":"✔","no":"Cancel only the stuck one."},{"t":"False","icon":"✘"}],"why":"Cancel only the stuck one."}],[8,{"q":"Why record what you disabled?","answer":0,"options":[{"t":"So it can be undone","icon":"↩"},{"t":"To make the PC faster","icon":"⚡","no":"Writing does not."}],"why":"Records make changes reversible."}],[11,{"q":"Which command tests if the gateway replies?","answer":0,"options":[{"t":"ping","icon":"📡"},{"t":"dir","icon":"📁","no":"That lists files."}],"why":"ping asks for a reply."}]].forEach(([i, q]) => window.SIM.missions[i].checks.push(q));
+Object.assign(window.SIM.life, {
+ "m9s0v0": [
+  "A log helps find the same threat elsewhere.",
+  "Two more PCs are checked for the same file."
+ ],
+ "m9s0v1": [
+  "Evidence lets you close the case.",
+  "The new scan shows no threats."
+ ],
+ "m9s1v0": [
+  "Full logs save the team time.",
+  "The next lead understands in seconds."
+ ],
+ "m9s1v1": [
+  "One yes can infect the lab.",
+  "You offer an approved game instead."
+ ],
+ "m9c0v0": [
+  "Curiosity can infect a lab.",
+  "You leave it locked and report it."
+ ],
+ "m9c1v0": [
+  "Proof lets you close the case.",
+  "The log ends with “rescan clean”."
+ ],
+ "m10s0v0": [
+  "You repair the right thing.",
+  "The warning disappears after the update."
+ ],
+ "m10s0v1": [
+  "Real tests stop repeat calls.",
+  "A printed page confirms it."
+ ],
+ "m10s1v0": [
+  "The safe choice avoids harm.",
+  "The right driver installs in a minute."
+ ],
+ "m10s1v1": [
+  "If it breaks again you know what changed.",
+  "A helper reads that the driver was updated."
+ ],
+ "m10c0v0": [
+  "Proof beats appearance.",
+  "You print a page before closing the case."
+ ],
+ "m10c1v0": [
+  "You see the faulty device at a glance.",
+  "You open the group with the warning first."
+ ],
+ "m0c1v0": [
+  "You read the message and fix the word.",
+  "You retype ipconfig correctly."
+ ],
+ "m1c1v0": [
+  "You find where the address comes from.",
+  "You check DHCP is on before changing anything."
+ ],
+ "m2c1v0": [
+  "You know the connection is broken somewhere.",
+  "You check the cable after timeouts."
+ ],
+ "m3c1v0": [
+  "You can look without fear.",
+  "You list a folder before you touch anything."
+ ],
+ "m4c1v0": [
+  "Fixes that are tested stay fixed.",
+  "You print the same file again before closing."
+ ],
+ "m5c1v0": [
+  "Shared jobs without a name get forgotten.",
+  "Ana checks the printers every Monday."
+ ],
+ "m6c1v0": [
+  "Anyone can continue from a full log.",
+  "A new helper reads the log and goes on."
+ ],
+ "m7c1v0": [
+  "Other people keep their work.",
+  "You remove one job and tell its owner."
+ ],
+ "m8c1v0": [
+  "Mistakes are easy to repair.",
+  "You turn an app back on using your note."
+ ],
+ "m11c1v0": [
+  "You test the first step out of the PC.",
+  "The gateway replies, so the problem is further on."
+ ]
+});
+
 </script>
 <script>
 (function(){
@@ -643,7 +738,10 @@ function fresh(){ return { name: '', sec: '', pid: '', phase: 'name', m: 0, step
 // New missions were added before the Final test: an older save keeps its finished missions and does the new ones.
 function upgrade(o){
   if (!o || !D.was || D.was === NM || o.nm === NM) return o;
-  const f = D.was - 1;   // where the old Final test was = where the first new mission is now
+  const f = (o.nm || D.was) - 1;   // where the old Final test was = where the first new mission is now (nm = missions when saved)
+  // missions already finished keep their credit for the second Check question added later
+  const finished = o.done ? f : Math.min((o.m || 0) + (o.step === 'mdone' ? 1 : 0), f);
+  for (let i = 0; i < finished; i++) { const v = (o.items || {})['m' + i + 'c0']; if (v !== undefined && o.items['m' + i + 'c1'] === undefined) o.items['m' + i + 'c1'] = v; }
   Object.keys(o.items || {}).forEach(k => { if (new RegExp('^m' + f + '[tsc]').test(k)) delete o.items[k]; });
   if (o.mastered) delete o.mastered[f];
   if (o.done || o.m >= f) Object.assign(o, { m: f, step: 'learn', si: 0, ver: 0, done: false, finished: 0, hinted: false, phase: 'play' });

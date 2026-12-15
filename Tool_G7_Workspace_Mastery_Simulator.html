@@ -336,7 +336,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612150800',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612150801',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -511,6 +511,8 @@ window.SIM = {
     {"title":"Sleep settings","icon":"🌙","intro":"Choose <b>when</b> the PC goes to sleep. Sleep saves <b>energy</b> and keeps your apps open.","learn":[["⚙️","<b>Settings › Power</b>."],["🌙","Pick the <b>sleep after</b> time."],["⏱","For class: <b>30 minutes</b>."]],"read":[["🌙","<b>Sleep</b> uses very little power and keeps your apps open."],["⏱","<b>Sleep after</b> = how long the PC waits when nobody uses it."],["🏫","In this lab we use <b>30 minutes</b>."],["🔋","<b>Never</b> wastes energy."]],"task":{"goal":"Set this PC to sleep after 30 minutes.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-power","say":"Click <b>Power</b>.","ask":"Open <b>Power</b>.","hint":"Read the list: Power.","no":"Look for Power."},{"t":"pwr-dd","say":"Open the <b>sleep after</b> list.","ask":"Open the list of times.","hint":"The box on the right.","no":"Open the list."},{"t":"pwr-30","say":"Choose <b>30 minutes</b>.","ask":"Choose the <b>class</b> time.","hint":"Our lab time.","no":"Choose 30 minutes."}]},"sits":[{"versions":[{"pic":"🌙","say":"You want to save energy but keep your apps open.","answer":0,"options":[{"t":"Sleep","icon":"🌙"},{"t":"Shut down","icon":"⏻","no":"That closes your apps."},{"t":"Sign out","icon":"🚪","no":"That closes your apps."}],"why":"Sleep keeps apps open and uses little power."},{"pic":"🏫","say":"Which sleep time do we use in this lab?","answer":0,"options":[{"t":"30 minutes","icon":"⏱"},{"t":"Never","icon":"🚫","no":"That wastes energy."},{"t":"1 second","icon":"⚡","no":"You could not work."}],"why":"The lab uses 30 minutes."}]},{"versions":[{"pic":"🔋","say":"A PC is set to <b>Never</b> sleep. What is the problem?","answer":0,"options":[{"t":"It wastes energy","icon":"🔌"},{"t":"It cannot open apps","icon":"🧩","no":"Apps still open."},{"t":"It deletes files","icon":"🗑️","no":"No."}],"why":"Never keeps the PC fully on."},{"pic":"⚙️","say":"Where do you change the sleep time?","answer":0,"options":[{"t":"Settings › Power","icon":"🌙"},{"t":"Recycle Bin","icon":"🗑️","no":"Not there."},{"t":"Notepad","icon":"📝","no":"That is for writing."}],"why":"Power settings control sleep."}]}],"checks":[{"q":"Sleep keeps your apps open.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"Sleep pauses the PC."}],"why":"Sleep pauses the PC."}]},
     {"title":"Test the printer","icon":"🖨️","intro":"Before you print a big file, print <b>one test page</b>.","learn":[["⚙️","<b>Settings › Bluetooth & devices</b>."],["🖨️","<b>Printers & scanners › Lab Printer</b>."],["🧪","<b>Print a test page</b>."]],"read":[["🖨️","Printers are in <b>Settings › Bluetooth & devices › Printers & scanners</b>."],["🧪","A <b>test page</b> proves the printer really prints."],["📄","Test first: it saves <b>paper</b>."],["🚫","Do not click Print again and again."]],"task":{"goal":"Print a test page on the Lab Printer.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-bluetooth","say":"Click <b>Bluetooth & devices</b>.","ask":"Open <b>Bluetooth & devices</b>.","hint":"Read the list: Bluetooth & devices.","no":"Look for Bluetooth & devices."},{"t":"set-printers","say":"Click <b>Printers & scanners</b>.","ask":"Open <b>Printers & scanners</b>.","hint":"Read the list: Printers & scanners.","no":"Look for Printers & scanners."},{"t":"pr-lab","say":"Click <b>Lab Printer</b>.","ask":"Open <b>Lab Printer</b>.","hint":"Read the list: Lab Printer.","no":"Look for Lab Printer."},{"t":"pr-test","say":"Click <b>Print a test page</b>.","ask":"Prove the printer works.","hint":"The test tube row.","no":"Print the test page."}]},"sits":[{"versions":[{"pic":"🧪","say":"You must print 20 pages. What do you do <b>first</b>?","answer":0,"options":[{"t":"Print one test page","icon":"🧪"},{"t":"Press Print five times","icon":"🖨️","no":"That makes copies."},{"t":"Unplug the printer","icon":"🔌","no":"Then it cannot print."}],"why":"One test page shows it works."},{"pic":"📄","say":"Nothing comes out yet. What should you <b>not</b> do?","answer":0,"options":[{"t":"Click Print again and again","icon":"🚫"},{"t":"Check the printer page","icon":"🔎","no":"Checking is good."},{"t":"Tell the teacher","icon":"🧑‍🏫","no":"That is good."}],"why":"Many clicks make many copies."}]},{"versions":[{"pic":"⚙️","say":"Where do you find the Lab Printer?","answer":0,"options":[{"t":"Bluetooth & devices","icon":"🖨️"},{"t":"Sound","icon":"🔊","no":"No."},{"t":"Recycle Bin","icon":"🗑️","no":"No."}],"why":"Printers are with devices."},{"pic":"✔","say":"The test page printed. What does it prove?","answer":0,"options":[{"t":"The printer works","icon":"✔"},{"t":"The internet is fast","icon":"🌐","no":"Not tested."},{"t":"Your file is saved","icon":"💾","no":"Not tested."}],"why":"A printed page proves printing works."}]}],"checks":[{"q":"A test page saves paper.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"Check first, then print."}],"why":"Check first, then print."}]},
 
+    {"title":"Check this PC","icon":"ℹ️","intro":"Before you install anything, check <b>RAM</b> and <b>system type</b>.","learn":[["⚙️","<b>Settings › About</b>."],["🧮","Read the <b>RAM</b>."],["💻","Read the <b>system type</b>."]],"read":[["🧮","RAM is working memory. Apps use it while they run."],["💻","System type says 64-bit or 32-bit. Most new apps need 64-bit."],["📋","Every app lists what it needs. Compare before you install."],["ℹ️","Both are in Settings › System › About."]],"task":{"goal":"Find the RAM and the system type of this PC.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-about","say":"Click <b>About</b>.","ask":"Open <b>About</b>.","hint":"Read the list: About.","no":"Look for About."},{"t":"spec-ram","say":"Click <b>Installed RAM</b>.","ask":"Show the <b>working memory</b>.","hint":"Measured in GB.","no":"Find the RAM."},{"t":"spec-type","say":"Click <b>System type</b>.","ask":"Show if it is <b>64-bit</b>.","hint":"Under the RAM.","no":"System type."}]},"sits":[{"versions":[{"pic":"📋","say":"A game needs 8 GB RAM. What do you check?","answer":0,"options":[{"t":"RAM in About","icon":"🧮"},{"t":"The wallpaper","icon":"🎨","no":"Not related."},{"t":"The volume","icon":"🔊","no":"Not related."}],"why":"Compare the need with what the PC has."},{"pic":"ℹ️","say":"Where do you find the RAM?","answer":0,"options":[{"t":"Settings › System › About","icon":"ℹ️"},{"t":"Recycle Bin","icon":"🗑️","no":"No."},{"t":"Task View","icon":"⧉","no":"That shows windows."}],"why":"About lists it."}]},{"versions":[{"pic":"💻","say":"An app needs 64-bit. Which line do you read?","answer":0,"options":[{"t":"System type","icon":"💻"},{"t":"Device name","icon":"🏷️","no":"That is the PC name."},{"t":"Sound","icon":"🔊","no":"No."}],"why":"System type shows it."},{"pic":"🧮","say":"What is RAM used for?","answer":0,"options":[{"t":"Running apps","icon":"🧮"},{"t":"Printing paper","icon":"🖨️","no":"No."},{"t":"Holding deleted files","icon":"🗑️","no":"That is the bin."}],"why":"Apps use RAM while they run."}]}],"checks":[{"q":"Compare what an app needs with what the PC has.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"Then you know if it runs."}],"why":"Then you know if it runs."},{"q":"64-bit is shown under…","answer":0,"options":[{"t":"System type","icon":"💻"},{"t":"Volume","icon":"🔊","no":"No."}],"why":"System type."}]},
+    {"title":"Install updates","icon":"🔄","intro":"Updates <b>protect</b> the PC. Plan the <b>restart</b> after class.","learn":[["🔄","<b>Settings › Windows Update</b>."],["⬇","Check, then install."],["🕓","<b>Schedule</b> the restart."]],"read":[["🛡️","Updates close security holes and fix bugs."],["🔌","Keep the PC plugged in while it installs."],["🕓","A restart closes apps, so plan it after class."],["💾","Save your work before a restart."]],"task":{"goal":"Install the update and schedule the restart.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-update","say":"Click <b>Windows Update</b>.","ask":"Open <b>Windows Update</b>.","hint":"Read the list: Windows Update.","no":"Look for Windows Update."},{"t":"upd-check","say":"Click <b>Check for updates</b>.","ask":"Look for updates.","hint":"Right side.","no":"Check first."},{"t":"upd-install","say":"Click <b>Download & install</b>.","ask":"Install it.","hint":"The new button.","no":"Install."},{"t":"upd-later","say":"Restart required. Click <b>Schedule the restart</b>.","ask":"A class is running. Choose the <b>right time</b>.","hint":"Not now: after class.","no":"Restarting now closes everyone's work."}]},"sits":[{"versions":[{"pic":"🕓","say":"An update needs a restart in the middle of class.","answer":0,"options":[{"t":"Schedule it after class","icon":"🕓"},{"t":"Restart now","icon":"🔄","no":"Everyone loses open work."},{"t":"Unplug the PC","icon":"🔌","no":"That can break it."}],"why":"Plan the restart."},{"pic":"🛡️","say":"Why install updates?","answer":0,"options":[{"t":"They protect the PC","icon":"🛡️"},{"t":"They change the wallpaper","icon":"🎨","no":"No."},{"t":"They make it louder","icon":"🔊","no":"No."}],"why":"They close holes and fix bugs."}]},{"versions":[{"pic":"🔌","say":"An update is installing. What must you do?","answer":0,"options":[{"t":"Keep the PC plugged in","icon":"🔌"},{"t":"Pull the plug","icon":"⚡","no":"Windows can break."},{"t":"Hold the power button","icon":"⏻","no":"That stops it halfway."}],"why":"Power must not stop."},{"pic":"💾","say":"A restart is coming. What do you do first?","answer":0,"options":[{"t":"Save your work","icon":"💾"},{"t":"Delete your work","icon":"🗑️","no":"No."},{"t":"Nothing","icon":"🙈","no":"You may lose work."}],"why":"Restart closes apps."}]}],"checks":[{"q":"It is fine to unplug the PC while an update installs.","answer":1,"options":[{"t":"True","icon":"✔","no":"Never cut the power."},{"t":"False","icon":"✘"}],"why":"Never cut the power."},{"q":"The best time for the restart is…","answer":0,"options":[{"t":"After class","icon":"🕓"},{"t":"During a test","icon":"📝","no":"Work would close."}],"why":"After class."}]},
     { title: 'Final test', icon: '🏆', boss: true,
       intro: 'No demo this time. Show everything you learned, alone.',
       learn: [['🔑', 'Sign in.'], ['◫', 'Snap Notepad left, Calculator right.'], ['💾', 'Save, close, sign out.']],
@@ -563,7 +565,7 @@ window.SIM.life = {
   m5s1v0: ["Knowing Lock from Sign out helps you choose the safest option.","You lock for short breaks and sign out when you leave."],
   m5s1v1: ["Saving before signing out protects your work.","You save your Notepad story before signing out, so it is safe on the computer for next time."],
   m5c0v0: ["Good habits at the end of class keep your work and account safe.","Office workers save, close their apps and sign out of their computers every evening."],
-  m9c0v0: ["Locking for short breaks keeps your work open and safe.","You lock the computer for a short break. When you come back, your apps are still open."]
+  m11c0v0: ["Locking for short breaks keeps your work open and safe.","You lock the computer for a short break. When you come back, your apps are still open."]
 };
 
 // missions added 2026-12-14 (10 per grade); "was" = how many missions there were before, to move saved progress
@@ -631,6 +633,99 @@ Object.assign(window.SIM.life, {
  ]
 });
 
+// 2026-12-15: 12 missions per grade, and a second Check question for every earlier mission
+;[[0,{"q":"Lock closes all your apps.","answer":1,"options":[{"t":"True","icon":"✔","no":"Lock only pauses: apps stay open."},{"t":"False","icon":"✘"}],"why":"Lock only pauses: apps stay open."}],[1,{"q":"Music is playing. You minimize the window. What happens?","answer":0,"options":[{"t":"It keeps playing","icon":"🎵"},{"t":"It stops and closes","icon":"✕","no":"Minimize only hides."}],"why":"The app still runs."}],[2,{"q":"What shows ALL your open windows?","answer":0,"options":[{"t":"Task View","icon":"⧉"},{"t":"Recycle Bin","icon":"🗑️","no":"That has deleted files."}],"why":"Task View shows all windows."}],[3,{"q":"Deleting a shortcut removes the app.","answer":1,"options":[{"t":"True","icon":"✔","no":"It removes only the link."},{"t":"False","icon":"✘"}],"why":"It removes only the link."}],[4,{"q":"A free installer from any website is safe.","answer":1,"options":[{"t":"True","icon":"✔","no":"It can hide viruses."},{"t":"False","icon":"✘"}],"why":"It can hide viruses."}],[5,{"q":"Signing out closes your apps.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"Sign out ends the session."}],"why":"Sign out ends the session."}],[6,{"q":"You only need to save at the very end.","answer":1,"options":[{"t":"True","icon":"✔","no":"Save often."},{"t":"False","icon":"✘"}],"why":"Save often."}],[7,{"q":"In this lab, the PC should sleep after…","answer":0,"options":[{"t":"30 minutes","icon":"⏱"},{"t":"Never","icon":"🚫","no":"That wastes energy."}],"why":"We use 30 minutes."}],[8,{"q":"If nothing prints, click Print many times.","answer":1,"options":[{"t":"True","icon":"✔","no":"That makes many copies."},{"t":"False","icon":"✘"}],"why":"That makes many copies."}],[11,{"q":"What do you do before you close your work?","answer":0,"options":[{"t":"Save it","icon":"💾"},{"t":"Turn off the monitor","icon":"🖥️","no":"That does not keep it."}],"why":"Save first."}]].forEach(([i, q]) => window.SIM.missions[i].checks.push(q));
+Object.assign(window.SIM.life, {
+ "m9s0v0": [
+  "You avoid installing something that cannot run.",
+  "You read 8 GB in About, so the game can run."
+ ],
+ "m9s0v1": [
+  "You can check any computer yourself.",
+  "You check a new lab PC in one minute."
+ ],
+ "m9s1v0": [
+  "The right version installs the first time.",
+  "You download the 64-bit version."
+ ],
+ "m9s1v1": [
+  "More open apps need more RAM.",
+  "Closing apps frees memory and the PC is quicker."
+ ],
+ "m9c0v0": [
+  "No time is wasted on installs that fail.",
+  "You skip a game that needs more RAM than the PC has."
+ ],
+ "m9c1v0": [
+  "You choose the right download.",
+  "You pick “64-bit” on the download page."
+ ],
+ "m10s0v0": [
+  "Lessons continue and the PC stays safe.",
+  "The lab restarts at lunch time."
+ ],
+ "m10s0v1": [
+  "Updated PCs are safer.",
+  "A virus cannot use a hole that was fixed."
+ ],
+ "m10s1v0": [
+  "A finished update keeps Windows healthy.",
+  "The laptop charger stays in until it is done."
+ ],
+ "m10s1v1": [
+  "Saved work survives the restart.",
+  "You save your report before lunch."
+ ],
+ "m10c0v0": [
+  "This avoids a broken computer.",
+  "You wait until the update finishes."
+ ],
+ "m10c1v0": [
+  "No lesson is stopped.",
+  "The PC restarts when the room is empty."
+ ],
+ "m0c1v0": [
+  "Choosing Lock keeps your work ready.",
+  "You lock the PC, get water, and continue your story."
+ ],
+ "m1c1v0": [
+  "You can hide a window without stopping it.",
+  "Your lesson video sound continues while you take notes."
+ ],
+ "m2c1v0": [
+  "You find a lost window fast.",
+  "You lost your notes window and pick it in Task View."
+ ],
+ "m3c1v0": [
+  "You will not fear cleaning the desktop.",
+  "The Paint shortcut is gone, but Paint is still in Start."
+ ],
+ "m4c1v0": [
+  "Safe sources keep the lab clean.",
+  "You ask the teacher instead of downloading from a pop-up."
+ ],
+ "m5c1v0": [
+  "The next student starts clean.",
+  "You sign out and your class work is not left open."
+ ],
+ "m6c1v0": [
+  "Saving often means you lose little.",
+  "The PC restarts and you lose only one line."
+ ],
+ "m7c1v0": [
+  "A sleeping PC saves electricity.",
+  "A forgotten PC goes to sleep by itself."
+ ],
+ "m8c1v0": [
+  "One check saves a pile of paper.",
+  "You look at the printer page instead of clicking again."
+ ],
+ "m11c1v0": [
+  "Saved work is still there tomorrow.",
+  "You save your poster, then sign out."
+ ]
+});
+
 </script>
 <script>
 (function(){
@@ -670,7 +765,10 @@ function fresh(){ return { name: '', sec: '', pid: '', phase: 'name', m: 0, step
 // New missions were added before the Final test: an older save keeps its finished missions and does the new ones.
 function upgrade(o){
   if (!o || !D.was || D.was === NM || o.nm === NM) return o;
-  const f = D.was - 1;   // where the old Final test was = where the first new mission is now
+  const f = (o.nm || D.was) - 1;   // where the old Final test was = where the first new mission is now (nm = missions when saved)
+  // missions already finished keep their credit for the second Check question added later
+  const finished = o.done ? f : Math.min((o.m || 0) + (o.step === 'mdone' ? 1 : 0), f);
+  for (let i = 0; i < finished; i++) { const v = (o.items || {})['m' + i + 'c0']; if (v !== undefined && o.items['m' + i + 'c1'] === undefined) o.items['m' + i + 'c1'] = v; }
   Object.keys(o.items || {}).forEach(k => { if (new RegExp('^m' + f + '[tsc]').test(k)) delete o.items[k]; });
   if (o.mastered) delete o.mastered[f];
   if (o.done || o.m >= f) Object.assign(o, { m: f, step: 'learn', si: 0, ver: 0, done: false, finished: 0, hinted: false, phase: 'play' });

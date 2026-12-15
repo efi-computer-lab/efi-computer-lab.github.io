@@ -336,7 +336,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612150800',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612150801',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -578,6 +578,8 @@ window.SIM = {
 
     {"title":"About this PC","icon":"ℹ️","intro":"Every computer has a <b>name</b> and a <b>Windows version</b>. You find them in <b>About</b>.","learn":[["⚙️","Open <b>Settings</b> (the gear)."],["ℹ️","Click <b>About</b>."],["🏷️","<b>Device name</b> = the name of this PC."]],"read":[["🏷️","The <b>Device name</b> tells which computer this is, for example LAB-PC-07."],["🪟","The <b>Edition</b> tells which Windows it has, for example Windows 11 Education."],["📣","When a PC has a problem, tell the teacher its <b>device name</b>."],["ℹ️","Both are in <b>Settings › System › About</b>."]],"task":{"goal":"Find the name of this PC and its Windows edition.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-about","say":"Click <b>About</b>.","ask":"Open <b>About</b>.","hint":"Read the list: About.","no":"Look for About."},{"t":"spec-name","say":"Click <b>Device name</b>.","ask":"Show the <b>name</b> of this PC.","hint":"The first row.","no":"Find the name."},{"t":"spec-ed","say":"Click <b>Edition</b>.","ask":"Show which <b>Windows</b> it has.","hint":"Under Windows specifications.","no":"Find the Edition."}]},"sits":[{"versions":[{"pic":"🏷️","say":"Your PC has a problem. Which fact helps the teacher <b>find it</b>?","answer":0,"options":[{"t":"The device name","icon":"🏷️"},{"t":"The wallpaper","icon":"🎨","no":"Many PCs look the same."},{"t":"The volume","icon":"🔊","no":"That changes all the time."}],"why":"The device name says which PC it is."},{"pic":"🔎","say":"Where do you find the <b>name</b> of a computer?","answer":0,"options":[{"t":"Settings › System › About","icon":"ℹ️"},{"t":"The volume button","icon":"🔊","no":"That is for sound."},{"t":"The Recycle Bin","icon":"🗑️","no":"That holds deleted files."}],"why":"About lists the facts of the PC."}]},{"versions":[{"pic":"🪟","say":"Which line tells you the <b>Windows edition</b>?","answer":0,"options":[{"t":"Edition","icon":"🪟"},{"t":"Device name","icon":"🏷️","no":"That is the PC name."},{"t":"Sound","icon":"🔊","no":"Not about Windows."}],"why":"Edition tells which Windows you have."},{"pic":"📣","say":"You want to report a broken PC. What do you say first?","answer":0,"options":[{"t":"Its device name","icon":"🏷️"},{"t":"Your favourite game","icon":"🎮","no":"That does not help."},{"t":"The time of lunch","icon":"🍱","no":"That does not help."}],"why":"The name tells which PC to fix."}]}],"checks":[{"q":"The device name is found in About.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"Settings › System › About."}],"why":"Settings › System › About."}]},
 
+    {"title":"Restart the PC","icon":"🔄","intro":"<b>Restart</b> turns the computer off and on again. It starts <b>fresh</b>.","learn":[["🪟","Click <b>Start</b>, then <b>Power</b>."],["🔄","Choose <b>Restart</b>."],["🔑","Then <b>Sign in</b> again."]],"read":[["🔄","Restart closes all apps and starts Windows again."],["💾","Save your work before you restart."],["🐢","A slow or strange computer often works again after a restart."],["🔌","Never pull the plug to restart."]],"task":{"goal":"Restart the computer the safe way, then sign in.","steps":[{"t":"start","say":"Click <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Start first."},{"t":"power","say":"Click <b>Power</b>.","ask":"Open the power choices.","hint":"Bottom of Start.","no":"Power."},{"t":"pw-restart","say":"Click <b>Restart</b>.","ask":"Start the computer <b>fresh</b>.","hint":"The round arrow.","no":"Choose Restart."},{"t":"signin","say":"Click <b>Sign in</b>.","ask":"Get back into your account.","hint":"The lock screen button.","no":"Sign in."}]},"sits":[{"versions":[{"pic":"💾","say":"You have a drawing open and want to restart. What first?","answer":0,"options":[{"t":"Save it","icon":"💾"},{"t":"Pull the plug","icon":"🔌","no":"Never."},{"t":"Turn off the screen","icon":"🖥️","no":"The drawing is still not saved."}],"why":"Restart closes apps."},{"pic":"🐢","say":"The PC acts strangely. What can help?","answer":0,"options":[{"t":"Restart","icon":"🔄"},{"t":"Hit the keyboard","icon":"👊","no":"That breaks it."},{"t":"Pull the plug","icon":"🔌","no":"Files can break."}],"why":"A fresh start often helps."}]},{"versions":[{"pic":"🔄","say":"What does Restart do?","answer":0,"options":[{"t":"Turns off and on again","icon":"🔄"},{"t":"Deletes your files","icon":"🗑️","no":"Files stay."},{"t":"Only dims the screen","icon":"🌙","no":"That is not restart."}],"why":"It starts Windows again."},{"pic":"🔌","say":"How should you NOT restart?","answer":0,"options":[{"t":"Pull the plug","icon":"🔌"},{"t":"Start › Power › Restart","icon":"🪟","no":"That is the right way."},{"t":"Ask the teacher","icon":"🧑‍🏫","no":"That is fine."}],"why":"Pulling the plug can break files."}]}],"checks":[{"q":"Restart closes your apps.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"So save first."}],"why":"So save first."},{"q":"After a restart you see the lock screen. You…","answer":0,"options":[{"t":"Sign in","icon":"🔑"},{"t":"Pull the plug","icon":"🔌","no":"Never."}],"why":"Sign in to continue."}]},
+    {"title":"Window buttons","icon":"🪟","intro":"Every window has three buttons: <b>hide</b>, <b>big</b> and <b>close</b>.","learn":[["—","<b>—</b> hides the window."],["▢","<b>▢</b> makes it big."],["✕","<b>✕</b> closes it."]],"read":[["➖","— (minimize) hides the window. The app keeps running."],["▢","▢ (maximize) makes the window fill the screen. Click it again to make it smaller."],["✕","✕ closes the app."],["▬","Click the app icon on the taskbar to bring a hidden window back."]],"task":{"setup":{"app":"notepad","saved":true},"goal":"Make the window big, small again, hide it, bring it back, then close it.","steps":[{"t":"win-max","say":"Click <b>▢</b> to make it big.","ask":"Make the window <b>fill the screen</b>.","hint":"Top right, the square.","no":"The square button."},{"t":"win-max","say":"Click <b>▢</b> again.","ask":"Make it <b>smaller</b> again.","hint":"The same button.","no":"The square button."},{"t":"win-min","say":"Click <b>—</b> to hide it.","ask":"<b>Hide</b> the window.","hint":"The line button.","no":"The line button."},{"t":"tb-notepad","say":"Click <b>Notepad</b> on the taskbar.","ask":"Bring the window <b>back</b>.","hint":"The bar at the bottom.","no":"Use the taskbar."},{"t":"win-close","say":"Click <b>✕</b>.","ask":"Now <b>close</b> it.","hint":"Top right.","no":"The ✕ button."}]},"sits":[{"versions":[{"pic":"➖","say":"You want to hide a window for a moment, not close it.","answer":0,"options":[{"t":"Click —","icon":"➖"},{"t":"Click ✕","icon":"✕","no":"That closes it."},{"t":"Turn off the PC","icon":"⏻","no":"Too much."}],"why":"— only hides."},{"pic":"▬","say":"A window is hidden. How do you get it back?","answer":0,"options":[{"t":"Click its icon on the taskbar","icon":"▬"},{"t":"Restart the PC","icon":"🔄","no":"Not needed."},{"t":"Open the Recycle Bin","icon":"🗑️","no":"It was not deleted."}],"why":"The taskbar keeps running apps."}]},{"versions":[{"pic":"▢","say":"The window is small and hard to read.","answer":0,"options":[{"t":"Click ▢","icon":"▢"},{"t":"Click ✕","icon":"✕","no":"That closes it."},{"t":"Click —","icon":"➖","no":"That hides it."}],"why":"▢ makes it fill the screen."},{"pic":"✕","say":"You have finished with the app.","answer":0,"options":[{"t":"Click ✕","icon":"✕"},{"t":"Click ▢","icon":"▢","no":"That makes it big."},{"t":"Leave ten apps open","icon":"🧩","no":"That slows the PC."}],"why":"✕ closes it."}]}],"checks":[{"q":"The — button closes the app.","answer":1,"options":[{"t":"True","icon":"✔","no":"It only hides it."},{"t":"False","icon":"✘"}],"why":"It only hides it."},{"q":"Which button makes a window fill the screen?","answer":0,"options":[{"t":"▢","icon":"▢"},{"t":"✕","icon":"✕","no":"That closes it."}],"why":"▢ maximizes."}]},
     { title: 'Final test', icon: '🏆', boss: true,
       intro: 'The final test! No demo, no glow. Do the whole workflow alone.',
       learn: [['🔌', 'Turn on: computer → monitor → sign in.'], ['🧮', 'Open an app with Start search.'], ['🔊', 'Fix the sound.'], ['⏻', 'Close apps, then Start › Power › Shut down.']],
@@ -653,11 +655,11 @@ window.SIM.life = {
   m7s1v0: ["Closing apps before shutting down keeps your files safe.","You close Paint and Notepad properly, so no file on the computer is broken."],
   m7s1v1: ["Turning off the screen saves electricity.","You turn off the monitor after shutting down the computer, so it does not waste electricity."],
   m7c0v0: ["Proper shutdown protects your files and the computer.","The computer works well for many years."],
-  m9s0v0: ["Knowing simple fixes lets you help your classmates.","You become the class computer helper."],
-  m9s0v1: ["Simple sound fixes help everyone in class.","Your classmate's video has no sound. You click the speaker icon, unmute it, and they can hear the lesson."],
-  m9s1v0: ["Search helps anyone find any app.","Your classmate cannot find Calculator. You show them how to type it in Start."],
-  m9s1v1: ["Sleep is best for short breaks.","Your classmate puts the computer to Sleep for the break, and their work is still open after."],
-  m9c0v0: ["Good habits keep your work safe and save energy.","Every day after class: save your work, close apps, shut down the computer, turn off the monitor."]
+  m11s0v0: ["Knowing simple fixes lets you help your classmates.","You become the class computer helper."],
+  m11s0v1: ["Simple sound fixes help everyone in class.","Your classmate's video has no sound. You click the speaker icon, unmute it, and they can hear the lesson."],
+  m11s1v0: ["Search helps anyone find any app.","Your classmate cannot find Calculator. You show them how to type it in Start."],
+  m11s1v1: ["Sleep is best for short breaks.","Your classmate puts the computer to Sleep for the break, and their work is still open after."],
+  m11c0v0: ["Good habits keep your work safe and save energy.","Every day after class: save your work, close apps, shut down the computer, turn off the monitor."]
 };
 
 // missions added 2026-12-14 (10 per grade); "was" = how many missions there were before, to move saved progress
@@ -682,6 +684,99 @@ Object.assign(window.SIM.life, {
  "m8c0v0": [
   "You can always find which computer you are using.",
   "On a new school PC you open About and read its name."
+ ]
+});
+
+// 2026-12-15: 12 missions per grade, and a second Check question for every earlier mission
+;[[0,{"q":"A dark screen always means the computer is off.","answer":1,"options":[{"t":"True","icon":"✔","no":"Maybe only the monitor is off."},{"t":"False","icon":"✘"}],"why":"Maybe only the monitor is off."}],[1,{"q":"The monitor says “No signal”. What does it mean?","answer":0,"options":[{"t":"The computer is off","icon":"⏻"},{"t":"The monitor is broken","icon":"💥","no":"It is on: it can show a message."}],"why":"The monitor is on but the computer is off."}],[2,{"q":"Where do files you deleted go?","answer":0,"options":[{"t":"Recycle Bin","icon":"🗑️"},{"t":"Taskbar","icon":"▬","no":"That is the bar with Start."}],"why":"The Recycle Bin keeps them."}],[3,{"q":"Which button in the top right closes a window?","answer":0,"options":[{"t":"✕","icon":"✕"},{"t":"—","icon":"➖","no":"That only hides it."}],"why":"✕ closes the window."}],[4,{"q":"The text is too small. What do you change?","answer":0,"options":[{"t":"Scale","icon":"🔠"},{"t":"Volume","icon":"🔊","no":"That is sound."}],"why":"A bigger Scale makes bigger text."}],[5,{"q":"Windows can play sound on the speakers and headphones at the same time here.","answer":1,"options":[{"t":"True","icon":"✔","no":"It uses one output at a time."},{"t":"False","icon":"✘"}],"why":"It uses one output at a time."}],[6,{"q":"The computer is slow after an update. What do you choose?","answer":0,"options":[{"t":"Restart","icon":"🔄"},{"t":"Sleep","icon":"🌙","no":"Sleep does not start fresh."}],"why":"Restart starts Windows fresh."}],[7,{"q":"“Shutting down…” means you should wait.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"Windows is still closing safely."}],"why":"Windows is still closing safely."}],[8,{"q":"What tells which computer you are using?","answer":0,"options":[{"t":"Device name","icon":"🏷️"},{"t":"Wallpaper","icon":"🎨","no":"Many PCs look the same."}],"why":"The Device name."}],[11,{"q":"You are going to lunch and will come back soon. What do you choose?","answer":0,"options":[{"t":"Sleep","icon":"🌙"},{"t":"Shut down","icon":"⏻","no":"You come back soon."}],"why":"Short break = Sleep."}]].forEach(([i, q]) => window.SIM.missions[i].checks.push(q));
+Object.assign(window.SIM.life, {
+ "m9s0v0": [
+  "Saving first keeps your work.",
+  "You save the drawing, restart, and open it again."
+ ],
+ "m9s0v1": [
+  "This simple fix solves many problems.",
+  "The sound comes back after a restart."
+ ],
+ "m9s1v0": [
+  "You know which button to choose.",
+  "After an update you choose Restart."
+ ],
+ "m9s1v1": [
+  "The safe way protects the computer.",
+  "You always use the Start button."
+ ],
+ "m9c0v0": [
+  "You will not lose work by surprise.",
+  "You save before you restart."
+ ],
+ "m9c1v0": [
+  "Signing in opens your own space.",
+  "You sign in and open your work."
+ ],
+ "m10s0v0": [
+  "You switch tasks without losing anything.",
+  "You hide your game help page and come back to it."
+ ],
+ "m10s0v1": [
+  "Nothing is lost when a window is hidden.",
+  "Your story comes back with one click."
+ ],
+ "m10s1v0": [
+  "A big window is easier to read.",
+  "You maximize your document before typing."
+ ],
+ "m10s1v1": [
+  "Closed apps leave the PC quick.",
+  "You close the calculator after your sum."
+ ],
+ "m10c0v0": [
+  "You will not close work by mistake.",
+  "The music keeps playing after you click —."
+ ],
+ "m10c1v0": [
+  "You see more of your work.",
+  "Your drawing gets the whole screen."
+ ],
+ "m0c1v0": [
+  "Looking first saves you from turning things off by mistake.",
+  "The screen is black, you press the monitor button and your work is still there."
+ ],
+ "m1c1v0": [
+  "Reading the message tells you what to press.",
+  "You see “No signal” and press the computer power button."
+ ],
+ "m2c1v0": [
+  "You can get a file back after a mistake.",
+  "You delete your story by mistake and find it in the Recycle Bin."
+ ],
+ "m3c1v0": [
+  "Closing apps you do not need keeps the computer quick.",
+  "You close the calculator when you finish your sum."
+ ],
+ "m4c1v0": [
+  "Text you can read is easier on your eyes.",
+  "You set 125% and stop leaning close to the screen."
+ ],
+ "m5c1v0": [
+  "Knowing this helps you fix “no sound”.",
+  "The sound goes to the headphones, so you pick Speakers."
+ ],
+ "m6c1v0": [
+  "A fresh start often fixes a slow computer.",
+  "After a restart the school PC is quick again."
+ ],
+ "m7c1v0": [
+  "Waiting protects your files.",
+  "You wait for the screen to say “No signal” before you leave."
+ ],
+ "m8c1v0": [
+  "The teacher can fix the right computer.",
+  "You report “LAB-PC-07 has no sound”."
+ ],
+ "m11c1v0": [
+  "Sleep saves power and keeps your work open.",
+  "After lunch your drawing is still on the screen."
  ]
 });
 
@@ -724,7 +819,10 @@ function fresh(){ return { name: '', sec: '', pid: '', phase: 'name', m: 0, step
 // New missions were added before the Final test: an older save keeps its finished missions and does the new ones.
 function upgrade(o){
   if (!o || !D.was || D.was === NM || o.nm === NM) return o;
-  const f = D.was - 1;   // where the old Final test was = where the first new mission is now
+  const f = (o.nm || D.was) - 1;   // where the old Final test was = where the first new mission is now (nm = missions when saved)
+  // missions already finished keep their credit for the second Check question added later
+  const finished = o.done ? f : Math.min((o.m || 0) + (o.step === 'mdone' ? 1 : 0), f);
+  for (let i = 0; i < finished; i++) { const v = (o.items || {})['m' + i + 'c0']; if (v !== undefined && o.items['m' + i + 'c1'] === undefined) o.items['m' + i + 'c1'] = v; }
   Object.keys(o.items || {}).forEach(k => { if (new RegExp('^m' + f + '[tsc]').test(k)) delete o.items[k]; });
   if (o.mastered) delete o.mastered[f];
   if (o.done || o.m >= f) Object.assign(o, { m: f, step: 'learn', si: 0, ver: 0, done: false, finished: 0, hinted: false, phase: 'play' });
