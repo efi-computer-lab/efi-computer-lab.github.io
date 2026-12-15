@@ -336,7 +336,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612151038',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612151052',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -781,7 +781,7 @@ function localCopy(nm, sec){ try { return upgrade(JSON.parse(localStorage.getIte
 function rank(r){ const o = upgrade(Object.assign({}, r, { nm: r.missions || r.nm, items: Object.assign({}, r.items), mastered: {} })); return [o.runs || 1, o.done ? 1 : 0, o.m || 0, Object.keys(o.items).length]; }
 function ahead(a, b){ const x = rank(a), y = rank(b), i = x.findIndex((v, k) => v !== y[k]); return i >= 0 && x[i] > y[i]; }
 const sig = () => JSON.stringify([S.name, S.sec, S.pid, S.m, S.step, S.done, S.items, S.ok, S.bad, S.hints, S.guess, S.peeks, S.rewatches, S.runs]);
-let SENT = sig(), CLOUD = null, WATCH = '';   // SENT: nothing is re-sent just because an old page is closed
+let SENT = sig(), CLOUD = null, WATCH = '', HELD = null;   // SENT: nothing is re-sent just because an old page is closed
 let wrongStreak = 0, fastStreak = 0, pauseLvl = 0, lastAct = Date.now();
 
 // ---------- cloud save (Firebase, same project as W10) ----------
@@ -808,14 +808,15 @@ function cloudSave(now){
   const d = db(); if (!d) return;
   clearTimeout(cT);
   const path = 'rooms/' + SAVEROOM + '/players/' + saveKey(S.name, S.sec);
-  if (WATCH !== path) { try { if (WATCH) d.ref(WATCH).off(); WATCH = path; CLOUD = null; d.ref(path).on('value', x => { CLOUD = x.val(); }, () => {}); } catch (e) {} }
+  if (WATCH !== path) { try { if (WATCH) d.ref(WATCH).off(); WATCH = path; CLOUD = undefined; HELD = null; d.ref(path).on('value', x => { CLOUD = x.val(); if (HELD) { const h = HELD; HELD = null; h(); } }, () => {}); } catch (e) {} }
   const go = () => { try { if (!S.name || S.phase === 'name' || !S.pid || !path.endsWith('/' + saveKey(S.name, S.sec))) return;   // "New student" was clicked meanwhile
-    if (sig() === SENT || (CLOUD && CLOUD.pid === S.pid && ahead(CLOUD, S))) return; SENT = sig(); d.ref(path).set(record()).catch(() => {}); } catch (e) {} };
+    if (CLOUD === undefined) { HELD = go; return; }   // slow internet: wait until the online copy is known
+    if (sig() === SENT || (CLOUD && ahead(CLOUD, S))) return; SENT = sig(); d.ref(path).set(record()).catch(() => {}); } catch (e) {} };
   if (now) go(); else cT = setTimeout(go, 300);
 }
 function lookup(nm, sec, cb){
   const d = db(); if (!d || navigator.onLine === false) return cb(null);
-  let fin = false; const end = v => { if (!fin) { fin = true; clearTimeout(t); cb(v); } }, t = setTimeout(() => end(null), 4000);
+  let fin = false; const end = v => { if (!fin) { fin = true; clearTimeout(t); cb(v); } }, t = setTimeout(() => end(null), 8000);
   d.ref('rooms/' + SAVEROOM + '/players/' + saveKey(nm, sec)).once('value').then(x => end(x.val())).catch(() => end(null));
 }
 addEventListener('pagehide', () => { save(); cloudSave(true); });
