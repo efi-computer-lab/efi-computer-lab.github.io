@@ -336,7 +336,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612150800',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612150801',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -492,6 +492,8 @@ window.SIM = {
     {"title":"Safe cleanup","icon":"🧹","intro":"Free space by removing <b>only temporary files</b>.","learn":[["🗄️","<b>Settings › System › Storage</b>."],["🗂️","<b>Temporary files</b>."],["☑","Tick only what is safe."]],"read":[["🗂️","<b>Temporary files</b> are leftovers that apps no longer need."],["📥","<b>Downloads</b> may hold class files someone needs."],["🗑️","Check the <b>Recycle Bin</b> before emptying it."],["🔎","Read each line before you tick it."]],"task":{"goal":"Free space without deleting anyone's work.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-storage","say":"Click <b>Storage</b>.","ask":"Open <b>Storage</b>.","hint":"Read the list: Storage.","no":"Look for Storage."},{"t":"stor-temp","say":"Click <b>Temporary files</b>.","ask":"Open <b>Temporary files</b>.","hint":"Read the list: Temporary files.","no":"Look for Temporary files."},{"t":"tmp-temp","say":"Tick <b>Temporary files</b> only.","ask":"Tick only what is <b>safe</b>.","hint":"Not Downloads.","no":"Tick Temporary files."},{"t":"tmp-remove","say":"Click <b>Remove files</b>.","ask":"Clean up.","hint":"The button.","no":"Remove files."}]},"sits":[{"versions":[{"pic":"📥","say":"The drive is full. Downloads holds a classmate's project.","answer":0,"options":[{"t":"Leave Downloads unticked","icon":"🛑"},{"t":"Delete everything","icon":"🧨","no":"Work would be lost."},{"t":"Unplug the drive","icon":"🔌","no":"No."}],"why":"Never remove files someone needs."},{"pic":"🗂️","say":"Which is usually safe to remove?","answer":0,"options":[{"t":"Temporary files","icon":"🗂️"},{"t":"Documents","icon":"📄","no":"That is real work."},{"t":"Windows","icon":"🪟","no":"The PC needs it."}],"why":"Temporary files are leftovers."}]},{"versions":[{"pic":"🗑️","say":"Before emptying the Recycle Bin you should…","answer":0,"options":[{"t":"Check what is inside","icon":"🔎"},{"t":"Close your eyes","icon":"🙈","no":"Look first."},{"t":"Shut down","icon":"⏻","no":"Not needed."}],"why":"Look before deleting for good."},{"pic":"💽","say":"Why keep some free space?","answer":0,"options":[{"t":"Updates and saving need it","icon":"🔄"},{"t":"It changes the wallpaper","icon":"🎨","no":"No."},{"t":"It makes louder sound","icon":"🔊","no":"No."}],"why":"Windows needs room to work."}]}],"checks":[{"q":"It is safe to remove Downloads without looking.","answer":1,"options":[{"t":"True","icon":"✔","no":"It may hold needed files."},{"t":"False","icon":"✘"}],"why":"It may hold needed files."}]},
     {"title":"Startup apps","icon":"🚀","intro":"Fewer startup apps = <b>faster sign-in</b>. Keep protection on.","learn":[["📊","<b>Task Manager › Startup apps</b>."],["📈","Look at <b>impact</b>."],["⏸","Disable what is not needed."]],"read":[["🚀","<b>Startup apps</b> run when you sign in."],["📈","<b>Startup impact</b> shows how much each one slows the start."],["⏸","<b>Disable</b> does not uninstall the app."],["🛡️","Keep <b>security</b> software enabled."]],"task":{"goal":"Disable the heavy startup app.","steps":[{"t":"search","say":"Click <b>🔍 Search</b>.","ask":"Open search.","hint":"On the taskbar.","no":"Search first."},{"t":"startsearch","say":"Type <b>Task Manager</b>.","ask":"Find the app <b>Task Manager</b>.","hint":"Type its name.","no":"Type in the box.","typed":"Task Manager"},{"t":"res-taskmgr","say":"Open <b>Task Manager</b>.","ask":"Open it.","hint":"The best match.","no":"Open the app."},{"t":"tm-startup","say":"Click <b>Startup apps</b>.","ask":"Show what starts with Windows.","hint":"Rocket tab.","no":"Startup apps."},{"t":"stp-chat","say":"Select the <b>high impact</b> app.","ask":"Select the best one to disable.","hint":"Read the impact column.","no":"Check the impact."},{"t":"st-disable","say":"Click <b>Disable</b>.","ask":"Turn off its auto start.","hint":"Top right.","no":"Disable."}]},"sits":[{"versions":[{"pic":"📈","say":"Two apps: ChatNow (High) and Windows Security (Low). Disable which?","answer":0,"options":[{"t":"ChatNow","icon":"💬"},{"t":"Windows Security","icon":"🛡️","no":"Protection must stay."},{"t":"Both","icon":"🧨","no":"Keep protection."}],"why":"High impact, not needed."},{"pic":"⏸","say":"After Disable, can you still open the app?","answer":0,"options":[{"t":"Yes, open it yourself","icon":"👆"},{"t":"No, it is deleted","icon":"🗑️","no":"It is still installed."},{"t":"Only next year","icon":"📅","no":"No."}],"why":"It is only not automatic."}]},{"versions":[{"pic":"🚀","say":"What are startup apps?","answer":0,"options":[{"t":"Apps that open at sign-in","icon":"🚀"},{"t":"Apps in the Recycle Bin","icon":"🗑️","no":"No."},{"t":"Printers","icon":"🖨️","no":"No."}],"why":"They start by themselves."},{"pic":"🛡️","say":"Which should stay enabled?","answer":0,"options":[{"t":"Security software","icon":"🛡️"},{"t":"A music app","icon":"🎵","no":"Optional."},{"t":"A game launcher","icon":"🎮","no":"Optional."}],"why":"Security first."}]}],"checks":[{"q":"Disable means the app is uninstalled.","answer":1,"options":[{"t":"True","icon":"✔","no":"It only stops auto start."},{"t":"False","icon":"✘"}],"why":"It only stops auto start."}]},
 
+    {"title":"Frozen app","icon":"🧊","intro":"End <b>only</b> the app that is <b>Not responding</b>.","learn":[["📊","Open <b>Task Manager</b>."],["🔎","Read the <b>Status</b>."],["⊘","Select it › <b>End task</b>."]],"read":[["🧊","Not responding means the app stopped answering."],["⏳","Wait a little first: it may only be busy."],["⊘","End task closes it at once. Unsaved work in it is lost."],["🎯","End only the frozen app, then open it again and test."]],"task":{"setup":{"app":"calc","frozen":true},"goal":"Close the frozen app and nothing else.","steps":[{"t":"search","say":"Click <b>🔍 Search</b>.","ask":"Open search.","hint":"On the taskbar.","no":"Search first."},{"t":"startsearch","say":"Type <b>Task Manager</b>.","ask":"Find the app <b>Task Manager</b>.","hint":"Type its name.","no":"Type in the box.","typed":"Task Manager"},{"t":"res-taskmgr","say":"Open <b>Task Manager</b>.","ask":"Open it.","hint":"The best match.","no":"Open the app."},{"t":"proc-calc","say":"Select <b>Calculator</b> (Not responding).","ask":"Select the app that <b>stopped answering</b>.","hint":"Read the Status column.","no":"Only the frozen one."},{"t":"tm-end","say":"Click <b>End task</b>.","ask":"Close it.","hint":"Top right.","no":"End task."}]},"sits":[{"versions":[{"pic":"🧊","say":"One lab app is Not responding.","answer":0,"options":[{"t":"End only that task","icon":"⊘"},{"t":"Cut the power","icon":"🔌","no":"Everyone's work is lost."},{"t":"End all tasks","icon":"🧨","no":"Too much."}],"why":"Fix the one that is broken."},{"pic":"⏳","say":"It froze two seconds ago.","answer":0,"options":[{"t":"Wait a little","icon":"⏳"},{"t":"End it now","icon":"⊘","no":"It may be busy."},{"t":"Reinstall Windows","icon":"🪟","no":"Far too much."}],"why":"Give it time."}]},{"versions":[{"pic":"📄","say":"What is the risk of End task?","answer":0,"options":[{"t":"Unsaved work is lost","icon":"⚠"},{"t":"The PC is deleted","icon":"🗑️","no":"No."},{"t":"The screen breaks","icon":"🖥️","no":"No."}],"why":"It does not save."},{"pic":"🧪","say":"After ending the app you should…","answer":0,"options":[{"t":"Open it again and test","icon":"🧪"},{"t":"Assume it is fixed","icon":"🤞","no":"Check it."},{"t":"Delete the app","icon":"🗑️","no":"Not needed."}],"why":"Testing proves the fix."}]}],"checks":[{"q":"End task saves the file first.","answer":1,"options":[{"t":"True","icon":"✔","no":"It does not."},{"t":"False","icon":"✘"}],"why":"It does not."},{"q":"Which tool ends a frozen app?","answer":0,"options":[{"t":"Task Manager","icon":"📊"},{"t":"Recycle Bin","icon":"🗑️","no":"No."}],"why":"Task Manager."}]},
+    {"title":"Printer check","icon":"🖨️","intro":"Prove the printer works with <b>one test page</b>.","learn":[["⚙️","<b>Bluetooth & devices</b>."],["🖨️","<b>Printers & scanners › Lab Printer</b>."],["🧪","Print a <b>test page</b>."]],"read":[["🖨️","Printers are under Bluetooth & devices › Printers & scanners."],["🧪","A test page proves the printer really prints."],["📄","Test before a big print job."],["🚫","Do not send the same job many times."]],"task":{"goal":"Print a test page on the Lab Printer.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-bluetooth","say":"Click <b>Bluetooth & devices</b>.","ask":"Open <b>Bluetooth & devices</b>.","hint":"Read the list: Bluetooth & devices.","no":"Look for Bluetooth & devices."},{"t":"set-printers","say":"Click <b>Printers & scanners</b>.","ask":"Open <b>Printers & scanners</b>.","hint":"Read the list: Printers & scanners.","no":"Look for Printers & scanners."},{"t":"pr-lab","say":"Click <b>Lab Printer</b>.","ask":"Open <b>Lab Printer</b>.","hint":"Read the list: Lab Printer.","no":"Look for Lab Printer."},{"t":"pr-test","say":"Click <b>Print a test page</b>.","ask":"Prove the printer works.","hint":"The test tube row.","no":"Print the test page."}]},"sits":[{"versions":[{"pic":"📄","say":"You must print 30 report pages.","answer":0,"options":[{"t":"Print a test page first","icon":"🧪"},{"t":"Send it three times","icon":"🖨️","no":"That wastes paper."},{"t":"Unplug the printer","icon":"🔌","no":"Then nothing prints."}],"why":"Test first."},{"pic":"🚫","say":"Nothing came out yet.","answer":0,"options":[{"t":"Check the printer page","icon":"🔎"},{"t":"Click Print ten times","icon":"🖨️","no":"Ten copies will come."},{"t":"Buy a printer","icon":"🛒","no":"Not needed."}],"why":"Look before you click again."}]},{"versions":[{"pic":"⚙️","say":"Where is the Lab Printer in Settings?","answer":0,"options":[{"t":"Bluetooth & devices","icon":"🖨️"},{"t":"Sound","icon":"🔊","no":"No."},{"t":"Display","icon":"🖥️","no":"No."}],"why":"Printers are devices."},{"pic":"✔","say":"What does a test page prove?","answer":0,"options":[{"t":"The printer prints","icon":"✔"},{"t":"Your file is saved","icon":"💾","no":"Not tested."},{"t":"The internet is fast","icon":"🌐","no":"Not tested."}],"why":"Printing works."}]}],"checks":[{"q":"Test one page before a big print job.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"It saves paper."}],"why":"It saves paper."},{"q":"Printers are found under…","answer":0,"options":[{"t":"Bluetooth & devices","icon":"🖨️"},{"t":"Accounts","icon":"👤","no":"No."}],"why":"Bluetooth & devices."}]},
     { title: 'Final test', icon: '🏆', boss: true,
       intro: 'No demo this time. Show everything you learned, alone.',
       learn: [['🔐', 'Least privilege.'], ['🔄', 'Schedule the restart.'], ['🔎', 'Quick scan.']],
@@ -540,7 +542,7 @@ window.SIM.life = {
   m4s1v0: ["Locking away dangerous files keeps your computer and your files safe.","The virus is kept away, so it cannot spread to other files or computers."],
   m4s1v1: ["Never turn off protection. Viruses often ask you to do this.","Fake game “hacks” tell you to turn off protection, then install a virus."],
   m4c0v0: ["Protection must stay on all the time to keep you safe.","If antivirus is turned off, a virus from a USB stick can open and spread to the whole computer."],
-  m9c0v0: ["Many layers of protection keep computers safe from viruses and hackers.","Updates + antivirus + careful clicking keep the school computers safe."]
+  m11c0v0: ["Many layers of protection keep computers safe from viruses and hackers.","Updates + antivirus + careful clicking keep the school computers safe."]
 };
 
 // missions added 2026-12-14 (10 per grade); "was" = how many missions there were before, to move saved progress
@@ -628,6 +630,99 @@ Object.assign(window.SIM.life, {
  ]
 });
 
+// 2026-12-15: 12 missions per grade, and a second Check question for every earlier mission
+;[[0,{"q":"Which page shows how much RAM the PC has?","answer":0,"options":[{"t":"Settings › System › About","icon":"ℹ️"},{"t":"Recycle Bin","icon":"🗑️","no":"That has deleted files."}],"why":"About lists RAM."}],[1,{"q":"A surprise pop-up asks to change your device. You…","answer":0,"options":[{"t":"Click No and report it","icon":"🛑"},{"t":"Click Yes","icon":"✔","no":"It may be harmful."}],"why":"Never allow a surprise change."}],[2,{"q":"Where do you set who can edit a folder?","answer":0,"options":[{"t":"Properties › Security","icon":"🔐"},{"t":"Sound settings","icon":"🔊","no":"That is sound."}],"why":"In the folder Security tab."}],[3,{"q":"Updates fix security flaws and bugs.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"That is why we install them."}],"why":"That is why we install them."}],[4,{"q":"What does quarantine do?","answer":0,"options":[{"t":"Locks a threat so it cannot run","icon":"📦"},{"t":"Copies the threat to a USB","icon":"💾","no":"That spreads it."}],"why":"The threat is locked away."}],[5,{"q":"A student needs the administrator to approve an install.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"Students are standard users."}],"why":"Students are standard users."}],[6,{"q":"The signer is missing. What do you do?","answer":0,"options":[{"t":"Do not run it","icon":"🛑"},{"t":"Run it once","icon":"▶","no":"Once is enough for harm."}],"why":"No signer, no run."}],[7,{"q":"Which may hold class files someone needs?","answer":0,"options":[{"t":"Downloads","icon":"📥"},{"t":"Temporary files","icon":"🗂️","no":"Those are leftovers."}],"why":"Downloads can hold real work."}],[8,{"q":"Startup impact shows how much an app slows the start.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"That helps you choose."}],"why":"That helps you choose."}],[11,{"q":"Students only VIEW a folder. Which permission?","answer":0,"options":[{"t":"Read","icon":"👀"},{"t":"Write","icon":"✏","no":"They do not edit."}],"why":"Read is enough."}]].forEach(([i, q]) => window.SIM.missions[i].checks.push(q));
+Object.assign(window.SIM.life, {
+ "m9s0v0": [
+  "Small fixes keep others working.",
+  "The student keeps the other files open."
+ ],
+ "m9s0v1": [
+  "Waiting can save unsaved work.",
+  "The app recovers by itself."
+ ],
+ "m9s1v0": [
+  "Warn the user before you do it.",
+  "You tell the student first."
+ ],
+ "m9s1v1": [
+  "A support job ends with a test.",
+  "The app opens and calculates again."
+ ],
+ "m9c0v0": [
+  "You can warn people correctly.",
+  "You ask “Did you save?” first."
+ ],
+ "m9c1v0": [
+  "You know the right tool.",
+  "You open it from search."
+ ],
+ "m10s0v0": [
+  "It saves paper and time.",
+  "A blank test page shows a problem early."
+ ],
+ "m10s0v1": [
+  "Patience prevents waste.",
+  "You find it is only warming up."
+ ],
+ "m10s1v0": [
+  "You can check it yourself.",
+  "You see it is Ready."
+ ],
+ "m10s1v1": [
+  "You know where the problem is not.",
+  "The page prints, so the file is the problem."
+ ],
+ "m10c0v0": [
+  "Less waste in the lab.",
+  "You catch a fault with one sheet."
+ ],
+ "m10c1v0": [
+  "You go straight to it.",
+  "You open the page in seconds."
+ ],
+ "m0c1v0": [
+  "You check before you install.",
+  "You see 8 GB and know the app can run."
+ ],
+ "m1c1v0": [
+  "One click can stop a virus.",
+  "You click No and tell the teacher."
+ ],
+ "m2c1v0": [
+  "You protect shared files yourself.",
+  "You give the class Read only on the notes."
+ ],
+ "m3c1v0": [
+  "Updated PCs are harder to attack.",
+  "The lab installs updates and viruses cannot use the old hole."
+ ],
+ "m4c1v0": [
+  "The danger is stopped at once.",
+  "The bad file sits locked and cannot run."
+ ],
+ "m5c1v0": [
+  "Approval stops unwanted programs.",
+  "You ask the teacher, who checks the publisher."
+ ],
+ "m6c1v0": [
+  "Unknown programs can hurt the PC.",
+  "You delete nothing and ask the teacher."
+ ],
+ "m7c1v0": [
+  "You keep other people's work safe.",
+  "You leave Downloads unticked."
+ ],
+ "m8c1v0": [
+  "You pick the app that really matters.",
+  "You disable the one marked High."
+ ],
+ "m11c1v0": [
+  "Less access means fewer accidents.",
+  "No one can delete the notes by mistake."
+ ]
+});
+
 </script>
 <script>
 (function(){
@@ -667,7 +762,10 @@ function fresh(){ return { name: '', sec: '', pid: '', phase: 'name', m: 0, step
 // New missions were added before the Final test: an older save keeps its finished missions and does the new ones.
 function upgrade(o){
   if (!o || !D.was || D.was === NM || o.nm === NM) return o;
-  const f = D.was - 1;   // where the old Final test was = where the first new mission is now
+  const f = (o.nm || D.was) - 1;   // where the old Final test was = where the first new mission is now (nm = missions when saved)
+  // missions already finished keep their credit for the second Check question added later
+  const finished = o.done ? f : Math.min((o.m || 0) + (o.step === 'mdone' ? 1 : 0), f);
+  for (let i = 0; i < finished; i++) { const v = (o.items || {})['m' + i + 'c0']; if (v !== undefined && o.items['m' + i + 'c1'] === undefined) o.items['m' + i + 'c1'] = v; }
   Object.keys(o.items || {}).forEach(k => { if (new RegExp('^m' + f + '[tsc]').test(k)) delete o.items[k]; });
   if (o.mastered) delete o.mastered[f];
   if (o.done || o.m >= f) Object.assign(o, { m: f, step: 'learn', si: 0, ver: 0, done: false, finished: 0, hinted: false, phase: 'play' });

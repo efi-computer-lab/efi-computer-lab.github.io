@@ -336,7 +336,7 @@ button.srow:hover{background:#f7f9fc}
 #mpanel button{margin:2px;padding:5px 8px;border-radius:8px;border:1px solid #ccd;background:#f5f7fc;font-size:12px}
 </style>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612150800',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612150801',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -526,6 +526,8 @@ window.SIM = {
     {"title":"Frozen app","icon":"🧊","intro":"End <b>only</b> the app that is <b>Not responding</b>.","learn":[["📊","Open <b>Task Manager</b>."],["🔎","Find <b>Not responding</b>."],["⊘","Select it › <b>End task</b>."]],"read":[["🧊","<b>Not responding</b> = the app stopped answering."],["⏳","Wait a little first: it may only be busy."],["⊘","<b>End task</b> closes it at once; <b>unsaved work</b> in it is lost."],["🎯","End only the frozen one."]],"task":{"setup":{"app":"calc","frozen":true},"goal":"Close the frozen app and nothing else.","steps":[{"t":"search","say":"Click <b>🔍 Search</b>.","ask":"Open search.","hint":"On the taskbar.","no":"Search first."},{"t":"startsearch","say":"Type <b>Task Manager</b>.","ask":"Find the app <b>Task Manager</b>.","hint":"Type its name.","no":"Type in the box.","typed":"Task Manager"},{"t":"res-taskmgr","say":"Open <b>Task Manager</b>.","ask":"Open it.","hint":"The best match.","no":"Open the app."},{"t":"proc-calc","say":"Select <b>Calculator</b> (Not responding).","ask":"Select the app that <b>stopped answering</b>.","hint":"Read the Status column.","no":"Only the frozen one."},{"t":"tm-end","say":"Click <b>End task</b>.","ask":"Close it.","hint":"Top right.","no":"End task."}]},"sits":[{"versions":[{"pic":"🧊","say":"One app says <b>Not responding</b> after a long wait.","answer":0,"options":[{"t":"End that task only","icon":"⊘"},{"t":"Pull the power plug","icon":"🔌","no":"All work is lost."},{"t":"End every task","icon":"🧨","no":"You would lose more."}],"why":"End only the frozen app."},{"pic":"⏳","say":"An app paused for two seconds. First step?","answer":0,"options":[{"t":"Wait a little","icon":"⏳"},{"t":"End task at once","icon":"⊘","no":"It may only be busy."},{"t":"Reinstall Windows","icon":"🪟","no":"Far too much."}],"why":"Give it a moment."}]},{"versions":[{"pic":"📄","say":"What happens to unsaved work in an ended task?","answer":0,"options":[{"t":"It is lost","icon":"⚠"},{"t":"It is saved for you","icon":"✨","no":"No."},{"t":"It goes to the cloud","icon":"☁","no":"Not by itself."}],"why":"End task does not save."},{"pic":"🔎","say":"Where do you see which app is frozen?","answer":0,"options":[{"t":"Task Manager status column","icon":"📊"},{"t":"Display settings","icon":"🖥️","no":"No."},{"t":"Recycle Bin","icon":"🗑️","no":"No."}],"why":"Status shows Not responding."}]}],"checks":[{"q":"End task saves your file first.","answer":1,"options":[{"t":"True","icon":"✔","no":"It closes at once."},{"t":"False","icon":"✘"}],"why":"It closes at once."}]},
     {"title":"Update failure","icon":"🔁","intro":"Collect the <b>error code</b> before you try a fix.","learn":[["🔄","<b>Windows Update</b>."],["🕘","<b>Update history</b>."],["🔢","Open the failed item: <b>error code</b>."]],"read":[["🕘","<b>History</b> shows what failed and when."],["🔢","The <b>error code</b> lets you search for the exact cause."],["1️⃣","Change <b>one</b> thing, then test again."],["📝","Write: code, what you tried, result."]],"task":{"setup":{"updFail":true},"goal":"Collect the evidence of the failed update.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-update","say":"Click <b>Windows Update</b>.","ask":"Open <b>Windows Update</b>.","hint":"Read the list: Windows Update.","no":"Look for Windows Update."},{"t":"upd-check","say":"Click <b>Check for updates</b>.","ask":"Look for updates.","hint":"Right side.","no":"Check."},{"t":"upd-install","say":"Click <b>Download & install</b>.","ask":"Install it.","hint":"The button.","no":"Install."},{"t":"upd-history","say":"Open <b>Update history</b>.","ask":"Find the record of the failure.","hint":"Clock row.","no":"History."},{"t":"upd-fail","say":"Open the <b>failed</b> update.","ask":"Show the exact cause code.","hint":"The ⚠ row.","no":"The failed one."}]},"sits":[{"versions":[{"pic":"🔢","say":"Which note helps IT the most?","answer":0,"options":[{"t":"Code, what I tried, result","icon":"📝"},{"t":"“Computer bad”","icon":"🤷","no":"No facts."},{"t":"A screenshot of the wallpaper","icon":"🎨","no":"Not useful."}],"why":"Facts lead to the fix."},{"pic":"1️⃣","say":"You want to know which fix worked.","answer":0,"options":[{"t":"Change one thing, then test","icon":"🧪"},{"t":"Change five things at once","icon":"🎲","no":"You cannot tell which helped."},{"t":"Change nothing and hope","icon":"🤞","no":"Nothing improves."}],"why":"One change at a time."}]},{"versions":[{"pic":"🕘","say":"When did the update fail? Where is that written?","answer":0,"options":[{"t":"Update history","icon":"🕘"},{"t":"Startup apps","icon":"🚀","no":"No."},{"t":"Sound settings","icon":"🔊","no":"No."}],"why":"History has the dates."},{"pic":"🔎","say":"Why is the exact code useful?","answer":0,"options":[{"t":"It points to the exact cause","icon":"🎯"},{"t":"It makes the PC faster","icon":"⚡","no":"No."},{"t":"It deletes the error","icon":"🗑️","no":"No."}],"why":"A code is specific."}]}],"checks":[{"q":"Change one thing, then test.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"Then you know what helped."}],"why":"Then you know what helped."}]},
 
+    {"title":"Stuck print queue","icon":"🖨️","intro":"One stuck job blocks <b>everyone</b>. Cancel it, then test.","learn":[["🖨️","Lab Printer › <b>Print queue</b>."],["✕","Cancel the <b>stuck job</b>."],["🧪","Print a <b>test page</b>."]],"read":[["📄","The queue is the line of documents waiting."],["⛔","A job with an error blocks the jobs behind it."],["✕","Cancel only the stuck job and tell its owner."],["🧪","A test page proves the repair."]],"task":{"setup":{"pq":["Science report.pdf"]},"goal":"Clear the stuck job and prove the printer works.","steps":[{"t":"start","say":"Open <b>Start</b>.","ask":"Open <b>Start</b>.","hint":"The Windows logo.","no":"Open Start first."},{"t":"pin-settings","say":"Open <b>Settings</b>.","ask":"Open the app that controls the PC.","hint":"The gear icon.","no":"The gear icon is Settings."},{"t":"set-bluetooth","say":"Click <b>Bluetooth & devices</b>.","ask":"Open <b>Bluetooth & devices</b>.","hint":"Read the list: Bluetooth & devices.","no":"Look for Bluetooth & devices."},{"t":"set-printers","say":"Click <b>Printers & scanners</b>.","ask":"Open <b>Printers & scanners</b>.","hint":"Read the list: Printers & scanners.","no":"Look for Printers & scanners."},{"t":"pr-lab","say":"Click <b>Lab Printer</b>.","ask":"Open <b>Lab Printer</b>.","hint":"Read the list: Lab Printer.","no":"Look for Lab Printer."},{"t":"pr-queue","say":"Open the <b>print queue</b>.","ask":"See what is <b>waiting</b>.","hint":"The document row.","no":"Open the queue."},{"t":"pq-cancel","say":"Cancel the <b>stuck job</b>.","ask":"Remove what blocks the line.","hint":"The ✕ button.","no":"Cancel the job."},{"t":"pq-close","say":"Click <b>Close</b>.","ask":"Leave the queue.","hint":"Bottom.","no":"Close."},{"t":"pr-test","say":"Print a <b>test page</b>.","ask":"Prove the repair.","hint":"Test tube row.","no":"Test page."}]},"sits":[{"versions":[{"pic":"⛔","say":"Nobody can print. One job shows Error.","answer":0,"options":[{"t":"Cancel that job, then test","icon":"✕"},{"t":"All print again","icon":"🖨️","no":"The line grows."},{"t":"Replace the printer","icon":"🛒","no":"Not needed yet."}],"why":"Remove the blocker, then verify."},{"pic":"👤","say":"The stuck job is a classmate's.","answer":0,"options":[{"t":"Cancel it and tell them","icon":"🗣️"},{"t":"Say nothing","icon":"🤐","no":"They wait for nothing."},{"t":"Leave it blocked","icon":"🚧","no":"Others must print."}],"why":"Tell the owner."}]},{"versions":[{"pic":"📄","say":"What is the print queue?","answer":0,"options":[{"t":"Documents waiting to print","icon":"📄"},{"t":"A list of apps","icon":"🧩","no":"No."},{"t":"The paper tray","icon":"📥","no":"No."}],"why":"The waiting line."},{"pic":"🧪","say":"How do you know it is fixed?","answer":0,"options":[{"t":"A test page prints","icon":"✔"},{"t":"The window is closed","icon":"✕","no":"That proves nothing."},{"t":"You feel sure","icon":"🙂","no":"Not proof."}],"why":"A real page is proof."}]}],"checks":[{"q":"A stuck job can block the jobs behind it.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"The queue is a line."}],"why":"The queue is a line."},{"q":"Which job do you cancel?","answer":0,"options":[{"t":"Only the stuck one","icon":"🎯"},{"t":"Every job","icon":"🧨","no":"Others lose their work."}],"why":"Only the stuck job."}]},
+    {"title":"Security check","icon":"🛡️","intro":"A slow PC can be a <b>threat</b>. Scan and quarantine.","learn":[["🔍","Open <b>Windows Security</b>."],["🔎","<b>Quick scan</b>."],["📦","<b>Start actions</b> for a threat."]],"read":[["🐢","Unwanted software can make a PC slow."],["🔎","A quick scan checks common places for threats."],["📦","Quarantine locks a threat so it cannot run."],["✅","Keep real-time protection on."]],"task":{"goal":"Scan this PC and deal with any threat.","steps":[{"t":"search","say":"Click <b>🔍 Search</b>.","ask":"Open search.","hint":"On the taskbar.","no":"Search first."},{"t":"startsearch","say":"Type <b>Windows Security</b>.","ask":"Find the app <b>Windows Security</b>.","hint":"Type its name.","no":"Type in the box.","typed":"Windows Security"},{"t":"res-security","say":"Open <b>Windows Security</b>.","ask":"Open it.","hint":"The best match.","no":"Open the app."},{"t":"sec-virus","say":"Click <b>Virus & threat protection</b>.","ask":"Open <b>Virus & threat protection</b>.","hint":"Read the list: Virus & threat protection.","no":"Look for Virus & threat protection."},{"t":"sec-quick","say":"Click <b>Quick scan</b>.","ask":"Look for threats now.","hint":"The scan button.","no":"Quick scan."},{"t":"sec-remove","say":"A threat! Click <b>Start actions</b>.","ask":"A threat was found. <b>Lock it away</b>.","hint":"The new button.","no":"Start actions."}]},"sits":[{"versions":[{"pic":"🐢","say":"A PC became slow after a free download. What do you do?","answer":0,"options":[{"t":"Run a quick scan","icon":"🔎"},{"t":"Delete Windows","icon":"🪟","no":"Never."},{"t":"Turn off protection","icon":"🛑","no":"That makes it worse."}],"why":"Look for a threat."},{"pic":"📦","say":"The scan found a threat.","answer":0,"options":[{"t":"Quarantine it","icon":"📦"},{"t":"Open it to see","icon":"👀","no":"That runs it."},{"t":"Share it","icon":"📤","no":"That spreads it."}],"why":"Lock it away."}]},{"versions":[{"pic":"✅","say":"A tool says to turn real-time protection off to go faster.","answer":0,"options":[{"t":"Keep it on","icon":"🛡️"},{"t":"Turn it off","icon":"🛑","no":"You lose protection."},{"t":"Turn it off at night","icon":"🌙","no":"Still unsafe."}],"why":"Protection stays on."},{"pic":"🔎","say":"What does a quick scan check?","answer":0,"options":[{"t":"Common places for threats","icon":"🔎"},{"t":"Typing speed","icon":"⌨️","no":"No."},{"t":"Paper level","icon":"📄","no":"No."}],"why":"Where threats usually are."}]}],"checks":[{"q":"Quarantine stops a threat from running.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"It is locked away."}],"why":"It is locked away."},{"q":"Real-time protection should be…","answer":0,"options":[{"t":"On","icon":"✅"},{"t":"Off to save power","icon":"🔋","no":"It protects you."}],"why":"Keep it on."}]},
     { title: 'Final test', icon: '🏆', boss: true,
       intro: 'No demo this time. Show everything you learned, alone.',
       learn: [['🚀', 'Startup apps.'], ['🧹', 'Temporary files.'], ['📈', 'Performance graphs.']],
@@ -583,7 +585,7 @@ window.SIM.life = {
   m6s1v0: ["Numbers show clearly that your work made things better.","The same video export took 90 s before and 60 s after. You can show your teacher the computer is now faster."],
   m6s1v1: ["Undoing changes that did not help keeps the computer clean and working.","Turning off a computer effect did not help, so you turn it back on and test the next idea."],
   m6c0v0: ["Fair before-and-after tests are how real professionals prove their work.","IT staff time the same computer task before and after a change, then decide if it helped."],
-  m9c0v0: ["Knowing what makes a computer fast helps you choose and care for computers.","When your family buys a laptop, you can help choose one that stays fast."]
+  m11c0v0: ["Knowing what makes a computer fast helps you choose and care for computers.","When your family buys a laptop, you can help choose one that stays fast."]
 };
 
 // missions added 2026-12-14 (10 per grade); "was" = how many missions there were before, to move saved progress
@@ -631,6 +633,99 @@ Object.assign(window.SIM.life, {
  ]
 });
 
+// 2026-12-15: 12 missions per grade, and a second Check question for every earlier mission
+;[[0,{"q":"A CPU line jumps up and goes back down. It is…","answer":0,"options":[{"t":"A spike","icon":"📈"},{"t":"A broken disk","icon":"💽","no":"It is just a brief jump."}],"why":"A brief jump is a spike."}],[1,{"q":"CPU stays low while it is slow. Where do you look next?","answer":0,"options":[{"t":"Memory or Disk","icon":"🔎"},{"t":"Wallpaper","icon":"🎨","no":"Not related."}],"why":"Look at Memory or Disk."}],[2,{"q":"Security apps should stay enabled at startup.","answer":0,"options":[{"t":"True","icon":"✔"},{"t":"False","icon":"✘","no":"Protection first."}],"why":"Protection first."}],[3,{"q":"Total 100 GB, used 72 GB. Free space?","answer":0,"options":[{"t":"28 GB","icon":"➗"},{"t":"172 GB","icon":"➕","no":"Subtract."}],"why":"100 − 72 = 28."}],[4,{"q":"Which tab shows who signed an installer?","answer":0,"options":[{"t":"Digital Signatures","icon":"🔏"},{"t":"General","icon":"📄","no":"That shows size and place."}],"why":"Digital Signatures."}],[5,{"q":"What proves a repaired printer works?","answer":0,"options":[{"t":"A printed page","icon":"🖨️"},{"t":"A normal icon","icon":"🖼️","no":"That only shows detection."}],"why":"A physical test."}],[6,{"q":"For a fair test you use a different task the second time.","answer":1,"options":[{"t":"True","icon":"✔","no":"Use the same workload."},{"t":"False","icon":"✘"}],"why":"Use the same workload."}],[7,{"q":"Which app do you end?","answer":0,"options":[{"t":"The one Not responding","icon":"🧊"},{"t":"All apps","icon":"🧨","no":"You lose more work."}],"why":"Only the frozen one."}],[8,{"q":"What do you write down about a failed update?","answer":0,"options":[{"t":"Code, what you tried, result","icon":"📝"},{"t":"Only “it broke”","icon":"🤷","no":"No facts."}],"why":"Facts help the next person."}],[11,{"q":"Which files are usually safe to remove first?","answer":0,"options":[{"t":"Temporary files","icon":"🗂️"},{"t":"Documents","icon":"📄","no":"That is real work."}],"why":"Temporary files are safe targets."}]].forEach(([i, q]) => window.SIM.missions[i].checks.push(q));
+Object.assign(window.SIM.life, {
+ "m9s0v0": [
+  "One small fix restores the lab.",
+  "The class prints again in two minutes."
+ ],
+ "m9s0v1": [
+  "Support includes telling people.",
+  "They print again and get their report."
+ ],
+ "m9s1v0": [
+  "You see why nothing prints.",
+  "Four jobs wait behind one error."
+ ],
+ "m9s1v1": [
+  "Proof stops a second complaint.",
+  "You show the page to the teacher."
+ ],
+ "m9c0v0": [
+  "You know where to look first.",
+  "You open the queue before touching cables."
+ ],
+ "m9c1v0": [
+  "Careful fixes respect others.",
+  "The other three jobs still print."
+ ],
+ "m10s0v0": [
+  "Scanning finds hidden causes.",
+  "A bad file from the download is found."
+ ],
+ "m10s0v1": [
+  "A locked threat cannot harm files.",
+  "The file sits in quarantine."
+ ],
+ "m10s1v0": [
+  "Speed is not worth an infection.",
+  "You find a safer way to speed up."
+ ],
+ "m10s1v1": [
+  "A short scan is a fast first check.",
+  "It takes a few minutes at break."
+ ],
+ "m10c0v0": [
+  "The danger is contained.",
+  "The PC works normally again."
+ ],
+ "m10c1v0": [
+  "It checks files all the time.",
+  "A bad USB file is stopped at once."
+ ],
+ "m0c1v0": [
+  "You do not panic about one jump.",
+  "You repeat the task and see if it happens again."
+ ],
+ "m1c1v0": [
+  "You follow the evidence.",
+  "You find the disk at 100%."
+ ],
+ "m2c1v0": [
+  "Speed must not cost safety.",
+  "You disable a chat app, not the antivirus."
+ ],
+ "m3c1v0": [
+  "You know if an update will fit.",
+  "You see 28 GB free and install the app."
+ ],
+ "m4c1v0": [
+  "You can check before you trust.",
+  "You read the signer name first."
+ ],
+ "m5c1v0": [
+  "Real proof prevents a second complaint.",
+  "You hand over the test page."
+ ],
+ "m6c1v0": [
+  "Fair tests give true answers.",
+  "You time the same file export before and after."
+ ],
+ "m7c1v0": [
+  "Your other work stays open.",
+  "You end one app and keep your report."
+ ],
+ "m8c1v0": [
+  "Good notes stop repeated work.",
+  "Your helper does not try the same fix again."
+ ],
+ "m11c1v0": [
+  "You free space with low risk.",
+  "You gain gigabytes without losing homework."
+ ]
+});
+
 </script>
 <script>
 (function(){
@@ -670,7 +765,10 @@ function fresh(){ return { name: '', sec: '', pid: '', phase: 'name', m: 0, step
 // New missions were added before the Final test: an older save keeps its finished missions and does the new ones.
 function upgrade(o){
   if (!o || !D.was || D.was === NM || o.nm === NM) return o;
-  const f = D.was - 1;   // where the old Final test was = where the first new mission is now
+  const f = (o.nm || D.was) - 1;   // where the old Final test was = where the first new mission is now (nm = missions when saved)
+  // missions already finished keep their credit for the second Check question added later
+  const finished = o.done ? f : Math.min((o.m || 0) + (o.step === 'mdone' ? 1 : 0), f);
+  for (let i = 0; i < finished; i++) { const v = (o.items || {})['m' + i + 'c0']; if (v !== undefined && o.items['m' + i + 'c1'] === undefined) o.items['m' + i + 'c1'] = v; }
   Object.keys(o.items || {}).forEach(k => { if (new RegExp('^m' + f + '[tsc]').test(k)) delete o.items[k]; });
   if (o.mastered) delete o.mastered[f];
   if (o.done || o.m >= f) Object.assign(o, { m: f, step: 'learn', si: 0, ver: 0, done: false, finished: 0, hinted: false, phase: 'play' });
