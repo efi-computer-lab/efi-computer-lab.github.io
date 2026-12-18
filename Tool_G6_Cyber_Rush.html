@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CYBER RUSH</title>
 <!--EFI-FRESH--><script>(function(){try{if(!/^https?:$/.test(location.protocol))return;
-var mine='202612181032',page=location.pathname.split('/').pop()||'index.html';
+var mine='202612181043',page=location.pathname.split('/').pop()||'index.html';
 function check(atStart){var x=new XMLHttpRequest();x.open('GET','versions.json?n='+Date.now(),true);x.onload=function(){try{
 var v=JSON.parse(x.responseText)[page];if(!v||v<=mine)return;var k='efi-fresh:'+page+':'+v;
 if(atStart){if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');var u=new URL(location.href);u.searchParams.set('v',v);location.replace(u.href);return;}
@@ -7345,17 +7345,17 @@ window.GK = window.GK || {}; GK.RushSmooth = {"rush-city":{"rings":[[196.0,0.0,1
       const L = 50, F = this.stretch(L), half = W / 2;
       const spread = (n, kind, rad, u0, u1, data) => {   // n random, well-spaced spots on the road
         const got = [];
-        for (let k = 0; k < 60 && got.length < n; k++) {
+        for (let k = 0; k < 200 && got.length < n; k++) {
           const u = this.rr(u0, u1), v = this.rr(-half + rad + 1, half - rad - 1);
-          if (got.every(q => Math.hypot(q[0] - u, q[1] - v) > rad * 2 + 2.2) && this.clear(F, u, v, rad)) got.push([u, v]);
+          if (got.every(q => Math.hypot(q[0] - u, q[1] - v) > rad * 2 + 1.6) && this.clear(F, u, v, rad)) got.push([u, v]);
         }
         got.forEach((q, i) => this.slot(kind, F, q[0], q[1], 0, 0, data ? data(i) : {}));
       };
-      if (o.what === 'searchlight') [8, 15, 22, 29, 36, 43].forEach((u, i) => this.slot('sl', F, u, i % 2 ? 4 : -4, 0, 0, { amp: 9, speed: 0.2 + (i % 3) * 0.05, phase: i * 0.37 }));   // 6 drones
-      else if (o.what === 'sap') spread(7, 'sap', 2.6, 8, 42);
-      else if (o.what === 'steam') spread(8, 'steam', 1.8, 8, 42, i => ({ phase: i * 0.37 + this.rr(0, 0.2) }));
-      else if (o.what === 'whirl') spread(4, 'whirl', 3.5, 9, 41);
-      else if (o.what === 'zap') spread(7, 'zap', 2.5, 8, 42, i => ({ phase: i * 0.29 + this.rr(0, 0.15) }));
+      if (o.what === 'searchlight') [8, 15, 22, 29, 36, 43].forEach((u, i) => this.slot('sl', F, u, i % 2 ? 4 : -4, 0, 0, { amp: 11, speed: 0.22 + (i % 3) * 0.06, phase: i * 0.37 }));   // 6 faster, wider drones
+      else if (o.what === 'sap') spread(11, 'sap', 2.9, 8, 42);
+      else if (o.what === 'steam') spread(12, 'steam', 2.1, 8, 42, i => ({ phase: i * 0.37 + this.rr(0, 0.2) }));
+      else if (o.what === 'whirl') spread(6, 'whirl', 3.8, 9, 41);
+      else if (o.what === 'zap') spread(11, 'zap', 2.8, 8, 42, i => ({ phase: i * 0.29 + this.rr(0, 0.15) }));
       this.finishStretch(F, L);
       this.rnd = keep;
     }
@@ -11007,7 +11007,7 @@ window.GK = window.GK || {}; GK.GlbTraps = {"drone":{"nodes":{"body":{"p":null,"
   const slowFor = (g, s) => { if (shielded(g)) return false; g.state.powers.slow = Math.max(g.state.powers.slow || 0, s); return true; };
 
   P.add('searchlight', {
-    defaults: { model: null, solid: false, amp: 8, speed: 0.5, phase: 0, r: 2.7, alarm: 3 },
+    defaults: { model: null, solid: false, amp: 8, speed: 0.5, phase: 0, r: 3.2, alarm: 4 },
     init(e) { e.ok = rigUp(e, 'drone'); e.base = e.pos.slice(); e.cool = 0; },
     update(e, dt, g) {
       if (!e.ok || !e.active) return;
@@ -11019,7 +11019,7 @@ window.GK = window.GK || {}; GK.GlbTraps = {"drone":{"nodes":{"body":{"p":null,"
       const caught = e.cool <= 0 && live(g) && e.enabled && horiz(e, g.player.pos) < d.r && g.player.pos[1] < e.pos[1] + 2;
       e.hi = caught ? 0.5 : (e.hi > 0 ? Math.max(0, e.hi - dt * 2) : 0);
       if (caught) {
-        e.cool = 4; e.hi = 0.6;
+        e.cool = 2.5; e.hi = 0.6;
         if (slowFor(g, d.alarm)) { g.emit('trap:hit', { id: 'searchlight' }); g.audio.play('boom'); if (g.ui) g.ui.toast('🚨 Caught in the light! Slowed.'); }
         else if (g.protect) g.protect({ kind: 'searchlight' });
       }
@@ -11027,7 +11027,7 @@ window.GK = window.GK || {}; GK.GlbTraps = {"drone":{"nodes":{"body":{"p":null,"
   });
 
   P.add('sappool', {
-    defaults: { model: null, solid: false, r: 2.5 },
+    defaults: { model: null, solid: false, r: 3 },
     init(e) { e.ok = rigUp(e, 'sap'); e.ph = (hashOf(e.id) % 628) / 100; },
     update(e, dt, g) {
       if (!e.ok || !e.active) return;
@@ -11035,13 +11035,13 @@ window.GK = window.GK || {}; GK.GlbTraps = {"drone":{"nodes":{"body":{"p":null,"
       ['bubble1', 'bubble2', 'bubble3'].forEach((n, i) => { const k = (t * 0.7 + e.ph + i * 0.33) % 1; e.part[n].s = [0.4 + k, 0.4 + k, 0.4 + k]; e.part[n].dy = k * 0.5; e.part[n].a = 1 - k * 0.8; });
       if (!live(g) || !e.enabled) return;
       const p = g.player.pos;
-      if (horiz(e, p) < e.def.r && p[1] < e.pos[1] + 0.35) { g.state.powers.slow = Math.max(g.state.powers.slow || 0, 0.4); if (!e.stuck) { e.stuck = true; g.emit('trap:hit', { id: 'sap' }); } }
+      if (horiz(e, p) < e.def.r && p[1] < e.pos[1] + 0.35) { g.state.powers.slow = Math.max(g.state.powers.slow || 0, 0.9); if (!e.stuck) { e.stuck = true; g.emit('trap:hit', { id: 'sap' }); } }
       else e.stuck = false;
     },
   });
 
   P.add('steamvent', {
-    defaults: { model: null, solid: false, period: 4, phase: 0, r: 1.8, stun: 1.0 },
+    defaults: { model: null, solid: false, period: 3.2, phase: 0, r: 2.1, stun: 1.0 },
     init(e) { e.ok = rigUp(e, 'steam'); e.base = e.pos.slice(); },
     update(e, dt, g) {
       if (!e.ok || !e.active) return;
@@ -11061,7 +11061,7 @@ window.GK = window.GK || {}; GK.GlbTraps = {"drone":{"nodes":{"body":{"p":null,"
   });
 
   P.add('whirlpool', {
-    defaults: { model: null, solid: false, r: 3.4, pull: 2.6 },
+    defaults: { model: null, solid: false, r: 3.8, pull: 3.8 },
     init(e) { e.ok = rigUp(e, 'whirl'); },
     update(e, dt, g) {
       if (!e.ok || !e.active) return;
@@ -11071,14 +11071,14 @@ window.GK = window.GK || {}; GK.GlbTraps = {"drone":{"nodes":{"body":{"p":null,"
       if (dist < d.r && p[1] < e.pos[1] + 0.5 && !shielded(g)) {                           // on the water: pulled in and round, slowed. Jump or dash out.
         const nx = dx / (dist || 1), nz = dz / (dist || 1), k = d.pull * (0.4 + 0.6 * (1 - dist / d.r));
         p[0] += (nx * k - nz * k * 0.9) * dt; p[2] += (nz * k + nx * k * 0.9) * dt;
-        g.state.powers.slow = Math.max(g.state.powers.slow || 0, 0.3);
+        g.state.powers.slow = Math.max(g.state.powers.slow || 0, 0.5);
         if (!e.stuck) { e.stuck = true; g.emit('trap:hit', { id: 'whirlpool' }); g.audio.play('splat'); }
       } else if (dist > d.r + 0.3) e.stuck = false;
     },
   });
 
   P.add('lightningzone', {
-    defaults: { model: null, solid: false, period: 4.6, phase: 0, r: 2.5, stun: 1.0 },
+    defaults: { model: null, solid: false, period: 3.6, phase: 0, r: 2.8, stun: 1.0 },
     init(e) { e.ok = rigUp(e, 'zap'); },
     update(e, dt, g) {
       if (!e.ok || !e.active) return;
